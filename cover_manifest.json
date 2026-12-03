@@ -158,6 +158,46 @@
     "path": "ch04/4-8_more_records.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch05/5-1_three_rooms.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-2_peeked.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-3_lying_accuracy.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-4_missed_wrong.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-5_rotating_exam.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-6_baseline.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-7_golden_fall.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch05/5-8_checklist.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -167,7 +207,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 31
+   "ko": 39
   }
  },
  "languages": [
