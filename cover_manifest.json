@@ -78,6 +78,46 @@
     "path": "ch02/2-7_many_meters.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch03/3-1_no_map.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-2_slope.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-3_step_size.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-4_overshoot.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-5_too_slow.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-6_false_bottom.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-7_rolling_ball.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch03/3-8_handful.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -87,7 +127,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 15
+   "ko": 23
   }
  },
  "languages": [
