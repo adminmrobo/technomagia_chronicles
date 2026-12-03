@@ -88,7 +88,7 @@ function init(){
   function draw(){
     var b = box(); vx.imageSmoothingEnabled = false;
     vx.clearRect(0, 0, W, H); vx.drawImage(off, b.x * W, b.y * H, b.w * W, b.h * H, 0, 0, W, H);
-    for(var n in lmImgs){ var im = lmImgs[n], c = D.chapters[n - 1]; if(im.complete && im.naturalWidth){ var s = 56 / b.w * .5; vx.drawImage(im, (c.x - b.x) / b.w * W - s / 2, (c.y - b.y) / b.h * H - s - 14, s, s); } }
+    vx.imageSmoothingEnabled = true; for(var n in lmImgs){ var im = lmImgs[n], c = D.chapters[n - 1]; if(im.complete && im.naturalWidth){ var s = W * .1 / Math.sqrt(b.w); vx.drawImage(im, (c.x - b.x) / b.w * W - s / 2, (c.y - b.y) / b.h * H - s * .82, s, s); } } vx.imageSmoothingEnabled = false;
     fog(vx, b, b.x, b.y, b.w, b.h);
     TM.$$('.node, .rlabel, .gate, .shadowx', wrap).forEach(function(e){
       var ex = +e.getAttribute('data-x'), ey = +e.getAttribute('data-y'), rg = +e.getAttribute('data-r') || 0;

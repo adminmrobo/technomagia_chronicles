@@ -499,7 +499,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: The lab family has just stepped out of a softly glowing purple portal into the fantasy world of Technomagia. Behind them a wide bright overworld: a riverside waterwheel village, cogwheel mountains in the north-west, a forest of glowing neuron vines in the east and a library city with towers in the south; two small suns in a pale sky. In the foreground stand, left to right: Sia unrolling a map, the Professor raising his purple flame, Haru with Bolt at her feet, Moa with her quill, AbaBot proudly lifting his abacus, and the Fruit Fly hovering with his magnifying glass. Everyone looks around in wonder. Calm white space at the top.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Sia (adult intern in her twenties, long straight jet-black hair, no hair accessories at all, gray eyes, small silver stud earrings), wearing charcoal-black long-sleeved ankle-length maid dress, large gray bow at the collar, long white frilled apron; fantasy addition: a brown guild-guide satchel with rolled maps; Moa (adult intern in her twenties, long ash-beige wavy hair, exactly one white frilled headband and one white ribbon over her left ear (on the viewer's right), amber eyes), wearing camel knit cardigan over a white blouse, red and navy plaid bow tie, white frilled apron, long navy skirt; fantasy addition: a small leather notebook and a feather quill; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; Bolt (a knee-high round brass golem the size of a small dog, one round green glowing eye, stubby arms and legs, a little cog on its head; silent and cheerful); the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: the Professor > Haru > Sia > Moa > AbaBot > Bolt > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch01",
@@ -518,7 +518,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a riverside waterwheel village with apple and pear orchards. Haru slots a parchment rule scroll into an old wooden waterwheel fruit sorter while baskets of apples and pears wait. The Fruit Fly peers through his magnifying glass at one oddly shaped fruit that fits no rule. AbaBot counts on his abacus beside a growing pile of scrolls. The Professor watches from the back with his purple flame. Far behind a hill, only the soft silhouette of the boss: a comical many-headed hydra whose scales are parchment and whose five heads each wear a red wax seal stamp pattern. The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: the Professor > Haru > AbaBot > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch02",
@@ -537,7 +537,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a bustling scale market street with brass weighing scales on every stall. Haru holds up a big brass measuring dial with a needle and a blank face; Moa writes in her notebook beside her. AbaBot proudly points at a shiny scoreboard glowing on a treasure chest; the Fruit Fly lifts the chest lid a little and finds it empty. In the background, the soft silhouette of the boss: a brass treasure-chest mimic with two balance-scale arms; inside the open lid a shiny blank glowing score panel, the chest itself empty. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Moa (adult intern in her twenties, long ash-beige wavy hair, exactly one white frilled headband and one white ribbon over her left ear (on the viewer's right), amber eyes), wearing camel knit cardigan over a white blouse, red and navy plaid bow tie, white frilled apron, long navy skirt; fantasy addition: a small leather notebook and a feather quill; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > Moa > AbaBot > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch03",
@@ -556,7 +556,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a mountain peak wrapped in light morning fog with a winding downhill path. Haru and little Bolt walk carefully down the foggy slope, Haru tapping the ground ahead with a walking stick and holding a small lantern. The Fruit Fly checks their footprints. AbaBot rolls straight down into a small foggy hollow. In the hollow, the soft silhouette of the boss: a small mossy swamp spirit half sunk in a little misty pond, holding a faint lantern, sleepy eyes. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; Bolt (a knee-high round brass golem the size of a small dog, one round green glowing eye, stubby arms and legs, a little cog on its head; silent and cheerful); the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > AbaBot > Bolt > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch04",
@@ -575,7 +575,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: an outdoor training ground with a running track and wooden practice dummies. Bolt runs laps on the track while Haru holds a stopwatch-like brass gear. AbaBot holds up a stack of memorized answer plaques. The Fruit Fly sets out one brand-new practice dummy nobody has seen before. Bolt's long afternoon shadow on the ground is darker and stiffer than Bolt. Behind the track, the soft silhouette of the boss: a chunky stone golem covered all over in small blank stone plaques, proudly holding up a blank practice board. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; Bolt (a knee-high round brass golem the size of a small dog, one round green glowing eye, stubby arms and legs, a little cog on its head; silent and cheerful); the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > AbaBot > Bolt > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch05",
@@ -594,7 +594,7 @@
    "robot": "none",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a hilltop examination fortress with three separate exam halls under a clear sky. Sia leads the party up to the fortress gate with her map. The Fruit Fly guards a sealed final-exam box with a wax seal. Haru carries two separate baskets (practice and check). The Professor points at the three halls. Near the wall, the soft silhouette of the boss: a short fortune-teller in a golden robe wearing a white fox mask, hugging a gold-leaf ledger; inside its crystal ball only wavy lines. The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Sia (adult intern in her twenties, long straight jet-black hair, no hair accessories at all, gray eyes, small silver stud earrings), wearing charcoal-black long-sleeved ankle-length maid dress, large gray bow at the collar, long white frilled apron; fantasy addition: a brown guild-guide satchel with rolled maps; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: the Professor > Haru > Sia > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch06",
@@ -612,7 +612,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: the bright entrance of a forest whose vines glow like neurons. Haru holds up one glowing node with three thin vines flowing into it and a little gate on the other side. The Professor explains with his purple flame. AbaBot measures the vines with his abacus. At the forest gate, the soft silhouette of the boss: a mossy stone sphinx with four glowing orbs between its front paws in a crossed diagonal pattern (two bright, two dark). The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing.\nHeight order: the Professor > Haru > AbaBot. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch07",
@@ -630,7 +630,7 @@
    "robot": "none",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a bright crystal cave with stacked rock shelves, light ripples bouncing between the layers. The Professor calls out at the bottom and ripple rings of light travel back up through the stacked shelves. Haru turns small brass dials on each shelf. The Fruit Fly listens at the top shelf where the ripples are faintest. Floating in the cave, the soft silhouette of the boss: a translucent misty ghost covering both ears with its hands, gulping down little ripple rings of sound. The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: the Professor > Haru > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch08",
@@ -648,7 +648,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a pond-side gallery of framed pixel pictures (an apple, a pear, a gear) beside a mirror-like pond. Haru slides a small square magnifying lens across a framed picture. The Fruit Fly compares two nearly identical frames, one with tiny smudges. AbaBot stares at a picture shifted slightly to the side. Among the frames, the soft silhouette of the boss: a chubby chameleon wearing a painter's beret, its tail tip is a paintbrush, its skin pattern blends into the framed pictures around it. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > AbaBot > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch09",
@@ -666,7 +666,7 @@
    "robot": "none",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a cozy thread-spinner hut on a misty riverbank. Moa lays a row of picture cards in order on a table while Haru spins a long red thread with glowing beads on an old spinning wheel. The Fruit Fly follows the thread back to its first bead. Outside the window, the soft silhouette of the boss: a long translucent serpent made of soft mist, sleepy half-closed eyes, yawning; a red thread fades where its body passes. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Moa (adult intern in her twenties, long ash-beige wavy hair, exactly one white frilled headband and one white ribbon over her left ear (on the viewer's right), amber eyes), wearing camel knit cardigan over a white blouse, red and navy plaid bow tie, white frilled apron, long navy skirt; fantasy addition: a small leather notebook and a feather quill; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > Moa > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch10",
@@ -684,7 +684,7 @@
    "robot": "none",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a library-city street with blank letter tiles floating in the air. Haru cuts a long ribbon of blank tiles into pieces with big brass scissors. Moa pins the pieces onto a large map board where similar pieces gather into small clusters of dots. The Fruit Fly notices the map is slightly tilted. On a balcony, the soft silhouette of the boss: a prim little witch holding a large hand mirror tilted slightly so the reflection leans to one side. The moment just before the challenge; no hint of who wins.\nCharacters: Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Moa (adult intern in her twenties, long ash-beige wavy hair, exactly one white frilled headband and one white ribbon over her left ear (on the viewer's right), amber eyes), wearing camel knit cardigan over a white blouse, red and navy plaid bow tie, white frilled apron, long navy skirt; fantasy addition: a small leather notebook and a feather quill; the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings; the smallest character); fantasy addition: a short green hunter cloak and a magnifying-glass amulet.\nHeight order: Haru > Moa > the Fruit Fly. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch11",
@@ -702,7 +702,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a grand reading hall with tall bookshelves and soft beams of light. Haru reads a very long blank scroll while thin beams of light link one spot on the scroll to several earlier spots. The Professor shows how the beams spread. AbaBot looks dazzled. High above the shelves, the soft silhouette of the boss: a shimmering, partly transparent dragon made of heat haze, every scale glinting gold, but its body hollow when seen closely. The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing.\nHeight order: the Professor > Haru > AbaBot. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "cover_ch12",
@@ -722,7 +722,7 @@
    "robot": "jupanbot-v2",
    "prompt_en": "Website chapter cover illustration, wide 16:9.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition.\nKeep each lab character's look from the attached character sheets (face, hair, colors, accessories). Over their usual outfit they wear only the small fantasy additions listed below.\nScene: Place: a lantern-lit archive vault with tall bookshelves. Bolt, working as a little familiar, carries note cards from the shelves to Haru. Haru holds a key ring with only a few keys. Sia checks a list and the Professor stands ready to approve. AbaBot holds a huge ring of every key. Tucked between the books, the soft silhouette of the boss: an ordinary-looking rolled scroll floating among books; partly unrolled it shows a smiling theatrical mask and a glowing red wax seal. The moment just before the challenge; no hint of who wins.\nCharacters: the Professor (adult male scientist in his thirties, dark charcoal spiky hair with a white streak at the front, thick black eyebrows, teal rectangular glasses), wearing white lab coat over a black vest, white shirt and black tie; fantasy addition: a purple-trimmed sage mantle over the lab coat and a small purple flame floating above one palm; Haru (adult lab assistant in her twenties, long straight pink hair with navy streaks and exactly one thick navy streak down the center of the bangs, exactly two round hair buns on top, small ahoge, big blue eyes), wearing lavender hoodie with white drawstrings over a white t-shirt, open white knee-length lab coat; fantasy addition: a brown leather tool belt with small brass gears and brass goggles pushed up on her head; Sia (adult intern in her twenties, long straight jet-black hair, no hair accessories at all, gray eyes, small silver stud earrings), wearing charcoal-black long-sleeved ankle-length maid dress, large gray bow at the collar, long white frilled apron; fantasy addition: a brown guild-guide satchel with rolled maps; AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads, holding a wooden abacus); fantasy addition: softly glowing golden rune lines etched on its beige casing; Bolt (a knee-high round brass golem the size of a small dog, one round green glowing eye, stubby arms and legs, a little cog on its head; silent and cheerful).\nHeight order: the Professor > Haru > Sia > AbaBot > Bolt. Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_hydra_appear",
@@ -736,7 +736,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a comical many-headed hydra whose scales are parchment and whose five heads each wear a red wax seal stamp pattern.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_hydra_weak",
@@ -750,7 +750,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_hydra_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_hydra_down",
@@ -764,7 +764,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_hydra_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mimic_appear",
@@ -778,7 +778,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a brass treasure-chest mimic with two balance-scale arms; inside the open lid a shiny blank glowing score panel, the chest itself empty.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mimic_weak",
@@ -792,7 +792,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mimic_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mimic_down",
@@ -806,7 +806,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mimic_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_bogkeeper_appear",
@@ -820,7 +820,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a small mossy swamp spirit half sunk in a little misty pond, holding a faint lantern, sleepy eyes.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_bogkeeper_weak",
@@ -834,7 +834,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_bogkeeper_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_bogkeeper_down",
@@ -848,7 +848,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_bogkeeper_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_memgolem_appear",
@@ -862,7 +862,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a chunky stone golem covered all over in small blank stone plaques, proudly holding up a blank practice board.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_memgolem_weak",
@@ -876,7 +876,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_memgolem_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_memgolem_down",
@@ -890,7 +890,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_memgolem_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_fortune_teller_appear",
@@ -904,7 +904,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a short fortune-teller in a golden robe wearing a white fox mask, hugging a gold-leaf ledger; inside its crystal ball only wavy lines.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_fortune_teller_weak",
@@ -918,7 +918,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_fortune_teller_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_fortune_teller_down",
@@ -932,7 +932,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_fortune_teller_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_sphinx_appear",
@@ -946,7 +946,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a mossy stone sphinx with four glowing orbs between its front paws in a crossed diagonal pattern (two bright, two dark).\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_sphinx_weak",
@@ -960,7 +960,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_sphinx_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_sphinx_down",
@@ -974,7 +974,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_sphinx_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_silent_ghost_appear",
@@ -988,7 +988,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a translucent misty ghost covering both ears with its hands, gulping down little ripple rings of sound.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_silent_ghost_weak",
@@ -1002,7 +1002,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_silent_ghost_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_silent_ghost_down",
@@ -1016,7 +1016,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_silent_ghost_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_chameleon_appear",
@@ -1030,7 +1030,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a chubby chameleon wearing a painter's beret, its tail tip is a paintbrush, its skin pattern blends into the framed pictures around it.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_chameleon_weak",
@@ -1044,7 +1044,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_chameleon_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_chameleon_down",
@@ -1058,7 +1058,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_chameleon_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mistserpent_appear",
@@ -1072,7 +1072,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a long translucent serpent made of soft mist, sleepy half-closed eyes, yawning; a red thread fades where its body passes.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mistserpent_weak",
@@ -1086,7 +1086,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mistserpent_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mistserpent_down",
@@ -1100,7 +1100,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mistserpent_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirror_witch_appear",
@@ -1114,7 +1114,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a prim little witch holding a large hand mirror tilted slightly so the reflection leans to one side.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirror_witch_weak",
@@ -1128,7 +1128,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mirror_witch_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirror_witch_down",
@@ -1142,7 +1142,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mirror_witch_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirage_dragon_appear",
@@ -1156,7 +1156,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: a shimmering, partly transparent dragon made of heat haze, every scale glinting gold, but its body hollow when seen closely.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirage_dragon_weak",
@@ -1170,7 +1170,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mirage_dragon_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_mirage_dragon_down",
@@ -1184,7 +1184,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_mirage_dragon_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_masked_scroll_appear",
@@ -1198,7 +1198,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nArt style (required): 16-bit RPG style pixel art with clearly visible square pixels, limited palette, bold dark outline, 2–3 tone shading; no smooth gradients. Bright daytime fantasy game world (an isekai world called Technomagia that the lab family has been transported into), soft sunlight, clean white background around the scene, light lavender, mint and pink accents with warm brass and parchment tones. Match the attached reference only for the pixel style and colors; do not copy its people or composition.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nCreature: an ordinary-looking rolled scroll floating among books; partly unrolled it shows a smiling theatrical mask and a glowing red wax seal.\nPose: appearing with a confident, mischievous grin, ready for a friendly contest.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": null,
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_masked_scroll_weak",
@@ -1212,7 +1212,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now weakened and wobbling, sweat drops, a little crack or fray on its body, eyes worried.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_masked_scroll_appear",
-   "status": "redraw"
+   "status": "ok"
   },
   {
    "id": "boss_masked_scroll_down",
@@ -1226,7 +1226,7 @@
    "robot": "none",
    "prompt_en": "Single monster character sprite for a web page boss card, square 1:1.\nThe same creature as the attached image: keep its exact design, colors, size and pixel style.\nPure white background with no scenery or ground, the whole creature centered and fully inside the frame with a generous margin. Cute and comical, not scary.\nPose: now defeated and dizzy, flopped down with little stars circling its head, comical and harmless.\nA friendly, wholesome scene. No text, letters, numbers or logos in the image.",
    "source_of": "boss_masked_scroll_appear",
-   "status": "redraw"
+   "status": "ok"
   }
  ],
  "updated": "2026-12-04"

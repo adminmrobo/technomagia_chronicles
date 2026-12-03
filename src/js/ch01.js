@@ -308,7 +308,7 @@ CH.golem = function(){
   }
   function play(){
     clearInterval(anim); var i = 0;
-    anim = setInterval(function(){ board(i); i++; if(i >= res.path.length){ clearInterval(anim); } }, 120);
+    anim = setInterval(function(){ if(!res){ clearInterval(anim); return; } board(i); i++; if(i >= res.path.length){ clearInterval(anim); } }, 120);
   }
   function train(n){
     total += n; res = qrun(R(), total, eps, 101);
@@ -322,10 +322,10 @@ CH.golem = function(){
     play();
     return {arrived: arrived, steps: steps};
   }
-  TM.$$('[data-r]', root).forEach(function(b){ b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); total = 0; res = null; board(null); rep.textContent = t('rep_','삐빅. 규칙이 바뀌었어요. 연습 0번부터 다시. 보고 끝.'); }); });
+  TM.$$('[data-r]', root).forEach(function(b){ b.addEventListener('click', function(){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); clearInterval(anim); total = 0; res = null; board(null); rep.textContent = t('rep_','삐빅. 규칙이 바뀌었어요. 연습 0번부터 다시. 보고 끝.'); }); });
   TM.$('.t1', root).addEventListener('click', function(){ train(1); });
   TM.$('.t50', root).addEventListener('click', function(){ train(50); });
-  TM.$('.reset', root).addEventListener('click', function(){ total = 0; res = null; board(null); });
+  TM.$('.reset', root).addEventListener('click', function(){ clearInterval(anim); total = 0; res = null; board(null); });
   board(null);
   /* ② 가끔 새로 시도하기 */
   TM.$$('#lab-explore [data-eps]').forEach(function(b){ b.addEventListener('click', function(){

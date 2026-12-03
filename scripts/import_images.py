@@ -5,7 +5,7 @@
   python scripts/import_images.py art/pack/out       # 폴더도 된다
   python src/build.py                                # 페이지에 넣기
 
-크기: 표지 1280x720 · 보스 512x512 · 지도 표지 160x160 (WebP). jobs.jsonl에 없는 파일은 건너뛴다.
+크기: 표지 1280x720 · 보스 512x512 · 지도 표지 160x160 (WebP). 투명 바탕은 표지·보스는 흰색으로 채우고, 지도 표지는 투명하게 둔다. jobs.jsonl에 없는 파일은 건너뛴다.
 """
 import io, json, os, sys, zipfile
 from PIL import Image
@@ -44,8 +44,16 @@ def main():
     for key, raw in sources(sys.argv[1]):
         if key not in jobs:
             skip.append(key); continue
-        w, h, q = SIZE[jobs[key]['use']]
-        fit(Image.open(io.BytesIO(raw)).convert('RGB'), w, h).save(os.path.join(ROOT, 'art', 'gen', key + '.webp'), 'WEBP', quality=q, method=6)
+        use = jobs[key]['use']; w, h, q = SIZE[use]
+        im = Image.open(io.BytesIO(raw)).convert('RGBA')
+        if use == '지도':   # 지도 표지는 투명 바탕을 살리고, 그림 둘레만 남겨 정사각형으로
+            box = im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox() or (0, 0) + im.size
+            im = im.crop(box); side = int(max(im.size) * 1.06)
+            sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2)); im = sq
+            im = fit(im, w, h)
+        else:              # 표지·보스는 투명한 곳을 흰 바탕으로 채운다
+            bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im); im = fit(bg.convert('RGB'), w, h)
+        im.save(os.path.join(ROOT, 'art', 'gen', key + '.webp'), 'WEBP', quality=q, method=6)
         done += 1
     miss = [k for k in jobs if not os.path.exists(os.path.join(ROOT, 'art', 'gen', k + '.webp'))]
     print(f'넣은 그림 {done}장 · 모르는 파일 {len(skip)}개{" " + str(skip[:5]) if skip else ""} · 아직 없는 그림 {len(miss)}장')

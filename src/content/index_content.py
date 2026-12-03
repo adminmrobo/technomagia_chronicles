@@ -45,7 +45,7 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
                   f'<p><i>“{esc(c["line"])}”</i></p><div class="ex">{btns}</div></div>')
     party = (f'<section id="party" class="win"><span class="tag">파티 소개 — 전이한 연구실 식구</span><div class="cast">{cards}</div>'
              '<p class="small">원주민 NPC: 기어하르트(기계공방 길드), 셀레네(생명마법 학파), 로고스(언어주문사 협회) — 퀘스트를 준다. 수업과 판정은 박사가, 숫자 발표는 주판봇이 맡는다. 보스전은 언제나 <b style="color:var(--c-fruitfly)">초파리(의심하는 쪽)</b> 대 <b style="color:var(--c-jupanbot)">주판봇(확신하는 쪽)</b>, 심판은 박사다.</p>'
-             '<p class="small">이세계 복장 그림은 나중에 한꺼번에 만들어 넣는다(art/prompts/images.jsonl). 지금은 「초파리 연구실」 표정 세트를 쓴다.</p></section>')
+             '<p class="small">표지·보스·지도 그림은 연구실 공통 픽셀 화풍으로 GPT 이미지 API에서 만들었다(art/pack/jobs.jsonl). 대화창 얼굴은 「초파리 연구실」 표정 세트를 쓴다.</p></section>')
     mapdata = {'chapters': [], 'landmarks': []}
     for c in CHAPTERS:
         url = f'{c["dir"]}/{built[c["n"]][0]}.html' if c['n'] in built else None
