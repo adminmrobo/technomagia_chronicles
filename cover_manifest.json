@@ -198,6 +198,41 @@
     "path": "ch05/5-8_checklist.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch06/6-1_living_nerve.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-2_weights.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-3_threshold.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-4_one_line.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-5_sphinx.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-6_first_winter.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch06/6-7_other_paths.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -207,7 +242,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 39
+   "ko": 46
   }
  },
  "languages": [
