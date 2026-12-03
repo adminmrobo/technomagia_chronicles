@@ -5,12 +5,13 @@
   python scripts/import_images.py art/pack/out       # 폴더도 된다
   python src/build.py                                # 페이지에 넣기
 
-크기: 표지 1280x720 · 보스 512x512 · 지도 표지 160x160 (WebP). 투명 바탕은 표지·보스는 흰색으로 채우고, 지도 표지는 투명하게 둔다. jobs.jsonl에 없는 파일은 건너뛴다.
+크기: 표지·필살기 1280x720 · 장면 960x540 · 보스 512x512 · 스킬 360x360 · 계급 400x600 · 지도 표지 160x160 (WebP).
+보스·계급 그림은 가장자리의 흰 바탕을 투명하게, 지도 표지는 투명 그대로, 나머지는 흰 바탕으로 채운다. jobs.jsonl에 없는 파일은 건너뛴다.
 """
 import io, json, os, sys, zipfile
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SIZE = {'표지': (1280, 720, 82), '보스': (512, 512, 86), '지도': (160, 160, 90)}
+SIZE = {'표지': (1280, 720, 82), '보스': (512, 512, 86), '지도': (160, 160, 90), '장면': (960, 540, 80), '필살기': (1280, 720, 82), '스킬': (360, 360, 86), '계급': (400, 600, 88)}
 
 
 def fit(im, w, h):
@@ -21,6 +22,17 @@ def fit(im, w, h):
         else:
             nh = int(W / r); im = im.crop((0, (H - nh) // 2, W, (H - nh) // 2 + nh))
     return im.resize((w, h), Image.LANCZOS)
+
+
+def clear_white(im, thr=232):
+    """가장자리에서 이어진 거의 흰 픽셀(과 이미 투명한 픽셀)을 투명하게 만든다."""
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(im); bgm = ((a[..., :3] >= thr).all(-1)) | (a[..., 3] < 30)
+    lab, _ = ndimage.label(bgm)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    a[np.isin(lab, list(edge)), 3] = 0
+    return Image.fromarray(a, 'RGBA')
 
 
 def sources(src):
@@ -51,7 +63,9 @@ def main():
             im = im.crop(box); side = int(max(im.size) * 1.06)
             sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2)); im = sq
             im = fit(im, w, h)
-        else:              # 표지·보스는 투명한 곳을 흰 바탕으로 채운다
+        elif use in ('보스', '계급'):   # 어두운 화면에 얹도록: 가장자리와 이어진 흰 바탕을 투명하게
+            im = fit(clear_white(im), w, h)
+        else:              # 표지·장면·필살기·스킬은 투명한 곳을 흰 바탕으로 채운다
             bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im); im = fit(bg.convert('RGB'), w, h)
         im.save(os.path.join(ROOT, 'art', 'gen', key + '.webp'), 'WEBP', quality=q, method=6)
         done += 1

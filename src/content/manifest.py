@@ -2,6 +2,7 @@
 # 화풍과 형식은 연구실 공통 GPT 이미지 꾸러미(kisa 묶음)와 같다: 16-bit RPG 픽셀, 밝은 낮, 흰 바탕,
 # 연구실 식구 시트(refs/)를 참고 그림으로 보내고, 막히면 짧은 판(prompt_soft)으로 한 번 더 시도한다.
 import json, os, datetime
+from scenes import S as SCENES, FINISH, SKILL_ART, RANK, NPC
 
 STYLE_REF = 'pixel_style_ref_prev_cover.png'   # 시리즈 화풍 참고(구도는 따라 하지 않는다)
 SHEET = {'doctor': 'doctor_sheet.png', 'haru': 'haru_sheet.png', 'jupanbot': 'jupanbot_ref_genspark_v0.png',
@@ -15,7 +16,7 @@ ART_SOFT = ('Art style (required): 16-bit RPG style pixel art with clearly visib
 MATCH = "Match the attached references' colors and proportions in this pixel style; the last reference is the series style only, do not copy its composition."
 KEEP = ('Keep each lab character\'s look from the attached character sheets (face, hair, colors, accessories). '
         'Over their usual outfit they wear only the small fantasy additions listed below.')
-NAME = {'doctor': 'the Professor', 'haru': 'Haru', 'sia': 'Sia', 'moa': 'Moa', 'jupanbot': 'AbaBot', 'bolt': 'Bolt', 'fruitfly': 'the Fruit Fly'}
+NAME = {'gear': 'Gearhart', 'selene': 'Selene', 'logos': 'Logos', 'doctor': 'the Professor', 'haru': 'Haru', 'sia': 'Sia', 'moa': 'Moa', 'jupanbot': 'AbaBot', 'bolt': 'Bolt', 'fruitfly': 'the Fruit Fly'}
 FRAME = 'Keep faces and hands near the center, and keep every head and foot well inside the frame. Draw only the characters listed; do not add a white robot or extra people.'
 
 
@@ -41,7 +42,8 @@ WHO = {
            'wearing camel knit cardigan over a white blouse, red and navy plaid bow tie, white frilled apron, long navy skirt; fantasy addition: a small leather notebook and a feather quill',
     'bolt': 'Bolt (a knee-high round brass golem the size of a small dog, one round green glowing eye, stubby arms and legs, a little cog on its head; silent and cheerful)',
 }
-ORDER = ['doctor', 'haru', 'sia', 'moa', 'jupanbot', 'bolt', 'fruitfly']
+WHO.update(NPC)
+ORDER = ['gear', 'selene', 'logos', 'doctor', 'haru', 'sia', 'moa', 'jupanbot', 'bolt', 'fruitfly']
 
 BOSS = {
     'hydra': 'a comical many-headed hydra whose scales are parchment and whose five heads each wear a red wax seal stamp pattern',
@@ -130,7 +132,10 @@ def refs_for(ws):
 
 
 def scene_job(key, use, part, alt, size, head, scene, soft, ws, path):
-    p = '\n'.join([head, ART + ' ' + MATCH, KEEP, 'Scene: ' + scene, chars(ws), height(ws), END])
+    art = ART
+    if any(k in scene.lower() for k in ('night', 'dusk', 'sunset', 'evening', 'cave', 'lantern')):
+        art = ART.replace('Bright daytime fantasy game world', 'Softly lit fantasy game world (keep even night, cave and evening scenes colorful and easy to read, never murky)')
+    p = '\n'.join([head, art + ' ' + MATCH, KEEP, 'Scene: ' + scene, chars(ws), height(ws), END])
     s = '\n'.join([head, ART_SOFT, KEEP, 'Scene: ' + soft, chars(ws), END])
     return {'key': key, 'use': use, 'part': part, 'alt': alt, 'size': size, 'refs': refs_for(ws), 'after': None, 'prompt': p, 'prompt_soft': s, 'path': path, 'characters': [w for w in ORDER if w in ws]}
 
@@ -173,12 +178,45 @@ def rows(CHAPTERS):
         out.append({'key': f'landmark_ch{n:02d}', 'use': '지도', 'part': n, 'alt': f'{c["spot"]} 지도 표지', 'size': '1024x1024', 'refs': [STYLE_REF], 'after': None,
                     'prompt': '\n'.join([head, ART + ' Match the attached reference only for the pixel style and colors.', box, f'Landmark: {LANDMARK[n]}.', 'No text, letters, numbers or logos in the image.']),
                     'prompt_soft': '\n'.join([head, ART_SOFT, box, f'Landmark: {LANDMARK[n]}.', 'No text in the image.']), 'path': 'index.html 세계지도'})
+    # ── 2차 꾸러미: 방 장면 91 · 필살기 12 · 스킬 카드 12 · 하루 계급 5 ──
+    import importlib
+    for c in CHAPTERS:
+        n = c['n']; m = importlib.import_module(f'ch{n:02d}')
+        for pg in m.PAGES:
+            pid = pg['id']; what, ws = SCENES[pid]
+            KW = {'hydra': 'hydra', 'mimic': 'brass chest', 'bogkeeper': 'bogkeeper', 'memgolem': 'stone golem', 'fortune_teller': 'fortune-teller', 'sphinx': 'sphinx',
+                  'silent_ghost': 'silent ghost', 'chameleon': 'chameleon', 'mistserpent': 'misty serpent appears', 'mirror_witch': 'mirror witch', 'mirage_dragon': 'mirage dragon', 'masked_scroll': 'smiling mask'}
+            boss = c['bkey'] if KW[c['bkey']] in what else None
+            extra = f' The boss looks like this: {BOSS[boss]}.' if boss else ''
+            out.append(scene_job(f'sc_{pid}', '장면', n, f'{pid} 「{pg["title"]}」 장면', '1536x864', 'Story scene illustration for a web page, wide 16:9.',
+                                 what + extra, what.split('. ')[0] + '.', ws, f'{pid} 방 첫머리 장면'))
+    for c in CHAPTERS:
+        n = c['n']; name, what = FINISH[n]
+        ws = [w for w in ORDER if w in ('haru', 'fruitfly', 'bolt', 'moa') and NAME[w].replace('the ', '') in what]
+        out.append(scene_job(f'finish_ch{n:02d}', '필살기', n, f'{n}장 필살기 「{name}」', '1536x864', 'Dynamic special-move action illustration for a game cut-in, wide 16:9.',
+                             what + f' The boss: {BOSS[c["bkey"]]}. Dramatic diagonal composition, speed lines and bright pixel sparkles, but still friendly and cartoonish, nobody hurt.',
+                             what.split(';')[0].split('. ')[0] + '. Speed lines and sparkles.', ws or ['fruitfly', 'haru'], f'{n}장 보스전 승리 연출'))
+    for c in CHAPTERS:
+        n = c['n']
+        out.append({'key': f'skill_ch{n:02d}', 'use': '스킬', 'part': n, 'alt': f'{n}장 스킬 카드 그림', 'size': '1024x1024', 'refs': [STYLE_REF], 'after': None,
+                    'prompt': '\n'.join(['Skill card emblem illustration for a collectible card game, square 1:1.', ART + ' Match the attached reference only for the pixel style and colors.',
+                                         'A single emblem object centered on a soft lavender-to-cream circular glow, ornate thin gold card-corner decorations, plenty of margin. No characters.',
+                                         f'Emblem: {SKILL_ART[n]}.', 'No text, letters, numbers or logos in the image.']),
+                    'prompt_soft': '\n'.join(['Skill card emblem, square.', ART_SOFT, f'Emblem: {SKILL_ART[n]}.', 'No text in the image.']), 'path': f'{n}장 스킬 카드 · 모험 일지'})
+    for r, look in RANK.items():
+        out.append({'key': f'rank_{r}', 'use': '계급', 'part': 0, 'alt': f'하루 계급 {r}단계', 'size': '1024x1536', 'refs': [SHEET['haru'], STYLE_REF], 'after': None, 'characters': ['haru'],
+                    'prompt': '\n'.join(['Full-body character portrait for a game level-up screen, tall 2:3.', ART + ' ' + MATCH,
+                                         "Keep Haru's look from the attached character sheet (face, hair, colors).",
+                                         'Pure white background with no scenery, the whole figure centered and fully inside the frame with margin, triumphant pose.',
+                                         'Character: ' + WHO['haru'].split('; fantasy addition')[0] + f'; rank outfit: {look}.', END]),
+                    'prompt_soft': '\n'.join(['Full-body character portrait, tall.', ART_SOFT, 'Pure white background.', 'Character: Haru, ' + look + '.', END]), 'path': '레벨업 화면 · 모험 일지'})
     return out
 
 
 GUIDE = '''테크노마기아 연대기 GPT 이미지 API 작업 꾸러미 — 연구실 식구들의 이세계 인공지능 모험
 
-그림 {n}장 (표지 {nc}장 · 보스 {nb}장 · 지도 표지 {nl}장). 참고 그림 {nr}개(연구실 식구 시트 6 + 픽셀 화풍 참고 1).
+그림 {n}장 (표지 {nc} · 보스 {nb} · 지도 표지 {nl} · 방 장면 {ns} · 필살기 {nf} · 스킬 카드 {nk} · 하루 계급 {nr2}). 참고 그림 {nr}개(연구실 식구 시트 6 + 픽셀 화풍 참고 1).
+이미 만든 그림(out/ 에 있는 것)은 건너뛰므로, 1차 out/ 폴더를 그대로 두고 이 jobs.jsonl로 바꿔 실행하면 새 그림만 만듭니다.
 화풍은 kisa 묶음과 같습니다(16-bit RPG 픽셀 · 밝은 낮 · 흰 바탕 · 라벤더/민트/분홍 + 놋쇠·양피지색).
 
 1) 한 번만:  pip install openai pillow
@@ -186,13 +224,13 @@ GUIDE = '''테크노마기아 연대기 GPT 이미지 API 작업 꾸러미 — �
      macOS/Linux:  export OPENAI_API_KEY="키"
      Windows(PowerShell):  $env:OPENAI_API_KEY="키"
 2) 이 zip을 푼 폴더에서:
-     python gpt_images.py . --dry-run        장수와 어림 비용 보기 (medium 기준 약 {cost:.1f}달러)
+     python gpt_images.py . --dry-run        남은 장수와 어림 비용 보기 (전부 새로 만들면 medium 기준 약 {cost:.1f}달러)
      python gpt_images.py . --limit 2        먼저 2장 시험 → out/ 폴더 확인
-     python gpt_images.py . --budget 8       나머지 (8달러 넘으면 멈춤, 다시 실행하면 이어서)
+     python gpt_images.py . --budget 15      나머지 (15달러 넘으면 멈춤, 다시 실행하면 이어서)
      python gpt_images.py . --only cover_ch03 --quality high   한 장만 다시 (out/에서 그 파일을 먼저 지움)
    kisa 묶음처럼 run_all.py와 함께 돌리려면 이 폴더를 technomagia 이름으로 그 옆에 두면 됩니다.
 3) 다 되면 out/ 폴더(와 log.csv)를 zip으로 묶어 보내 주세요. 파일 이름은 그대로 둡니다.
-   받으면 표지 1280×720, 보스 512×512, 지도 표지 160×160 WebP로 맞춰 art/gen/ 에 넣고 다시 빌드합니다
+   받으면 표지·필살기 1280×720, 장면 960×540, 보스 512×512, 스킬 360×360, 계급 400×600, 지도 표지 160×160 WebP로 맞춰 art/gen/ 에 넣고 다시 빌드합니다
    (python scripts/import_images.py 결과.zip → python src/build.py).
 
 - 보스의 흔들림(weak)·쓰러짐(down) 그림은 등장(appear) 그림을 참고 그림으로 삼아 나중에 만듭니다(같은 괴물로 보이게).
@@ -216,7 +254,7 @@ def write_pack(ROOT, R):
     lines = '\n'.join(f'  {r["key"]:26s} {r["size"]:9s} {r["path"]:22s} {r["alt"]}' for r in R)
     cnt = lambda u: sum(1 for r in R if r['use'] == u)
     open(os.path.join(d, '00_안내.txt'), 'w', encoding='utf-8').write(
-        GUIDE.format(n=len(R), nc=cnt('표지'), nb=cnt('보스'), nl=cnt('지도'), nr=len(refs), cost=len(R) * 0.06, lines=lines))
+        GUIDE.format(n=len(R), nc=cnt('표지'), nb=cnt('보스'), nl=cnt('지도'), ns=cnt('장면'), nf=cnt('필살기'), nk=cnt('스킬'), nr2=cnt('계급'), nr=len(refs), cost=len(R) * 0.06, lines=lines))
 
 
 def write_manifest(ROOT, SITE, CHAPTERS, built, art):

@@ -9,6 +9,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SRC = os.path.join(ROOT, 'src')
 sys.path.insert(0, os.path.join(SRC, 'content'))
 from tm_site import SITE, CAST, CAST_ORDER, PARTS, CHAPTERS, AHNBOAT  # noqa: E402
+sys.path.insert(0, os.path.join(SRC, 'content'))
+from scenes import FINISH, TITLES  # noqa: E402
+PAGEINFO = {}
 
 FONTS = ('<link rel="preconnect" href="https://cdn.jsdelivr.net">'
          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">'
@@ -163,10 +166,11 @@ def duel_block(d):
             f'<div class="say who-doctor judge"><div class="pf pf-doctor-E09" aria-hidden="true"></div><div class="box"><span class="nm">박사 · 심판</span><div class="verdict"></div></div></div></div>')
 
 
-def skill_block(sk):
+def skill_block(sk, n=0):
     back = ''.join(f'<li>{esc(x)}</li>' for x in sk['back'])
+    sa = art(f'skill_ch{n:02d}')
     return (f'<section id="skill" class="win guild"><span class="tag">스킬 카드</span><div class="skill" data-skill="{sk["id"]}">'
-            f'<div class="card"><div class="face"><span class="px small" style="color:var(--gold)">SKILL CARD</span><h3>「{esc(sk["name"])}」</h3><p>{esc(sk["front"])}</p></div>'
+            f'<div class="card"><div class="face front">' + (f'<img class="art" src="{sa}" alt="">' if sa else '') + '<span class="px small" style="color:var(--gold)">SKILL CARD</span><h3>「{esc(sk["name"])}」</h3><p>{esc(sk["front"])}</p></div>'
             f'<div class="face back"><h3>「{esc(sk["name"])}」</h3><ol>{back}</ol></div></div>'
             f'<p style="text-align:center"><button class="btn gold" type="button">카드 획득하기</button></p></div></section>')
 
@@ -200,13 +204,13 @@ def page_html(ch, mod, pg, idx):
             f'<p class="byline">글 · {SITE["author"]} ({SITE["org"]}) · 「{SITE["title"]}」 {ch["n"]}장 「{esc(ch["title"])}」</p>'
             f'{series(ch, pid)}{kpis(pg["kpis"])}<aside class="prereq">{pg["prereq"]}</aside></header>')
     # 지령
-    boss_appear = ''
+    boss_appear = ''; scimg = art(f'sc_{pid}')
     if pg.get('boss') and not pg.get('boss_fight'):
         b = pg['boss']; boss_appear = boss_card(b, art(f'boss_{b["key"]}_appear') or boss_svg(b['key']))
     brief = (f'<section id="brief" class="win guild"><span class="tag">퀘스트 지령</span>'
              f'{say({"who": "sia", "e": "E08", "text": "<span class=quest>" + esc(pg["quest"]) + "</span>", "right": False}, part, mk)}'
              f'<div class="scene">' + ''.join(f'<p>{mk(p)}</p>' for p in pg['scene']) + '</div>'
-             + (f'<figure class="sc"></figure>' if False else '') + boss_appear +
+             + (f'<figure class="sc"><img src="{scimg}" alt="{esc(pg["title"])} 장면 그림" loading="lazy"></figure>' if scimg else '') + boss_appear +
              ''.join(say(s, part, mk) for s in pg['talk']) + '</section>')
     # 실습
     labs = ''
@@ -238,7 +242,7 @@ def page_html(ch, mod, pg, idx):
                      f'<div id="after-boss" class="explain" style="display:none"><b>{esc(pg.get("after_title", "쓰러짐 — 그리고"))}</b><p>{mk(pg["after_boss"])}</p></div>'
                      + ''.join(Qz(q) for q in pg.get('boss_quiz', [])) +
                      '</section>')
-    skill = skill_block(C['skill']) if pg.get('boss_fight') else ''
+    skill = skill_block(C['skill'], ch['n']) if pg.get('boss_fight') else ''
     # A 공방 부록
     codes = ''
     for j, (fn, title, desc, result) in enumerate(pg['code'], 1):
@@ -325,6 +329,10 @@ def page_html(ch, mod, pg, idx):
              f'<script type="application/ld+json" id="kg-ld">{json.dumps(ld, ensure_ascii=False)}</script>'
              f'<script type="application/json" id="refs-csl">{json.dumps(csl, ensure_ascii=False)}</script>'
              f'<script type="application/json" id="page-meta">{json.dumps(meta, ensure_ascii=False)}</script>')
+    if pg.get('boss_fight'):
+        fin = {'name': FINISH[ch['n']][0], 'img': art('finish_ch%02d' % ch['n'])}
+        datas += f'<script type="application/json" id="tm-finish">{json.dumps(fin, ensure_ascii=False)}</script>'
+    PAGEINFO.setdefault(ch['n'], []).append({'id': pid, 'slug': pg['slug'], 'title': pg['title'], 'q': qn[0], 'l': len(pg['labs'])})
     nav = (f'<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>테크노마기아</a><a class="crumb" href="../index.html#region-{part}">{P["region"]}</a><span class="crumb">{ch["n"]}장 · {pid}</span>'
            f'<div class="links"><a href="#brief">지령</a>' + ''.join(f'<a href="#lab{i}">실습{i}</a>' for i in range(1, len(pg['labs']) + 1)) +
            ('<a href="#boss">보스전</a>' if pg.get('boss_fight') else '') + '<a href="#code">A 공방</a><a href="#prompt">B AI</a><a href="#terms">C 용어</a><a href="#teach">F 교육자</a></div>'
@@ -335,7 +343,7 @@ def page_html(ch, mod, pg, idx):
     return wrap_html(title, f'{SITE["title"]} {pid}: {plain(pg["lead"])[:140]}', url, body, datas, js, part, pg['slug'], ch['dir'], f'{ch["dir"]}/{pid}', extra_faces=DUEL_FACES if pg.get('duel') else None)
 
 
-def wrap_html(title, desc, url, body, datas, js, part, slug, d, pageid, extra_faces=None):
+def wrap_html(title, desc, url, body, datas, js, part, slug, d, pageid, extra_faces=None, root='../'):
     faces = set(re.findall(r'pf-([a-z0-9]+)-(E\d\d)', body))
     for who, codes in (extra_faces or {}).items():
         for c in codes: faces.add((who, c))
@@ -346,7 +354,7 @@ def wrap_html(title, desc, url, body, datas, js, part, slug, d, pageid, extra_fa
             f'<link rel="alternate" hreflang="ko" href="{url}">{alt}<link rel="alternate" hreflang="x-default" href="{url}">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="article">'
             f'<meta name="theme-color" content="#0b0f1e">{FONTS}<style>{CSS}{pcss}</style></head>'
-            f'<body class="{PARTS[part]["cls"]}" data-page="{pageid}">{body}{datas}<script>{js}</script></body></html>')
+            f'<body class="{PARTS[part]["cls"]}" data-page="{pageid}" data-root="{root}">{body}{datas}<script>{js}</script></body></html>')
 
 
 COVERJS = open(os.path.join(SRC, 'js', 'cover.js'), encoding='utf-8').read()
@@ -357,7 +365,40 @@ def build_index(built):
     from index_content import index_body
     body, datas = index_body(SITE, CAST, CAST_ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf)
     js = TMJS + '\n' + COVERJS + '\n' + open(os.path.join(SRC, 'js', 'map.js'), encoding='utf-8').read()
-    return wrap_html(f'{SITE["title"]} — 연구실 식구들의 이세계 인공지능 모험', SITE['tagline'], SITE['base'] + 'index.html', body, datas, js, 1, 'index', '', 'index')
+    return wrap_html(f'{SITE["title"]} — 연구실 식구들의 이세계 인공지능 모험', SITE['tagline'], SITE['base'] + 'index.html', body, datas, js, 1, 'index', '', 'index', root='')
+
+
+def build_journal():
+    site = {'chapters': [], 'levels': [], 'titles': TITLES}
+    for c in CHAPTERS:
+        if c['n'] not in PAGEINFO:
+            continue
+        mod = load(c['dir'])
+        site['chapters'].append({'n': c['n'], 'dir': c['dir'], 'title': c['title'], 'boss': c['boss'], 'bkey': c['bkey'], 'part': c['part'], 'spot': c['spot'],
+                                 'pages': PAGEINFO[c['n']], 'skill': {'id': mod.CHAPTER['skill']['id'], 'name': mod.CHAPTER['skill']['name'], 'front': mod.CHAPTER['skill']['front']},
+                                 'finish': FINISH[c['n']][0]})
+    nav = ('<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a><span class="crumb">모험 일지</span>'
+           '<div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div>'
+           '<div class="hud"><span id="langSw"></span></div></div></nav>')
+    body = (nav + '<main class="wrap">'
+            '<header class="hero"><div class="kicker">ADVENTURE LOG</div><h1>모험 일지</h1><p class="lead">읽은 방, 해 본 실습, 맞힌 퀴즈, 쓰러뜨린 보스가 경험치가 된다. 레벨이 오를 때마다 하루의 칭호가 바뀐다.</p>'
+            '<aside class="prereq">기록은 이 브라우저에만 저장된다. 다른 기기로 옮기려면 아래 [기록 내보내기] → 새 기기에서 [불러오기].</aside></header>'
+            '<section id="profile" class="win"><span class="tag">상태창</span><div class="jprof"><div class="por" id="jpor"></div><div>'
+            '<div class="jlv" id="jlv">Lv.1</div><div class="px" id="jttl" style="color:var(--ink);font-size:18px">견습생</div>'
+            '<div class="jbar"><i id="jbar"></i></div><p class="small" id="jnext"></p><div class="stats" id="jstats"></div></div></div></section>'
+            '<section id="board" class="win"><span class="tag">능력치와 퀘스트 현황</span><div class="jgrid"><div><canvas id="jradar" width="340" height="320" aria-label="능력치 그래프"></canvas>'
+            '<p class="small">탐험=읽은 방 · 실습=해 본 실습 · 지식=맞힌 퀴즈 · 정확=처음 답한 퀴즈의 정답률 · 전투=쓰러뜨린 보스 · 수집=스킬 카드</p></div>'
+            '<div class="tblwrap"><table class="qboard" id="jboard"></table></div></div></section>'
+            '<section id="cards" class="win guild"><span class="tag">스킬 카드 수집</span><div class="cards" id="jcards"></div></section>'
+            '<section id="log" class="win"><span class="tag">최근 기록</span><ul class="jlog" id="jlog"></ul>'
+            '<div class="ctrl" style="margin-top:12px"><button class="btn" type="button" id="jexp">기록 내보내기</button><label class="btn" style="cursor:pointer">불러오기<input type="file" id="jimp" accept=".json,application/json" hidden></label>'
+            '<button class="btn" type="button" id="jreset">기록 지우기</button><span class="small" id="jmsg"></span></div></section></main>'
+            f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]})</p></div></footer>')
+    faces = 'pf-haru-E01 pf-haru-E13'
+    body += f'<div hidden class="pf {faces}"></div>'
+    datas = f'<script type="application/json" id="tm-site">{json.dumps(site, ensure_ascii=False)}</script>'
+    js = TMJS + '\n' + open(os.path.join(SRC, 'js', 'journal.js'), encoding='utf-8').read()
+    return wrap_html(f'모험 일지 — {SITE["title"]}', '레벨, 경험치, 스킬 카드와 보스 전적', SITE['base'] + 'journal.html', body, datas, js, 1, 'journal', '', 'journal', root='')
 
 
 def main():
@@ -377,6 +418,7 @@ def main():
         built[ch['n']] = [pg['slug'] for pg in mod.PAGES]
         for f in glob.glob(os.path.join(ROOT, 'code', name, '*.py')):
             open(f.replace('.py', '.ipynb'), 'w', encoding='utf-8').write(ipynb(open(f, encoding='utf-8').read()))
+    open(os.path.join(ROOT, 'journal.html'), 'w', encoding='utf-8').write(build_journal())
     idx = build_index(built)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx)
     print('index.html', len(idx) // 1024, 'KB')

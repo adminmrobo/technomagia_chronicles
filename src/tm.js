@@ -40,6 +40,80 @@ TM.say = function(who, code, name, text, right){
   return TM.el('div', {'class':'say who-'+who+(right?' r':'')}, [pf, box]);
 };
 
+
+/* ── 레벨·경험치 (이 브라우저에만 저장) ── */
+var LV = [0, 200, 600, 1200, 2000, 3000, 4300, 5800, 7600, 9800];
+var TITLES = ['견습생', '수습 기공사', '기공사', '숙련 기공사', '마도학자', '대마도학자', '현자', '대현자', '마법사 후보', '테크노마기아의 마법사'];
+TM.LV = LV; TM.TITLES = TITLES;
+TM.root = function(){ return document.body.getAttribute('data-root') || ''; };
+TM.xp = function(){ var s = TM.store.get('tm-xp', null) || {}; s.xp = s.xp || 0; s.got = s.got || {}; s.quiz = s.quiz || {}; s.boss = s.boss || {}; s.log = s.log || []; return s; };
+TM.level = function(x){ var l = 1; for(var i = 0; i < LV.length; i++) if(x >= LV[i]) l = i + 1; return l; };
+TM.levelInfo = function(x){ var l = TM.level(x), a = LV[l - 1], b = LV[l]; return {lv:l, title:TITLES[l - 1], cur:x - a, need:b ? b - a : 0, frac:b ? (x - a) / (b - a) : 1, next:b ? TITLES[l] : null, toNext:b ? b - x : 0}; };
+TM.rankOf = function(l){ return Math.min(5, Math.ceil(l / 2)); };
+var queue = [], busy = false;
+function overlay(fn){ queue.push(fn); if(!busy) nextOverlay(); }
+function nextOverlay(){ var f = queue.shift(); if(!f){ busy = false; return; } busy = true; f(nextOverlay); }
+TM.overlay = overlay;
+function reduced(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function toast(t, cls){
+  var box = TM.$('#tm-toasts'); if(!box){ box = TM.el('div', {id:'tm-toasts', 'aria-live':'polite'}); document.body.appendChild(box); }
+  var e = TM.el('div', {'class':'toast ' + (cls || ''), text:t}); box.appendChild(e);
+  setTimeout(function(){ e.classList.add('out'); }, 2200); setTimeout(function(){ e.remove(); }, 2700);
+}
+TM.toast = toast;
+TM.gain = function(id, amt, label, edit){
+  var s = TM.xp(); if(s.got[id]){ if(edit){ edit(s); TM.store.set('tm-xp', s); } return false; }
+  var before = TM.level(s.xp); s.got[id] = 1; s.xp += amt;
+  s.log.unshift({t:Date.now(), a:amt, l:label, p:document.body.getAttribute('data-page') || ''}); s.log = s.log.slice(0, 40);
+  if(edit) edit(s); TM.store.set('tm-xp', s);
+  toast('+' + amt + ' XP · ' + label); hudLv(true);
+  var after = TM.level(s.xp); if(after > before) overlay(function(done){ levelUp(after, done); });
+  return true;
+};
+function hudLv(pulse){
+  var c = TM.$('#lvchip'); if(!c) return; var s = TM.xp(), I = TM.levelInfo(s.xp);
+  TM.$('b', c).textContent = 'Lv.' + I.lv; TM.$('.ttl', c).textContent = I.title; TM.$('.xpbar>i', c).style.width = Math.round(I.frac * 100) + '%';
+  c.title = '모험 일지 · 경험치 ' + s.xp + (I.next ? ' · 다음 칭호까지 ' + I.toNext : '');
+  if(pulse){ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }
+}
+function initLv(){
+  var hud = TM.$('nav.top .hud'); if(!hud || TM.$('#lvchip')) return;
+  var chip = TM.el('a', {id:'lvchip', href:TM.root() + 'journal.html', 'class':'lvchip'}, [TM.el('b', {text:'Lv.1'}), TM.el('span', {'class':'ttl', text:'견습생'}), TM.el('span', {'class':'bar xpbar'}, [TM.el('i')])]);
+  hud.insertBefore(chip, hud.firstChild); hudLv(false);
+}
+function levelUp(l, done){
+  var I = TM.levelInfo(LV[l - 1]);
+  var img = TM.el('img', {src:TM.root() + 'art/gen/rank_' + TM.rankOf(l) + '.webp', alt:'하루 — ' + I.title});
+  img.onerror = function(){ img.remove(); };
+  var ov = TM.el('div', {id:'tm-lvup', role:'dialog', 'aria-label':'레벨 업'}, [
+    TM.el('div', {'class':'card'}, [TM.el('div', {'class':'rays'}), img, TM.el('div', {'class':'big', text:'LEVEL UP!'}),
+      TM.el('div', {'class':'lvl', text:'Lv.' + l + ' · ' + I.title}),
+      TM.el('p', {'class':'small', text:l < LV.length ? '다음 칭호 「' + TITLES[l] + '」까지 ' + (LV[l] - LV[l - 1]) + ' XP' : '모든 칭호를 얻었다. 귀환의 문이 빛난다.'}),
+      TM.el('button', {'class':'btn gold', type:'button', text:'계속'})])]);
+  document.body.appendChild(ov);
+  var close = function(){ ov.remove(); done(); };
+  TM.$('button', ov).addEventListener('click', close); ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  setTimeout(function(){ TM.$('button', ov).focus(); }, 50);
+}
+/* 필살기 컷인 (보스전 승리) */
+TM.finisher = function(done){
+  var F = {}; try{ F = JSON.parse(TM.$('#tm-finish').textContent); }catch(e){}
+  if(reduced() || !F.name){ toast('필살기 · ' + (F.name || '승리!'), 'gold'); done(); return; }
+  var kids = [TM.el('div', {'class':'lines'}), TM.el('div', {'class':'band'}, F.img ? [TM.el('img', {src:F.img, alt:''})] : []),
+              TM.el('div', {'class':'name'}, [TM.el('small', {text:'필살기'}), TM.el('span', {text:F.name})]), TM.el('div', {'class':'flash'}), TM.el('p', {'class':'skip', text:'눌러서 넘기기'})];
+  var ov = TM.el('div', {id:'tm-fin', role:'dialog', 'aria-label':'필살기 ' + F.name}, kids);
+  document.body.appendChild(ov);
+  var t, closed = false, close = function(){ if(closed) return; closed = true; clearTimeout(t); ov.classList.add('out'); setTimeout(function(){ ov.remove(); done(); }, 250); };
+  ov.addEventListener('click', close); t = setTimeout(close, 2600);
+};
+function initLabs(){
+  var pid = document.body.getAttribute('data-page'); if(!pid || pid === 'index' || pid === 'journal') return;
+  TM.$$('.panel').forEach(function(p, i){
+    var hit = function(){ p.removeEventListener('click', hit, true); p.removeEventListener('input', hit, true); TM.gain('lab:' + pid + ':' + i, 15, '실습 ' + (i + 1)); };
+    p.addEventListener('click', hit, true); p.addEventListener('input', hit, true);
+  });
+}
+
 /* 용어 말풍선 */
 function initGlossary(){
   var GL = {};
@@ -73,8 +147,10 @@ function initQuiz(){
       b.addEventListener('click', function(){
         if(q.classList.contains('done')) return;
         q.classList.add('done'); quizDone++; updateHud();
-        var ok = b.getAttribute('data-k') === ans;
+        var ok = b.getAttribute('data-k') === ans, pid = document.body.getAttribute('data-page'), qk = pid + ':' + q.id;
         b.classList.add(ok ? 'ok' : 'no');
+        var mark = function(s){ if(ok || s.quiz[qk] == null) s.quiz[qk] = ok ? 1 : 0; };
+        if(ok) TM.gain('quiz:' + qk, 20, '퀴즈 정답', mark); else { var s0 = TM.xp(); mark(s0); TM.store.set('tm-xp', s0); }
         if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
         var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','정답!') : TM.t('no','아쉬워요.')) + '</b> ');
       });
@@ -95,7 +171,7 @@ function initRead(){
     if(rb) rb.style.width = (p*100) + '%';
     if(bar) bar.style.width = (p*100) + '%';
     if(pct) pct.textContent = Math.round(p*100) + '%';
-    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); }
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); if(pageId !== 'index' && pageId !== 'journal') TM.gain('read:' + pageId, 10, '방 탐험'); }
   }
   window.addEventListener('scroll', on, {passive:true}); on();
   /* 장 알약·던전 지도에 다 읽은 표시 */
@@ -134,7 +210,7 @@ function initCopy(){
 function initSkill(){
   TM.$$('.skill').forEach(function(s){
     var btn = TM.$('button', s);
-    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); if(btn) btn.textContent = TM.t('got','획득 완료! 세계지도에 표시됨'); };
+    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); TM.gain('skill:' + s.getAttribute('data-skill'), 50, '스킬 카드 획득'); if(btn) btn.textContent = TM.t('got','획득 완료! 세계지도에 표시됨'); };
     if(btn) btn.addEventListener('click', go);
     if(TM.progress().chapters[s.getAttribute('data-skill')]) s.classList.add('flip');
   });
@@ -160,6 +236,11 @@ TM.duel = function(root, cfg){
     if(ann) ann.innerHTML = cfg.announce ? cfg.announce(res, code) : '';
     root.classList.add('shown');
     if(cfg.onResult) cfg.onResult(code, res);
+    var pid = document.body.getAttribute('data-page'), RANKC = {F:3, C:2, D:2, R:1, X:0};
+    var keep = function(s){ var o = s.boss[pid]; if(o == null || RANKC[code] > RANKC[o]) s.boss[pid] = code; };
+    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, '보스 격파!', keep); done(); }); });
+    else if(code === 'D' || code === 'C') TM.gain('bossd:' + pid, 40, '보스전 판정', keep);
+    else { var s1 = TM.xp(); keep(s1); TM.store.set('tm-xp', s1); if(code === 'X') toast('실격 — 경험치 없음', 'bad'); }
   });
 };
 
@@ -218,7 +299,7 @@ TM.knn = function(data, x, y, k){
 };
 
 document.addEventListener('DOMContentLoaded', function(){
-  initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); updateHud();
+  initLv(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
   (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
 });
 })();

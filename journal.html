@@ -1,0 +1,765 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모험 일지 — 테크노마기아 연대기</title><meta name="description" content="레벨, 경험치, 스킬 카드와 보스 전적"><link rel="canonical" href="https://adminmrobo.github.io/technomagia_chronicles/journal.html"><link rel="alternate" hreflang="ko" href="https://adminmrobo.github.io/technomagia_chronicles/journal.html"><link rel="alternate" hreflang="en" href="https://adminmrobo.github.io/technomagia_chronicles/journal.en.html"><link rel="alternate" hreflang="zh" href="https://adminmrobo.github.io/technomagia_chronicles/journal.zh.html"><link rel="alternate" hreflang="ja" href="https://adminmrobo.github.io/technomagia_chronicles/journal.ja.html"><link rel="alternate" hreflang="uz" href="https://adminmrobo.github.io/technomagia_chronicles/journal.uz.html"><link rel="alternate" hreflang="ru" href="https://adminmrobo.github.io/technomagia_chronicles/journal.ru.html"><link rel="alternate" hreflang="vi" href="https://adminmrobo.github.io/technomagia_chronicles/journal.vi.html"><link rel="alternate" hreflang="x-default" href="https://adminmrobo.github.io/technomagia_chronicles/journal.html"><meta property="og:title" content="모험 일지 — 테크노마기아 연대기"><meta property="og:description" content="레벨, 경험치, 스킬 카드와 보스 전적"><meta property="og:type" content="article"><meta name="theme-color" content="#0b0f1e"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><style>/* 테크노마기아 연대기 — 어두운 JRPG 게임 UI (build.py가 각 HTML에 인라인으로 넣는다)
+   원칙: 바탕은 남색 섞인 검정, 창은 짙은 남색 + 밝은 테두리. 실습 판(.panel)과 캔버스는 양피지(밝은 바탕) 그대로 둔다. */
+:root{
+  --bg:#0b0d1a; --bg2:#12152b; --win:#151a33; --win2:#1f2650; --ink:#e7e9f3; --dim:#b6bcd8; --mute:#8a92b4; --head:#f4d98c;
+  --frame:#8d9be8; --frame-d:#2a3163; --shadow:#04050c; --grid:rgba(141,155,232,.05);
+  --ok:#43d695; --bad:#ff6b6b; --warn:#f2b54a; --quiz:#7fb0ff; --proc:#ff7ab8; --gold:#f2c94c; --gold-bg:#ffd34d;
+  --guild:#e8964d; --guild-l:rgba(232,150,77,.12);
+  --ins:rgba(255,255,255,.04); --ins-g:rgba(67,214,149,.12); --ins-r:rgba(255,107,107,.12); --ins-a:rgba(242,181,74,.12);
+  --c-haru:#ff7aa8; --c-doctor:#b48cff; --c-fruitfly:#ff7366; --c-jupanbot:#43d695; --c-sia:#aab4dc; --c-moa:#ffad4d; --c-npc:#dcae63; --c-x:#9aa0b8;
+  --px:"Galmuri11","Galmuri9",ui-monospace,monospace;
+  --tx:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* 양피지 판: 실습·캔버스 영역은 밝은 바탕 색 체계를 그대로 쓴다 */
+.panel,.parch{--win:#fbf6e8; --win2:#efe6cf; --ink:#1b2340; --dim:#46507a; --mute:#7880a0; --head:#1f2a52; --frame:#1f2a52; --frame-d:#c9bfa3;
+  --ok:#17905a; --bad:#cf3a3a; --warn:#a86a00; --quiz:#2a62c9; --gold:#b07800; --guild-l:#f6ead2;
+  --ins:#f3eedf; --ins-g:#e3f4ea; --ins-r:#fbe6e4; --ins-a:#fbf0d4;
+  --c-haru:#d43f78; --c-doctor:#7a48cc; --c-fruitfly:#cc3326; --c-jupanbot:#13865a; --c-sia:#56607e; --c-moa:#c06400; --c-npc:#8f6224;
+  color:var(--ink); color-scheme:light}
+.part2{--guild:#43d695;--guild-l:rgba(67,214,149,.12)}
+.part3{--guild:#7f9bff;--guild-l:rgba(127,155,255,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.78 var(--tx);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+a{color:var(--quiz)}
+img,canvas,svg{max-width:100%}
+canvas.pixel,img.pixel{image-rendering:pixelated}
+h1,h2,h3,.px{font-family:var(--px);letter-spacing:.01em;font-weight:400;color:var(--head)}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:.2em 0}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.35;margin:0}
+h3{font-size:18px;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+b,strong{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sub{color:var(--dim);margin:.3em 0 1em}
+.small{font-size:13px;color:var(--dim)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+
+/* ── 게임 창 (흰 창 + 남색 픽셀 테두리 + 각진 그림자) ── */
+.win{position:relative;background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow),0 0 0 1px #000 inset;padding:20px 20px 16px;margin:30px 0 26px}
+.win.thin{padding:12px 14px}
+.win>.tag{position:absolute;top:-15px;left:14px;background:var(--frame);color:#0b0d1a;font:13px var(--px);padding:3px 10px}
+.win.guild{border-color:var(--frame)}
+.win.guild>.tag{background:var(--guild)}
+.win.bosswin{border-color:var(--bad);box-shadow:5px 5px 0 var(--shadow),0 0 18px rgba(255,107,107,.25)}
+.win.bosswin>.tag{background:var(--bad)}
+
+/* ── HUD 상단 메뉴 ── */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.96);border-bottom:3px solid var(--frame)}
+nav.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
+nav.top .brand{font:15px var(--px);color:var(--head);text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+nav.top .brand .gem{width:18px;height:18px;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav.top .crumb{font:13px var(--px);color:var(--dim);white-space:nowrap;text-decoration:none}
+nav.top .crumb::before{content:"› ";color:var(--mute)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.top .links a{font:13px var(--px);color:var(--dim);text-decoration:none;padding:4px 7px;white-space:nowrap}
+nav.top .links a:hover{color:#0b0d1a;background:var(--frame)}
+nav.top .hud{display:flex;align-items:center;gap:8px;font:12px var(--px);color:var(--dim);white-space:nowrap}
+.bar{width:90px;height:12px;background:#0b0d1a;border:2px solid var(--frame);position:relative}
+.bar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 6px,#2fb878 6px 8px)}
+#langSel{font:12px var(--px);background:var(--win);color:var(--ink);border:2px solid var(--frame);padding:2px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--guild);z-index:60;width:0}
+
+/* ── 표지 ── */
+header.cover{position:relative;max-width:1180px;margin:16px auto 0;padding:0 12px}
+header.cover .art{position:relative;aspect-ratio:16/9;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;overflow:hidden}
+header.cover.strip .art{aspect-ratio:16/5}
+header.cover .art img,header.cover .art canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;margin:0}
+header.cover .ph{position:absolute;right:8px;bottom:8px;font:11px var(--px);background:var(--win);color:var(--warn);padding:2px 8px;border:2px solid var(--frame)}
+
+/* ── 히어로 ── */
+header.hero{padding:14px 0 4px}
+.kicker{font:13px var(--px);color:var(--guild)}
+.lead{font-size:18px;color:#d7dbef}
+.byline{font-size:13px;color:var(--mute)}
+#series{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#series a{font:12px var(--px);text-decoration:none;color:var(--dim);border:2px solid var(--frame-d);padding:3px 9px;background:var(--win)}
+#series a.on{color:#0b0d1a;background:var(--guild);border-color:var(--guild)}
+#series a.done::after{content:" ✓";color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--win);border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);padding:8px 10px}
+.kpi b{display:block;font:20px var(--px);color:var(--guild)}
+.kpi span{font-size:13px;color:var(--dim)}
+.kpi em{font-style:normal;font-size:11px;color:var(--mute)}
+aside.prereq{font-size:14px;color:var(--dim);border-left:5px solid var(--guild);background:var(--guild-l);padding:6px 12px;margin:10px 0}
+
+/* ── 던전 지도 (장 미니맵) ── */
+.dmap{overflow-x:auto}
+.dmap svg{display:block;min-width:640px;width:100%;height:auto;margin:0}
+.dmap .bgtile{fill:#12152b}
+.dmap .room rect{fill:#1f2650;stroke:var(--frame);stroke-width:3}
+.dmap .room.cur rect{fill:var(--guild)}
+.dmap .room.done rect{fill:#173d33;stroke:var(--ok)}
+.dmap .room text{font:13px var(--px);fill:var(--ink)}
+.dmap .room.cur text{fill:#0b0d1a}
+.dmap .room:hover rect{stroke-width:5}
+.dmap .path{stroke:#7a6236;stroke-width:8;fill:none}
+.dmap .path2{stroke:#f2c94c;stroke-width:2;stroke-dasharray:4 6;fill:none}
+
+/* ── 대화 (JRPG 대화창) ── */
+.say{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;margin:12px 0}
+.say.r{grid-template-columns:1fr 76px}
+.say.r .pf{order:2}
+.say .pf{width:76px;height:76px;border:3px solid var(--who,var(--frame));background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:3px 3px 0 var(--shadow)}
+.say .box{position:relative;background:linear-gradient(#1a2048,#141936);border:3px solid #e7e9f3;box-shadow:3px 3px 0 var(--shadow),0 0 0 2px #0b0d1a inset;padding:9px 14px;min-height:60px}
+.say .nm{font:13px var(--px);color:var(--who,var(--frame));display:block;margin-bottom:2px}
+.say .box p{margin:0}
+.who-haru{--who:var(--c-haru)} .who-doctor{--who:var(--c-doctor)} .who-fruitfly{--who:var(--c-fruitfly)}
+.who-jupanbot{--who:var(--c-jupanbot)} .who-sia{--who:var(--c-sia)} .who-moa{--who:var(--c-moa)} .who-npc{--who:var(--c-npc)} .who-x1,.who-x2,.who-x3{--who:var(--c-x)}
+.pf.npc{display:flex;align-items:center;justify-content:center;font:28px var(--px);color:#fff;background:var(--c-npc)}
+.quest{font:15px var(--px);color:var(--ink);background:rgba(242,201,76,.08);border:2px dashed var(--gold);padding:8px 12px;margin:8px 0;display:block}
+.quest::before{content:"[QUEST] ";color:var(--gold)}
+.scene p{text-indent:.5em}
+
+/* ── 실습 방 ── */
+.lab{margin-top:10px}
+.lvhead{display:flex;align-items:center;gap:12px;margin-top:44px}
+.hex{flex:0 0 46px;height:52px;display:flex;align-items:center;justify-content:center;font:20px var(--px);color:#0b0d1a;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pair>div{padding:10px 12px;border:2px solid var(--frame-d);background:var(--win);font-size:15px}
+.pair .tm{border-left:6px solid #ff8a6b}.pair .ai{border-left:6px solid #ff7ab8}
+.pair>div>b{font:12px var(--px);display:block;margin-bottom:2px}
+.pair .tm>b{color:#ff8a6b}.pair .ai>b{color:#ff7ab8}
+.panel{background:var(--win);border:3px solid #c9a55a;box-shadow:5px 5px 0 var(--shadow),0 0 0 3px #3a2c12 inset;padding:12px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.ctrl input[type=range]{width:150px;accent-color:var(--guild)}
+.btn{font:13px var(--px);color:var(--ink);background:var(--win2);border:2px solid var(--frame);box-shadow:3px 3px 0 var(--shadow);padding:5px 11px;cursor:pointer;border-radius:0}
+.btn:hover{filter:brightness(1.15)}.btn:active{box-shadow:1px 1px 0 var(--shadow);transform:translate(2px,2px)}
+.btn.on,.btn[aria-pressed=true]{background:var(--guild);color:#0b0d1a}
+.panel .btn.on,.panel .btn[aria-pressed=true]{color:#fff;background:#b56a2a}.part2 .panel .btn[aria-pressed=true],.part2 .panel .btn.on{background:#2a8a5f}.part3 .panel .btn[aria-pressed=true],.part3 .panel .btn.on{background:#3b5bc4}
+.btn.gold{background:var(--gold-bg);color:#2b1d00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--quiz);outline-offset:2px}
+.insight{border-left:6px solid var(--mute);background:var(--ins);padding:8px 12px;margin:8px 0;font-size:15px}
+.insight:empty{display:none}
+.insight.g{border-color:var(--ok);background:var(--ins-g)}.insight.r{border-color:var(--bad);background:var(--ins-r)}.insight.a{border-color:var(--gold);background:var(--ins-a)}
+.stamp{display:inline-block;font:11px var(--px);color:var(--warn);border:2px solid var(--warn);padding:1px 6px;transform:rotate(-2deg);margin:4px 0;background:transparent}
+.explain{background:rgba(242,201,76,.07);border:2px solid #7a6236;padding:10px 14px;margin:12px 0}
+.explain>b{font:13px var(--px);color:var(--warn)}
+.bridge{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+.bridge>div{border:2px dashed var(--quiz);padding:8px 12px;font-size:15px;background:rgba(127,176,255,.07)}
+.bridge b{font:12px var(--px);color:var(--quiz)}
+.bridge .lim{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;background:var(--win)}
+.tbl th,.tbl td{border:1px solid var(--frame-d);padding:5px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--win2);font-weight:600}
+.tblwrap{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+canvas{background:#fbfaf5;display:block;margin:6px auto;max-width:100%;height:auto}
+.panel canvas{border:2px solid var(--frame)}
+select{font:14px var(--tx);background:var(--win2);color:var(--ink);border:2px solid var(--frame);padding:2px 4px}
+
+/* ── 퀴즈 ── */
+.tm-q{border:2px solid var(--quiz);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.tm-q .q{font-weight:600}
+.tm-q .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tm-q .opts button{text-align:left;font:15px var(--tx);color:var(--ink);background:var(--win2);border:2px solid #39427a;padding:6px 10px;cursor:pointer}
+.tm-q .opts button:hover{border-color:var(--quiz)}
+.tm-q .opts button.ok{border-color:var(--ok);background:var(--ins-g)}
+.tm-q .opts button.no{border-color:var(--bad);background:var(--ins-r)}
+.tm-q .fb{font-size:14px;color:var(--dim);display:none}
+.tm-q.done .fb{display:block}
+.tm-q .hint{font-size:13px}
+.tm-q .hint summary{cursor:pointer;color:var(--quiz)}
+
+/* ── 보스 ── */
+.boss{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:3px solid var(--bad);box-shadow:4px 4px 0 var(--shadow),0 0 22px rgba(255,107,107,.2);background:linear-gradient(135deg,#2a1020,#151a33);padding:12px;margin:16px 0;animation:bossin .6s steps(6)}
+@keyframes bossin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.boss .bimg{aspect-ratio:1;background-color:#2a0f18;background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid var(--frame);image-rendering:pixelated}
+.boss .bimg.down{filter:grayscale(1) brightness(.8);transform:rotate(90deg);transition:transform .8s steps(4)}
+.boss .bimg.art{background-color:#2a1838;box-shadow:inset 0 0 36px rgba(0,0,0,.55);border-color:var(--bad)}
+.boss .bimg.art.down[style*="--down"]{background-image:var(--down)!important;filter:none;transform:none}
+.boss h3{margin:0;color:var(--bad)}
+.boss .line{font-style:italic;color:#ffb3b3}
+.boss .weak{font:12px var(--px);color:var(--warn)}
+.duel .score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:10px 0}
+.duel .side{border:3px solid currentColor;box-shadow:4px 4px 0 var(--shadow);padding:10px;background:var(--win2)}
+.duel .side.f{color:var(--c-fruitfly)}.duel .side.r{color:var(--c-jupanbot)}
+.duel .side .pf{width:76px;height:76px;margin:0 auto 6px;background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid currentColor}
+.duel .side .small{color:var(--dim)}
+.duel .side .v{font:30px var(--px);color:var(--ink)}
+.duel .vs{font:22px var(--px);color:var(--bad)}
+.duel .verdict{font:16px var(--px);text-align:center;padding:8px;color:var(--head);display:none}
+.duel.shown .verdict{display:block}
+
+/* ── 스킬 카드 ── */
+.skill{perspective:800px;max-width:420px;margin:16px auto}
+.skill .card{position:relative;height:260px;transform-style:preserve-3d;transition:transform .7s}
+.skill.flip .card{transform:rotateY(180deg)}
+.skill .face{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--gold);box-shadow:6px 6px 0 var(--shadow),0 0 24px rgba(242,201,76,.25);background:linear-gradient(160deg,#2b2350,#151a33);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.skill .back{transform:rotateY(180deg);font-size:14px}
+.skill .face h3{margin:0 0 8px;color:var(--head)}
+
+/* ── 섹션 A~F ── */
+.secA pre{background:#080a14;border:2px solid var(--frame-d);padding:10px;overflow:auto;font-size:13px;line-height:1.5;max-height:360px;color:#cfe3ff}
+.prompt-card{border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.prompt-card pre{white-space:pre-wrap;font-size:13px;background:#080a14;color:#dfe5ff;border:1px solid var(--frame-d);padding:8px;max-height:220px;overflow:auto}
+details.more{border:2px solid var(--frame-d);background:var(--win);padding:6px 10px;margin:8px 0}
+details.more summary{cursor:pointer;font:14px var(--px);color:var(--head)}
+.refs li{margin:4px 0;font-size:14px}
+.chk{font-size:13px;color:var(--warn)}
+
+/* ── 용어 말풍선 ── */
+dfn.tm-term{font-style:normal;border-bottom:2px dotted var(--gold);cursor:help}
+#tm-tip{position:absolute;z-index:80;max-width:300px;background:var(--win);color:var(--ink);border:3px solid var(--frame);box-shadow:4px 4px 0 var(--shadow);padding:8px 10px;font-size:13px;display:none}
+#tm-tip b{color:var(--guild);font-family:var(--px);font-weight:400}
+
+/* ── 아웃트로 ── */
+.clear{font:22px var(--px);color:var(--gold);text-align:center;margin:10px 0;text-shadow:0 0 12px rgba(242,201,76,.5)}
+.navbtns{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:14px 0}
+
+/* ── 지식 색인 ── */
+.kg-list{columns:2 260px;font-size:13px}
+.kg-list li{break-inside:avoid;margin:2px 0}
+.kg-list code{color:var(--mute)}
+
+footer{border-top:3px solid var(--frame);margin-top:40px;padding:18px 0 40px;font-size:13px;color:var(--mute);background:#080a14}
+footer b{color:var(--dim)}
+#export p,.refs li,.codenote,footer p{overflow-wrap:anywhere}
+
+/* ── 세계지도 · 지역 지도 (허브) ── */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.mapbar .crumbs{font:14px var(--px);color:var(--head)}
+.mapbar .crumbs a{color:var(--quiz);text-decoration:none}
+.world{position:relative;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1d4f86;overflow:hidden}
+.world canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0;background:#1d4f86}
+.world .node{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid #1f2a52;background:#fff;color:#1f2a52;font:13px var(--px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);z-index:3}
+.world .node.done{background:#dff3e8;border-color:var(--ok);color:var(--ok)}
+.world .node.locked{background:#e7e9f1;color:var(--mute)}
+.world .node .lm{display:none}
+.world.zoomed .node{height:auto;flex-direction:column;padding:4px 6px;gap:2px}
+.world.zoomed .node .lm{display:block;font:11px var(--px);white-space:nowrap}
+.world .node:hover,.world .node.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-bg),3px 3px 0 rgba(0,0,0,.35)}
+.world .rlabel{position:absolute;transform:translate(-50%,-50%);font:14px var(--px);color:#1f2a52;background:#fff;border:3px solid #1f2a52;box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:3px 10px;cursor:pointer;white-space:nowrap;z-index:4}
+.world .rlabel:hover{background:var(--gold-bg)}
+.world .gate{position:absolute;transform:translate(-50%,-50%);width:40px;height:48px;border:3px solid #1f2a52;background:#5b3a8c;cursor:pointer;z-index:3;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.world .gate::after{content:"";position:absolute;inset:6px;background:radial-gradient(circle,#e4c8ff 10%,#8a5ad8 60%,#3b2168 100%)}
+.world .gate.lock::after{background:#2c2142}
+.world .party{position:absolute;width:40px;height:40px;transform:translate(-50%,-115%);background-position:center;background-size:cover;background-color:#fff;border:3px solid #1f2a52;image-rendering:pixelated;transition:left .6s,top .6s;z-index:5}
+.world .shadowx{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);background-position:center;background-size:cover;opacity:.75;cursor:pointer;z-index:2;border-radius:50%}
+.qpanel{background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);padding:12px 14px;min-height:300px}
+.qpanel .btn,a.btn{text-decoration:none;display:inline-block}
+.qpanel p.small b{display:inline}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--dim);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--frame);vertical-align:-2px;margin-right:4px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cast .c{background:var(--win);border:3px solid var(--who,var(--frame));box-shadow:4px 4px 0 var(--shadow);padding:8px;text-align:center}
+.cast .c .pf{width:100%;aspect-ratio:1;background-color:#f3f5fb;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;margin-bottom:6px}
+.cast .c b{font:15px var(--px);display:block;color:var(--who)}
+.cast .c .cls{font:12px var(--px);color:var(--gold)}
+.cast .c p{font-size:13px;color:var(--dim);margin:4px 0}
+.cast .c .ex{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cast .c .ex button{font:11px var(--px);padding:1px 5px;background:var(--win2);color:var(--ink);border:1px solid var(--frame);cursor:pointer}
+
+/* ── 실습 소품 (장 공통) ── */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bin{border:3px solid #8b5a2b;background:#fbf1e2;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.bin b{width:100%;font:12px var(--px);color:#8b5a2b}
+.fruit{width:16px;height:16px;display:inline-block;animation:drop .3s steps(3)}
+.fruit.apple{background:#e5484d;border-radius:50%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.fruit.pear{background:#8fbf2f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fruit.bad{outline:3px solid var(--bad)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.cell{display:block;aspect-ratio:1;border:1px solid #fff}
+tr.del td{text-decoration:line-through;opacity:.45}
+.case.ok{border-color:var(--ok)}.case.bad{border-color:var(--bad)}
+.btn.no{background:#fdecec;border-color:var(--bad)}
+.explain .bar{width:100%;height:14px}
+.explain .br .bar>i{background:repeating-linear-gradient(90deg,#c9932a 0 6px,#e0b24a 6px 8px)}
+
+@media (max-width:640px){
+  body{font-size:15px}
+  .pair{grid-template-columns:1fr}
+  .say{grid-template-columns:56px 1fr}.say.r{grid-template-columns:1fr 56px}
+  .say .pf{width:56px;height:56px}
+  .boss{grid-template-columns:90px 1fr}
+  .win{padding:16px 12px 12px}
+  nav.top .hud .bar,nav.top .crumb{display:none}
+  nav.top .brand{font-size:13px}
+  .world .rlabel{font-size:11px;padding:2px 6px}
+}
+.world .anchor{position:absolute;top:0;left:0;width:1px;height:1px}
+.mapbar .btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold)}
+.panel .say .box,.parch .say .box{background:#fff;border-color:var(--frame);box-shadow:3px 3px 0 var(--frame-d)}
+
+/* ── 레벨 칩 · 토스트 ── */
+.lvchip{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:2px solid var(--gold);padding:2px 8px;background:#1a1730;font:12px var(--px)}
+.lvchip b{color:var(--gold);font-weight:400}
+.lvchip .ttl{color:var(--dim)}
+.lvchip .xpbar{width:64px;height:10px;border-color:var(--gold)}
+.lvchip .xpbar>i{background:repeating-linear-gradient(90deg,var(--gold) 0 5px,#ffe08a 5px 7px);transition:width .6s}
+.lvchip:hover{background:#2a2350}
+.lvchip.pulse{animation:lvp .7s steps(4)}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(242,201,76,.9)}100%{box-shadow:0 0 0 10px rgba(242,201,76,0)}}
+#tm-toasts{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast{font:13px var(--px);color:#0b0d1a;background:var(--gold);border:3px solid #0b0d1a;box-shadow:3px 3px 0 #000;padding:5px 12px;animation:tin .35s steps(4)}
+.toast.bad{background:var(--bad)}.toast.gold{background:#ffe08a}
+.toast.out{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+@keyframes tin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── 레벨 업 ── */
+#tm-lvup{position:fixed;inset:0;z-index:100;background:rgba(4,5,12,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#tm-lvup .card{position:relative;overflow:hidden;width:min(420px,100%);text-align:center;background:linear-gradient(#211a45,#0f1126);border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0d1a,0 0 50px rgba(242,201,76,.45);padding:18px 16px;animation:pop .45s steps(5)}
+#tm-lvup .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(242,201,76,.13) 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite;pointer-events:none}
+#tm-lvup img{position:relative;display:block;height:min(42vh,300px);margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(242,201,76,.5))}
+#tm-lvup .big{position:relative;font:clamp(30px,8vw,46px) var(--px);color:var(--gold);text-shadow:3px 3px 0 #7a4b00,0 0 18px rgba(242,201,76,.8);letter-spacing:.06em;animation:blink 1s steps(2) 3}
+#tm-lvup .lvl{position:relative;font:18px var(--px);color:#fff;margin:4px 0}
+#tm-lvup p{position:relative;color:var(--dim)}
+#tm-lvup .btn{position:relative}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* ── 필살기 컷인 ── */
+#tm-fin{position:fixed;inset:0;z-index:110;background:#04050c;overflow:hidden;cursor:pointer;animation:finin .2s steps(2)}
+#tm-fin.out{opacity:0;transition:opacity .25s}
+#tm-fin .lines{position:absolute;inset:-20%;background:repeating-linear-gradient(-20deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px);animation:slide .5s linear infinite}
+#tm-fin .band{position:absolute;left:-10%;right:-10%;top:18%;height:56%;transform:skewY(-6deg);background:#ffd34d;border-top:6px solid #fff;border-bottom:6px solid #fff;overflow:hidden;animation:bandin .45s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 60px rgba(255,211,77,.5)}
+#tm-fin .band img{position:absolute;left:10%;right:10%;width:80%;height:100%;object-fit:cover;transform:skewY(6deg) scale(1.08);image-rendering:pixelated;animation:pan 2.6s ease-out both}
+#tm-fin .name{position:absolute;left:0;right:0;bottom:9%;text-align:center;animation:namein .5s .35s steps(5) both}
+#tm-fin .name small{display:block;font:14px var(--px);color:var(--gold);letter-spacing:.3em}
+#tm-fin .name span{font:clamp(30px,7vw,64px) var(--px);color:#fff;text-shadow:4px 4px 0 #cf3a3a,-2px -2px 0 #3b5bc4,0 0 24px rgba(255,255,255,.6)}
+#tm-fin .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s .25s steps(3)}
+#tm-fin .skip{position:absolute;right:14px;top:10px;font:12px var(--px);color:var(--mute)}
+@keyframes finin{from{opacity:0}to{opacity:1}}
+@keyframes slide{to{transform:translateX(60px)}}
+@keyframes bandin{from{transform:skewY(-6deg) translateX(-110%)}to{transform:skewY(-6deg)}}
+@keyframes pan{from{transform:skewY(6deg) scale(1.25) translateX(4%)}to{transform:skewY(6deg) scale(1.08)}}
+@keyframes namein{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes flash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+
+/* ── 방 장면 그림 · 스킬 카드 그림 ── */
+figure.sc{margin:12px 0;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;aspect-ratio:16/9;overflow:hidden}
+figure.sc img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;margin:0}
+.skill .art{width:96px;height:96px;margin:0 auto 8px;image-rendering:pixelated;border:3px solid var(--gold);box-shadow:3px 3px 0 #000}
+.skill .face.front{align-items:center;text-align:center}
+
+/* ── 모험 일지 ── */
+.jprof{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.jprof .por{aspect-ratio:2/3;background:radial-gradient(circle at 50% 40%,#3a2f6e,#12152b 70%);border:3px solid var(--gold);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.jprof .por img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.jprof .por .pf{width:100%;height:100%;background-size:contain;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated}
+.jlv{font:clamp(26px,5vw,40px) var(--px);color:var(--gold)}
+.jbar{height:18px;border:3px solid var(--gold);background:#0b0d1a;position:relative;margin:6px 0}
+.jbar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#ffe08a 8px 10px);transition:width 1s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--win2);border:2px solid var(--frame-d);padding:8px 10px}
+.stat b{display:block;font:22px var(--px);color:var(--head)}
+.stat span{font-size:13px;color:var(--dim)}
+.jgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+.jgrid canvas{background:transparent;width:100%;max-width:340px}
+.qboard{width:100%;border-collapse:collapse;font-size:14px}
+.qboard td,.qboard th{border-bottom:1px solid var(--frame-d);padding:6px 6px;text-align:left;vertical-align:middle}
+.qboard th{font:12px var(--px);color:var(--dim);font-weight:400}
+.qboard .mini{width:100%;min-width:60px;height:10px;background:#0b0d1a;border:1px solid var(--frame-d);position:relative}
+.qboard .mini>i{position:absolute;inset:0;background:var(--ok)}
+.qboard .bimg{width:40px;height:40px;background-size:cover;background-position:center;image-rendering:pixelated;border:2px solid var(--frame-d);background-color:#2a1838}
+.badge{font:11px var(--px);padding:1px 6px;border:2px solid currentColor;white-space:nowrap}
+.badge.F{color:var(--ok)}.badge.D,.badge.C{color:var(--warn)}.badge.R,.badge.X{color:var(--bad)}.badge.none{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cardc{border:3px solid var(--gold);background:linear-gradient(160deg,#2b2350,#151a33);padding:8px;text-align:center;box-shadow:4px 4px 0 #000}
+.cardc img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;display:block;background:#0b0d1a}
+.cardc b{display:block;font:13px var(--px);color:var(--head);margin-top:6px}
+.cardc p{font-size:12px;color:var(--dim);margin:2px 0}
+.cardc.lock{border-color:var(--frame-d);filter:grayscale(1) brightness(.55)}
+.cardc.lock img{opacity:.15}
+.jlog{list-style:none;padding:0;margin:0;font-size:14px}
+.jlog li{border-bottom:1px dashed var(--frame-d);padding:4px 0}
+.jlog b{color:var(--gold);font-family:var(--px);font-weight:400}
+@media (max-width:640px){
+  .jprof,.jgrid{grid-template-columns:1fr}
+  .jprof .por{width:200px;margin:0 auto}
+  .lvchip .ttl,.lvchip .xpbar{display:none}
+}
+.pf.pf-haru-E01{background-image:url(data:image/webp;base64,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)}.pf.pf-haru-E13{background-image:url(data:image/webp;base64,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)}</style></head><body class="" data-page="journal" data-root=""><div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a><span class="crumb">모험 일지</span><div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div><div class="hud"><span id="langSw"></span></div></div></nav><main class="wrap"><header class="hero"><div class="kicker">ADVENTURE LOG</div><h1>모험 일지</h1><p class="lead">읽은 방, 해 본 실습, 맞힌 퀴즈, 쓰러뜨린 보스가 경험치가 된다. 레벨이 오를 때마다 하루의 칭호가 바뀐다.</p><aside class="prereq">기록은 이 브라우저에만 저장된다. 다른 기기로 옮기려면 아래 [기록 내보내기] → 새 기기에서 [불러오기].</aside></header><section id="profile" class="win"><span class="tag">상태창</span><div class="jprof"><div class="por" id="jpor"></div><div><div class="jlv" id="jlv">Lv.1</div><div class="px" id="jttl" style="color:var(--ink);font-size:18px">견습생</div><div class="jbar"><i id="jbar"></i></div><p class="small" id="jnext"></p><div class="stats" id="jstats"></div></div></div></section><section id="board" class="win"><span class="tag">능력치와 퀘스트 현황</span><div class="jgrid"><div><canvas id="jradar" width="340" height="320" aria-label="능력치 그래프"></canvas><p class="small">탐험=읽은 방 · 실습=해 본 실습 · 지식=맞힌 퀴즈 · 정확=처음 답한 퀴즈의 정답률 · 전투=쓰러뜨린 보스 · 수집=스킬 카드</p></div><div class="tblwrap"><table class="qboard" id="jboard"></table></div></div></section><section id="cards" class="win guild"><span class="tag">스킬 카드 수집</span><div class="cards" id="jcards"></div></section><section id="log" class="win"><span class="tag">최근 기록</span><ul class="jlog" id="jlog"></ul><div class="ctrl" style="margin-top:12px"><button class="btn" type="button" id="jexp">기록 내보내기</button><label class="btn" style="cursor:pointer">불러오기<input type="file" id="jimp" accept=".json,application/json" hidden></label><button class="btn" type="button" id="jreset">기록 지우기</button><span class="small" id="jmsg"></span></div></section></main><footer><div class="wrap"><p><b>테크노마기아 연대기</b> · 글 안상선 ((주)M-Robo 대표)</p></div></footer><div hidden class="pf pf-haru-E01 pf-haru-E13"></div><script type="application/json" id="tm-site">{"chapters": [{"n": 1, "dir": "ch01", "title": "규칙 주문서로는 부족하다", "boss": "예외의 히드라", "bkey": "hydra", "part": 1, "spot": "물레방아 마을", "pages": [{"id": "1-1", "slug": "1-1_rule_scroll", "title": "규칙 주문서", "q": 4, "l": 2}, {"id": "1-2", "slug": "1-2_endless_exceptions", "title": "예외의 히드라", "q": 4, "l": 2}, {"id": "1-3", "slug": "1-3_show_records", "title": "기록 장부", "q": 4, "l": 2}, {"id": "1-4", "slug": "1-4_record_verdict", "title": "기록 결정", "q": 5, "l": 3}, {"id": "1-5", "slug": "1-5_taught_or_found", "title": "정답표 없는 장부", "q": 5, "l": 3}, {"id": "1-6", "slug": "1-6_golem_reward", "title": "소환 골렘 볼트", "q": 4, "l": 3}, {"id": "1-7", "slug": "1-7_bad_records", "title": "엉터리 장부", "q": 5, "l": 2}], "skill": {"id": "ch01", "name": "학습이란 무엇인가", "front": "규칙을 적는 대신, 기록에서 판단을 배우는 것"}, "finish": "깨끗한 장부!"}, {"n": 2, "dir": "ch02", "title": "틀림 측정기", "boss": "뒤틀린 저울의 미믹", "bkey": "mimic", "part": 1, "spot": "저울 시장", "pages": [{"id": "2-1", "slug": "2-1_feels_good", "title": "기분 저울", "q": 3, "l": 2}, {"id": "2-2", "slug": "2-2_error_meter", "title": "틀림 측정기", "q": 5, "l": 2}, {"id": "2-3", "slug": "2-3_distance_confidence", "title": "거리 자와 확신 벌점", "q": 4, "l": 3}, {"id": "2-4", "slug": "2-4_big_small_mistakes", "title": "자 측정기와 제곱 저울", "q": 5, "l": 3}, {"id": "2-5", "slug": "2-5_design_choice", "title": "두 실수의 저울", "q": 3, "l": 2}, {"id": "2-6", "slug": "2-6_metric_gaming", "title": "뒤틀린 저울의 미믹", "q": 4, "l": 2}, {"id": "2-7", "slug": "2-7_many_meters", "title": "측정기 셋과 손 하나", "q": 4, "l": 2}], "skill": {"id": "ch02", "name": "좋은 측정기의 조건", "front": "기분 말고 숫자로, 숫자 하나 말고 여럿으로, 마지막엔 손으로"}, "finish": "세 바늘과 한 손!"}, {"n": 3, "dir": "ch03", "title": "안개 낀 산 내려가기", "boss": "함정 골짜기의 늪지기", "bkey": "bogkeeper", "part": 1, "spot": "안개 봉우리", "pages": [{"id": "3-1", "slug": "3-1_no_map", "title": "틀림의 산", "q": 4, "l": 2}, {"id": "3-2", "slug": "3-2_slope", "title": "발밑의 기울기", "q": 4, "l": 2}, {"id": "3-3", "slug": "3-3_step_size", "title": "안개 낀 산 내려가기", "q": 3, "l": 2}, {"id": "3-4", "slug": "3-4_overshoot", "title": "튕기는 산길", "q": 3, "l": 2}, {"id": "3-5", "slug": "3-5_too_slow", "title": "해 지는 산길", "q": 3, "l": 2}, {"id": "3-6", "slug": "3-6_false_bottom", "title": "함정 골짜기의 늪지기", "q": 4, "l": 2}, {"id": "3-7", "slug": "3-7_rolling_ball", "title": "굴러 내려가는 공", "q": 4, "l": 2}, {"id": "3-8", "slug": "3-8_handful", "title": "한 줌씩", "q": 5, "l": 1}], "skill": {"id": "ch03", "name": "보폭과 방향", "front": "지도 없이 발밑을 읽고, 알맞은 보폭으로, 멈추면 의심하라"}, "finish": "관성 한 줌 걸음!"}, {"n": 4, "dir": "ch04", "title": "수련 한 바퀴와 오버핏의 그림자", "boss": "암기 골렘", "bkey": "memgolem", "part": 1, "spot": "수련장", "pages": [{"id": "4-1", "slug": "4-1_one_lap", "title": "수련 한 바퀴", "q": 4, "l": 2}, {"id": "4-2", "slug": "4-2_memorize_understand", "title": "외우기와 이해하기", "q": 4, "l": 2}, {"id": "4-3", "slug": "4-3_scores_split", "title": "오버핏의 그림자", "q": 4, "l": 3}, {"id": "4-4", "slug": "4-4_underfit", "title": "덜 배운 기계", "q": 3, "l": 2}, {"id": "4-5", "slug": "4-5_complexity", "title": "선 세 개", "q": 3, "l": 1}, {"id": "4-6", "slug": "4-6_early_stop", "title": "일찍 멈추기", "q": 3, "l": 2}, {"id": "4-7", "slug": "4-7_discipline", "title": "몸을 가볍게 하는 규율", "q": 3, "l": 2}, {"id": "4-8", "slug": "4-8_more_records", "title": "더 많은 기록", "q": 5, "l": 1}], "skill": {"id": "ch04", "name": "외운 기계 알아보기", "front": "연습장 점수 말고, 처음 보는 과일로 물어라"}, "finish": "일찍 멈추기!"}, {"n": 5, "dir": "ch05", "title": "정직한 시험장", "boss": "황금 장부의 점술사", "bkey": "fortune_teller", "part": 1, "spot": "시험의 성채", "pages": [{"id": "5-1", "slug": "5-1_three_rooms", "title": "세 방 시험장", "q": 4, "l": 2}, {"id": "5-2", "slug": "5-2_peeked", "title": "황금 장부의 점술사", "q": 4, "l": 2}, {"id": "5-3", "slug": "5-3_lying_accuracy", "title": "\"모두 건강합니다\"", "q": 4, "l": 2}, {"id": "5-4", "slug": "5-4_missed_wrong", "title": "그물의 촘촘함", "q": 4, "l": 3}, {"id": "5-5", "slug": "5-5_rotating_exam", "title": "돌려 가며 보는 시험", "q": 3, "l": 2}, {"id": "5-6", "slug": "5-6_baseline", "title": "게으른 예측", "q": 4, "l": 2}, {"id": "5-7", "slug": "5-7_golden_fall", "title": "황금 장부의 몰락", "q": 4, "l": 3}, {"id": "5-8", "slug": "5-8_checklist", "title": "검증 체크리스트", "q": 3, "l": 1}], "skill": {"id": "ch05", "name": "기어하르트의 검증 체크리스트", "front": "점수를 믿기 전에, 시험이 정직했는지부터"}, "finish": "게으른 예측!"}, {"n": 6, "dir": "ch06", "title": "마법 신경 하나", "boss": "엇갈림의 스핑크스", "bkey": "sphinx", "part": 2, "spot": "빛 덩굴 입구", "pages": [{"id": "6-1", "slug": "6-1_living_nerve", "title": "마법 신경", "q": 4, "l": 2}, {"id": "6-2", "slug": "6-2_weights", "title": "귀 기울임의 정도", "q": 4, "l": 2}, {"id": "6-3", "slug": "6-3_threshold", "title": "문턱", "q": 4, "l": 2}, {"id": "6-4", "slug": "6-4_one_line", "title": "퍼셉트론", "q": 4, "l": 2}, {"id": "6-5", "slug": "6-5_sphinx", "title": "엇갈림의 스핑크스", "q": 3, "l": 2}, {"id": "6-6", "slug": "6-6_first_winter", "title": "첫 번째 겨울", "q": 4, "l": 2}, {"id": "6-7", "slug": "6-7_other_paths", "title": "다른 갈래", "q": 4, "l": 2}], "skill": {"id": "ch06", "name": "신경 하나가 할 수 있는 일", "front": "신호를 모아, 문턱을 넘으면 켜진다. 그리고 선 하나를 긋는다."}, "finish": "한계 간파!"}, {"n": 7, "dir": "ch07", "title": "꾸중의 메아리", "boss": "침묵의 망령", "bkey": "silent_ghost", "part": 2, "spot": "메아리 동굴", "pages": [{"id": "7-1", "slug": "7-1_stack_layers", "title": "층을 쌓은 신경", "q": 4, "l": 2}, {"id": "7-2", "slug": "7-2_whose_fault", "title": "누구 탓인가", "q": 4, "l": 2}, {"id": "7-3", "slug": "7-3_echo", "title": "꾸중의 메아리", "q": 4, "l": 2}, {"id": "7-4", "slug": "7-4_silent_cave", "title": "침묵의 망령", "q": 4, "l": 2}, {"id": "7-5", "slug": "7-5_new_threshold", "title": "꺾인 문턱", "q": 4, "l": 2}, {"id": "7-6", "slug": "7-6_shortcut", "title": "지름길 통로", "q": 4, "l": 2}, {"id": "7-7", "slug": "7-7_black_box", "title": "검은 상자", "q": 5, "l": 2}], "skill": {"id": "ch07", "name": "책임 나누기의 마법", "front": "출구의 꾸중을 거꾸로 나눠, 모든 손잡이를 한 번에 고친다."}, "finish": "지름길 메아리!"}, {"n": 8, "dir": "ch08", "title": "그림을 읽는 눈", "boss": "위장술사 카멜레온", "bkey": "chameleon", "part": 2, "spot": "거울 연못 화랑", "pages": [{"id": "8-1", "slug": "8-1_number_grid", "title": "숫자 격자", "q": 4, "l": 2}, {"id": "8-2", "slug": "8-2_small_magnifier", "title": "작은 돋보기", "q": 6, "l": 3}, {"id": "8-3", "slug": "8-3_line_shape_thing", "title": "눈의 마법 3단계", "q": 4, "l": 2}, {"id": "8-4", "slug": "8-4_pooling", "title": "요약해서 줄이기", "q": 4, "l": 2}, {"id": "8-5", "slug": "8-5_shift_ok", "title": "조금 옮겨도 알아보기", "q": 4, "l": 2}, {"id": "8-6", "slug": "8-6_revival", "title": "겨울이 끝난 날", "q": 4, "l": 2}, {"id": "8-7", "slug": "8-7_chameleon_smudge", "title": "카멜레온의 얼룩", "q": 4, "l": 2}, {"id": "8-8", "slug": "8-8_borrowed_eye", "title": "빌린 눈과 얼룩 연습", "q": 6, "l": 2}], "skill": {"id": "ch08", "name": "눈의 마법 3단계", "front": "선 → 모양 → 사물. 작은 돋보기로 훑고 요약하며 쌓는다."}, "finish": "얼룩 연습!"}, {"n": 9, "dir": "ch09", "title": "기억을 잇는 실", "boss": "망각의 안개뱀", "bkey": "mistserpent", "part": 2, "spot": "안개 실 오두막", "pages": [{"id": "9-1", "slug": "9-1_order_matters", "title": "기억을 잇는 실", "q": 4, "l": 2}, {"id": "9-2", "slug": "9-2_memory_bead", "title": "기억 구슬", "q": 4, "l": 2}, {"id": "9-3", "slug": "9-3_fading_thread", "title": "망각의 안개뱀", "q": 4, "l": 2}, {"id": "9-4", "slug": "9-4_gatekeeper", "title": "기억의 문지기", "q": 4, "l": 2}, {"id": "9-5", "slug": "9-5_light_gatekeeper", "title": "가벼운 문지기", "q": 4, "l": 2}, {"id": "9-6", "slug": "9-6_one_step_at_a_time", "title": "한 칸씩 걷기", "q": 4, "l": 2}, {"id": "9-7", "slug": "9-7_mist_serpent", "title": "안개뱀과의 대결", "q": 4, "l": 1}], "skill": {"id": "ch09", "name": "순서가 있는 데이터", "front": "순서가 정보다. 기억을 들고 한 칸씩, 문지기로 지킨다."}, "finish": "기억 문지기!"}, {"n": 10, "dir": "ch10", "title": "말의 조각과 의미의 지도", "boss": "편견의 거울 마녀", "bkey": "mirror_witch", "part": 3, "spot": "말 가위 거리", "pages": [{"id": "10-1", "slug": "10-1_words_are_numbers", "title": "낱말 번호표", "q": 4, "l": 2}, {"id": "10-2", "slug": "10-2_word_scissors", "title": "말 가위", "q": 4, "l": 2}, {"id": "10-3", "slug": "10-3_meaning_map", "title": "의미의 지도", "q": 4, "l": 3}, {"id": "10-4", "slug": "10-4_near_and_far", "title": "낱말 자", "q": 3, "l": 2}, {"id": "10-5", "slug": "10-5_paths_on_the_map", "title": "지도 위의 길", "q": 3, "l": 2}, {"id": "10-6", "slug": "10-6_next_word", "title": "다음 말 맞히기", "q": 3, "l": 2}, {"id": "10-7", "slug": "10-7_mirror_witch", "title": "편견의 거울 마녀", "q": 3, "l": 2}, {"id": "10-8", "slug": "10-8_many_meanings", "title": "거울 닦기", "q": 6, "l": 2}], "skill": {"id": "ch10", "name": "기계가 말을 '보는' 방식", "front": "말은 조각으로 잘리고, 조각은 지도 위 자리가 된다."}, "finish": "거울 닦기!"}, {"n": 11, "dir": "ch11", "title": "주의의 시선", "boss": "신기루 드래곤", "bkey": "mirage_dragon", "part": 3, "spot": "대열람실", "pages": [{"id": "11-1", "slug": "11-1_look_back", "title": "주의의 시선", "q": 4, "l": 2}, {"id": "11-2", "slug": "11-2_ask_find_take", "title": "묻고, 찾고, 꺼내기", "q": 4, "l": 2}, {"id": "11-3", "slug": "11-3_read_all_at_once", "title": "한꺼번에 읽는 열람실", "q": 4, "l": 2}, {"id": "11-4", "slug": "11-4_many_gazes", "title": "여러 개의 시선", "q": 3, "l": 2}, {"id": "11-5", "slug": "11-5_bigger_library", "title": "커지는 대서고", "q": 4, "l": 2}, {"id": "11-6", "slug": "11-6_casting_well", "title": "주문 잘 거는 법", "q": 4, "l": 2}, {"id": "11-7", "slug": "11-7_mirage_dragon", "title": "신기루 드래곤", "q": 4, "l": 2}, {"id": "11-8", "slug": "11-8_check_the_facts", "title": "사실 확인", "q": 5, "l": 2}], "skill": {"id": "ch11", "name": "언어모델의 능력과 한계", "front": "필요한 곳을 다시 보는 시선으로 큰 일을 해낸다. 그러나 그럴듯함은 사실이 아니다."}, "finish": "출처 대조!"}, {"n": 12, "dir": "ch12", "title": "서고 참조술과 자율 사역마", "boss": "가면 쓴 두루마리", "bkey": "masked_scroll", "part": 3, "spot": "봉인 서고", "pages": [{"id": "12-1", "slug": "12-1_making_it_up", "title": "모르면 지어내는 사역마", "q": 4, "l": 2}, {"id": "12-2", "slug": "12-2_library_lookup", "title": "서고 참조술", "q": 4, "l": 3}, {"id": "12-3", "slug": "12-3_familiar_tools", "title": "도구 벨트", "q": 3, "l": 2}, {"id": "12-4", "slug": "12-4_plan_act_check", "title": "자율 사역마", "q": 3, "l": 2}, {"id": "12-5", "slug": "12-5_misread_order", "title": "\"창고를 비워라\"", "q": 3, "l": 2}, {"id": "12-6", "slug": "12-6_masked_scroll", "title": "가면 쓴 두루마리", "q": 4, "l": 2}, {"id": "12-7", "slug": "12-7_keys_and_oversight", "title": "권한 열쇠와 감독", "q": 3, "l": 2}, {"id": "12-8", "slug": "12-8_entrust_and_answer", "title": "맡기되 책임지기", "q": 6, "l": 2}], "skill": {"id": "ch12", "name": "사역마에게 일을 맡기는 법", "front": "찾게 하고, 도구를 주고, 열쇠는 아끼고, 확인은 사람이."}, "finish": "여러 겹 방패!"}], "levels": [], "titles": ["견습생", "수습 기공사", "기공사", "숙련 기공사", "마도학자", "대마도학자", "현자", "대현자", "마법사 후보", "테크노마기아의 마법사"]}</script><script>/* 테크노마기아 연대기 — 공통 런타임 (build.py가 각 HTML에 인라인으로 넣는다) */
+(function(){
+'use strict';
+var TM = window.TM = window.TM || {};
+var I18N = {};
+try{ I18N = JSON.parse(document.getElementById('tm-i18n').textContent); }catch(e){}
+TM.t = function(k, d){ return (I18N[k] != null) ? I18N[k] : d; };
+TM.$ = function(s, r){ return (r||document).querySelector(s); };
+TM.$$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+TM.el = function(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') e.textContent = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c!=null) e.appendChild(typeof c==='string' ? document.createTextNode(c) : c); });
+  return e;
+};
+/* 시드 고정 난수 */
+TM.rng = function(seed){ var a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; };
+TM.fmt = function(x, d){ return (Math.round(x*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)).toFixed(d==null?2:d); };
+TM.pct = function(x){ return Math.round(x*100) + '%'; };
+
+/* 저장 (실패해도 페이지는 정상 동작) */
+TM.store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+TM.progress = function(){ return TM.store.get('tm-progress', {pages:{}, chapters:{}}); };
+TM.markPage = function(id){ var p = TM.progress(); p.pages[id] = 1; TM.store.set('tm-progress', p); };
+TM.markChapter = function(id){ var p = TM.progress(); p.chapters[id] = 1; TM.store.set('tm-progress', p); };
+
+/* 표정 바꾸기: <div class="pf pf-haru-E13" data-who="haru"> */
+TM.face = function(node, who, code){
+  if(!node) return;
+  node.className = node.className.replace(/\bpf-[a-z0-9]+-E\d\d\b/g, '').trim() + ' pf-' + who + '-' + code;
+};
+
+/* 대화 말풍선을 스크립트로 만들 때 */
+TM.say = function(who, code, name, text, right){
+  var pf = TM.el('div', {'class':'pf pf-'+who+'-'+code, 'aria-hidden':'true'});
+  var box = TM.el('div', {'class':'box'}, [TM.el('span', {'class':'nm', text:name}), TM.el('p', {html:text})]);
+  return TM.el('div', {'class':'say who-'+who+(right?' r':'')}, [pf, box]);
+};
+
+
+/* ── 레벨·경험치 (이 브라우저에만 저장) ── */
+var LV = [0, 200, 600, 1200, 2000, 3000, 4300, 5800, 7600, 9800];
+var TITLES = ['견습생', '수습 기공사', '기공사', '숙련 기공사', '마도학자', '대마도학자', '현자', '대현자', '마법사 후보', '테크노마기아의 마법사'];
+TM.LV = LV; TM.TITLES = TITLES;
+TM.root = function(){ return document.body.getAttribute('data-root') || ''; };
+TM.xp = function(){ var s = TM.store.get('tm-xp', null) || {}; s.xp = s.xp || 0; s.got = s.got || {}; s.quiz = s.quiz || {}; s.boss = s.boss || {}; s.log = s.log || []; return s; };
+TM.level = function(x){ var l = 1; for(var i = 0; i < LV.length; i++) if(x >= LV[i]) l = i + 1; return l; };
+TM.levelInfo = function(x){ var l = TM.level(x), a = LV[l - 1], b = LV[l]; return {lv:l, title:TITLES[l - 1], cur:x - a, need:b ? b - a : 0, frac:b ? (x - a) / (b - a) : 1, next:b ? TITLES[l] : null, toNext:b ? b - x : 0}; };
+TM.rankOf = function(l){ return Math.min(5, Math.ceil(l / 2)); };
+var queue = [], busy = false;
+function overlay(fn){ queue.push(fn); if(!busy) nextOverlay(); }
+function nextOverlay(){ var f = queue.shift(); if(!f){ busy = false; return; } busy = true; f(nextOverlay); }
+TM.overlay = overlay;
+function reduced(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function toast(t, cls){
+  var box = TM.$('#tm-toasts'); if(!box){ box = TM.el('div', {id:'tm-toasts', 'aria-live':'polite'}); document.body.appendChild(box); }
+  var e = TM.el('div', {'class':'toast ' + (cls || ''), text:t}); box.appendChild(e);
+  setTimeout(function(){ e.classList.add('out'); }, 2200); setTimeout(function(){ e.remove(); }, 2700);
+}
+TM.toast = toast;
+TM.gain = function(id, amt, label, edit){
+  var s = TM.xp(); if(s.got[id]){ if(edit){ edit(s); TM.store.set('tm-xp', s); } return false; }
+  var before = TM.level(s.xp); s.got[id] = 1; s.xp += amt;
+  s.log.unshift({t:Date.now(), a:amt, l:label, p:document.body.getAttribute('data-page') || ''}); s.log = s.log.slice(0, 40);
+  if(edit) edit(s); TM.store.set('tm-xp', s);
+  toast('+' + amt + ' XP · ' + label); hudLv(true);
+  var after = TM.level(s.xp); if(after > before) overlay(function(done){ levelUp(after, done); });
+  return true;
+};
+function hudLv(pulse){
+  var c = TM.$('#lvchip'); if(!c) return; var s = TM.xp(), I = TM.levelInfo(s.xp);
+  TM.$('b', c).textContent = 'Lv.' + I.lv; TM.$('.ttl', c).textContent = I.title; TM.$('.xpbar>i', c).style.width = Math.round(I.frac * 100) + '%';
+  c.title = '모험 일지 · 경험치 ' + s.xp + (I.next ? ' · 다음 칭호까지 ' + I.toNext : '');
+  if(pulse){ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }
+}
+function initLv(){
+  var hud = TM.$('nav.top .hud'); if(!hud || TM.$('#lvchip')) return;
+  var chip = TM.el('a', {id:'lvchip', href:TM.root() + 'journal.html', 'class':'lvchip'}, [TM.el('b', {text:'Lv.1'}), TM.el('span', {'class':'ttl', text:'견습생'}), TM.el('span', {'class':'bar xpbar'}, [TM.el('i')])]);
+  hud.insertBefore(chip, hud.firstChild); hudLv(false);
+}
+function levelUp(l, done){
+  var I = TM.levelInfo(LV[l - 1]);
+  var img = TM.el('img', {src:TM.root() + 'art/gen/rank_' + TM.rankOf(l) + '.webp', alt:'하루 — ' + I.title});
+  img.onerror = function(){ img.remove(); };
+  var ov = TM.el('div', {id:'tm-lvup', role:'dialog', 'aria-label':'레벨 업'}, [
+    TM.el('div', {'class':'card'}, [TM.el('div', {'class':'rays'}), img, TM.el('div', {'class':'big', text:'LEVEL UP!'}),
+      TM.el('div', {'class':'lvl', text:'Lv.' + l + ' · ' + I.title}),
+      TM.el('p', {'class':'small', text:l < LV.length ? '다음 칭호 「' + TITLES[l] + '」까지 ' + (LV[l] - LV[l - 1]) + ' XP' : '모든 칭호를 얻었다. 귀환의 문이 빛난다.'}),
+      TM.el('button', {'class':'btn gold', type:'button', text:'계속'})])]);
+  document.body.appendChild(ov);
+  var close = function(){ ov.remove(); done(); };
+  TM.$('button', ov).addEventListener('click', close); ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  setTimeout(function(){ TM.$('button', ov).focus(); }, 50);
+}
+/* 필살기 컷인 (보스전 승리) */
+TM.finisher = function(done){
+  var F = {}; try{ F = JSON.parse(TM.$('#tm-finish').textContent); }catch(e){}
+  if(reduced() || !F.name){ toast('필살기 · ' + (F.name || '승리!'), 'gold'); done(); return; }
+  var kids = [TM.el('div', {'class':'lines'}), TM.el('div', {'class':'band'}, F.img ? [TM.el('img', {src:F.img, alt:''})] : []),
+              TM.el('div', {'class':'name'}, [TM.el('small', {text:'필살기'}), TM.el('span', {text:F.name})]), TM.el('div', {'class':'flash'}), TM.el('p', {'class':'skip', text:'눌러서 넘기기'})];
+  var ov = TM.el('div', {id:'tm-fin', role:'dialog', 'aria-label':'필살기 ' + F.name}, kids);
+  document.body.appendChild(ov);
+  var t, closed = false, close = function(){ if(closed) return; closed = true; clearTimeout(t); ov.classList.add('out'); setTimeout(function(){ ov.remove(); done(); }, 250); };
+  ov.addEventListener('click', close); t = setTimeout(close, 2600);
+};
+function initLabs(){
+  var pid = document.body.getAttribute('data-page'); if(!pid || pid === 'index' || pid === 'journal') return;
+  TM.$$('.panel').forEach(function(p, i){
+    var hit = function(){ p.removeEventListener('click', hit, true); p.removeEventListener('input', hit, true); TM.gain('lab:' + pid + ':' + i, 15, '실습 ' + (i + 1)); };
+    p.addEventListener('click', hit, true); p.addEventListener('input', hit, true);
+  });
+}
+
+/* 용어 말풍선 */
+function initGlossary(){
+  var GL = {};
+  try{ GL = JSON.parse(document.getElementById('tm-glossary').textContent); }catch(e){ return; }
+  var tip = TM.el('div', {id:'tm-tip', role:'tooltip'}); document.body.appendChild(tip);
+  function show(e){
+    var k = this.getAttribute('data-term'), g = GL[k]; if(!g) return;
+    tip.innerHTML = '<b>' + g[0] + '</b><br>' + g[2];
+    var r = this.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 320)) + 'px';
+    tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+  TM.$$('dfn.tm-term').forEach(function(d){
+    d.setAttribute('tabindex', '0');
+    d.addEventListener('mouseenter', show); d.addEventListener('focus', show);
+    d.addEventListener('mouseleave', hide); d.addEventListener('blur', hide);
+    d.addEventListener('click', function(e){ e.stopPropagation(); show.call(d, e); });
+  });
+  document.addEventListener('click', hide);
+}
+
+/* 퀴즈 */
+var quizTotal = 0, quizDone = 0;
+function initQuiz(){
+  TM.$$('.tm-q').forEach(function(q){
+    quizTotal++;
+    var ans = q.getAttribute('data-answer');
+    TM.$$('.opts button', q).forEach(function(b){
+      b.addEventListener('click', function(){
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); quizDone++; updateHud();
+        var ok = b.getAttribute('data-k') === ans, pid = document.body.getAttribute('data-page'), qk = pid + ':' + q.id;
+        b.classList.add(ok ? 'ok' : 'no');
+        var mark = function(s){ if(ok || s.quiz[qk] == null) s.quiz[qk] = ok ? 1 : 0; };
+        if(ok) TM.gain('quiz:' + qk, 20, '퀴즈 정답', mark); else { var s0 = TM.xp(); mark(s0); TM.store.set('tm-xp', s0); }
+        if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
+        var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','정답!') : TM.t('no','아쉬워요.')) + '</b> ');
+      });
+    });
+  });
+}
+function updateHud(){
+  var h = TM.$('#hudQuiz'); if(h) h.textContent = quizDone + '/' + quizTotal;
+}
+
+/* 읽기 진행 막대 */
+function initRead(){
+  var rb = TM.$('#readbar'), bar = TM.$('#hudBar'), pct = TM.$('#hudPct'), marked = false;
+  var pageId = document.body.getAttribute('data-page');
+  function on(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
+    if(rb) rb.style.width = (p*100) + '%';
+    if(bar) bar.style.width = (p*100) + '%';
+    if(pct) pct.textContent = Math.round(p*100) + '%';
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); if(pageId !== 'index' && pageId !== 'journal') TM.gain('read:' + pageId, 10, '방 탐험'); }
+  }
+  window.addEventListener('scroll', on, {passive:true}); on();
+  /* 장 알약·던전 지도에 다 읽은 표시 */
+  var prog = TM.progress();
+  TM.$$('[data-pid]').forEach(function(a){ if(prog.pages[a.getAttribute('data-pid')]) a.classList.add('done'); });
+}
+
+/* 복사·내려받기 */
+TM.download = function(name, text, mime){
+  var blob = new Blob([text], {type:(mime||'text/plain')+';charset=utf-8'});
+  var a = TM.el('a', {href:URL.createObjectURL(blob), download:name}); document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+TM.toIpynb = function(src){
+  var cells = src.split(/\n(?=# %%)/).map(function(c){ return {cell_type:'code', metadata:{}, execution_count:null, outputs:[], source:c.split('\n').map(function(l,i,arr){ return i<arr.length-1 ? l+'\n' : l; })}; });
+  return JSON.stringify({nbformat:4, nbformat_minor:5, metadata:{kernelspec:{name:'python3', display_name:'Python 3', language:'python'}, language_info:{name:'python'}}, cells:cells}, null, 1);
+};
+function initCopy(){
+  TM.$$('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-copy')).textContent;
+      var extra = b.getAttribute('data-append'); if(extra){ var x = document.getElementById(extra); if(x) src += '\n\n```python\n' + x.textContent + '\n```'; }
+      var done = function(){ var o = b.textContent; b.textContent = TM.t('copied','복사됨 ✓'); setTimeout(function(){ b.textContent = o; }, 1200); };
+      if(navigator.clipboard) navigator.clipboard.writeText(src).then(done, done); else done();
+    });
+  });
+  TM.$$('[data-dl]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-dl')).textContent, name = b.getAttribute('data-name');
+      if(/\.ipynb$/.test(name)) TM.download(name, TM.toIpynb(src), 'application/json'); else TM.download(name, src);
+    });
+  });
+}
+
+/* 스킬 카드 */
+function initSkill(){
+  TM.$$('.skill').forEach(function(s){
+    var btn = TM.$('button', s);
+    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); TM.gain('skill:' + s.getAttribute('data-skill'), 50, '스킬 카드 획득'); if(btn) btn.textContent = TM.t('got','획득 완료! 세계지도에 표시됨'); };
+    if(btn) btn.addEventListener('click', go);
+    if(TM.progress().chapters[s.getAttribute('data-skill')]) s.classList.add('flip');
+  });
+}
+
+/* 대결 장치 (보스전): 초파리(의심) vs 주판봇(확신), 심판 박사 */
+TM.duel = function(root, cfg){
+  var btn = TM.$('.run', root), fv = TM.$('.side.f .v', root), rv = TM.$('.side.r .v', root);
+  var verdict = TM.$('.verdict', root), ann = TM.$('.announce', root);
+  var pff = TM.$('.side.f .pf', root), pfr = TM.$('.side.r .pf', root), pfd = TM.$('.judge .pf', root);
+  btn.addEventListener('click', function(){
+    var res = cfg.run(); var code;
+    var hb = cfg.higherIsBetter !== false, m = cfg.drawMargin || 0.01;
+    if(res.foul) code = 'X';
+    else if(res.cond) code = 'C';
+    else if(Math.abs(res.f - res.r) <= m) code = 'D';
+    else code = ((res.f > res.r) === hb) ? 'F' : 'R';
+    fv.textContent = cfg.fmt ? cfg.fmt(res.f) : TM.fmt(res.f);
+    rv.textContent = cfg.fmt ? cfg.fmt(res.r) : TM.fmt(res.r);
+    var E = {F:['E01','E18','E10'], R:['E02','E16','E10'], D:['E09','E09','E09'], X:['E24','E20','E10'], C:['E09','E09','E09']}[code];
+    TM.face(pff, 'fruitfly', E[0]); TM.face(pfr, 'jupanbot', E[1]); TM.face(pfd, 'doctor', E[2]);
+    verdict.textContent = cfg.verdicts[code] || code;
+    if(ann) ann.innerHTML = cfg.announce ? cfg.announce(res, code) : '';
+    root.classList.add('shown');
+    if(cfg.onResult) cfg.onResult(code, res);
+    var pid = document.body.getAttribute('data-page'), RANKC = {F:3, C:2, D:2, R:1, X:0};
+    var keep = function(s){ var o = s.boss[pid]; if(o == null || RANKC[code] > RANKC[o]) s.boss[pid] = code; };
+    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, '보스 격파!', keep); done(); }); });
+    else if(code === 'D' || code === 'C') TM.gain('bossd:' + pid, 40, '보스전 판정', keep);
+    else { var s1 = TM.xp(); keep(s1); TM.store.set('tm-xp', s1); if(code === 'X') toast('실격 — 경험치 없음', 'bad'); }
+  });
+};
+
+/* 2차원 평면 (산점도 + 바탕 칠하기) */
+TM.plane = function(canvas, opt){
+  var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, pad = 28;
+  var api = {
+    X: function(x){ return pad + x*(W-pad-8); }, Y: function(y){ return H - pad - y*(H-pad-8); },
+    ix: function(px){ return (px-pad)/(W-pad-8); }, iy: function(py){ return (H-pad-py)/(H-pad-8); },
+    clear: function(){ ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0,0,W,H); ctx.strokeStyle = 'rgba(31,42,82,.06)'; ctx.lineWidth = 1; for(var g = pad; g < W; g += 24){ ctx.beginPath(); ctx.moveTo(g, 8); ctx.lineTo(g, H-pad); ctx.stroke(); } for(var h = H-pad; h > 8; h -= 24){ ctx.beginPath(); ctx.moveTo(pad, h); ctx.lineTo(W-8, h); ctx.stroke(); } },
+    shade: function(fn, step){
+      step = step || 8;
+      for(var px = pad; px < W-8; px += step) for(var py = 8; py < H-pad; py += step){
+        var c = fn(api.ix(px+step/2), api.iy(py+step/2)); if(!c) continue;
+        ctx.fillStyle = c; ctx.fillRect(px, py, step, step);
+      }
+    },
+    axes: function(xl, yl){
+      ctx.strokeStyle = '#1f2a52'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, 8); ctx.lineTo(pad, H-pad); ctx.lineTo(W-8, H-pad); ctx.stroke();
+      ctx.fillStyle = '#46507a'; ctx.font = '12px Galmuri11, monospace';
+      ctx.fillText(xl||'', W-8-ctx.measureText(xl||'').width, H-8);
+      ctx.save(); ctx.translate(12, 8+ctx.measureText(yl||'').width); ctx.rotate(-Math.PI/2); ctx.fillText(yl||'', 0, 0); ctx.restore();
+    },
+    point: function(x, y, kind, o){
+      o = o || {}; var X = api.X(x), Y = api.Y(y), s = o.size || 5;
+      ctx.lineWidth = 2; ctx.strokeStyle = o.stroke || '#1b2340';
+      ctx.fillStyle = o.fill || (kind === 'apple' ? '#e5484d' : kind === 'pear' ? '#8fbf2f' : kind === 'new' ? '#ffcc33' : '#b5bacb');
+      ctx.beginPath();
+      if(kind === 'pear'){ ctx.moveTo(X, Y-s-1); ctx.lineTo(X+s+1, Y+s); ctx.lineTo(X-s-1, Y+s); ctx.closePath(); }
+      else if(kind === 'new'){ ctx.moveTo(X, Y-s-3); ctx.lineTo(X+s+3, Y); ctx.lineTo(X, Y+s+3); ctx.lineTo(X-s-3, Y); ctx.closePath(); }
+      else ctx.arc(X, Y, s, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+      if(o.ring){ ctx.strokeStyle = o.ring; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, s+5, 0, Math.PI*2); ctx.stroke(); }
+      if(o.cross){ ctx.strokeStyle = '#cf3a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X-7,Y-7); ctx.lineTo(X+7,Y+7); ctx.moveTo(X+7,Y-7); ctx.lineTo(X-7,Y+7); ctx.stroke(); }
+    },
+    line: function(x1, y1, x2, y2, col, w, dash){ ctx.strokeStyle = col; ctx.lineWidth = w||2; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(api.X(x1), api.Y(y1)); ctx.lineTo(api.X(x2), api.Y(y2)); ctx.stroke(); ctx.setLineDash([]); },
+    text: function(x, y, s, col){ ctx.fillStyle = col||'#1b2340'; ctx.font = '12px Galmuri11, monospace'; ctx.fillText(s, api.X(x), api.Y(y)); },
+    ctx: ctx, W: W, H: H
+  };
+  return api;
+};
+/* 캔버스 좌표 ← 이벤트 */
+TM.canvasXY = function(canvas, e){
+  var r = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  return [(t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height];
+};
+
+/* 가까운 이웃 투표 */
+TM.knn = function(data, x, y, k){
+  var d = data.map(function(p){ return [ (p[0]-x)*(p[0]-x) + (p[1]-y)*(p[1]-y), p ]; });
+  d.sort(function(a, b){ return a[0]-b[0]; });
+  var nb = d.slice(0, k), votes = {};
+  nb.forEach(function(q){ votes[q[1][2]] = (votes[q[1][2]]||0) + 1; });
+  var best = null, bv = -1; for(var c in votes) if(votes[c] > bv){ bv = votes[c]; best = c; }
+  return {label:best, votes:votes, nb:nb.map(function(q){ return q[1]; }), dist:Math.sqrt(nb[0] ? nb[nb.length-1][0] : 0)};
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  initLv(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
+  (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+});
+})();
+
+/* 모험 일지 — 레벨·경험치·능력치·퀘스트 현황·스킬 카드 (기록은 이 브라우저의 localStorage) */
+(function(){
+'use strict';
+var SITE = JSON.parse(document.getElementById('tm-site').textContent);
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]; }); }
+function render(){
+  var s = TM.xp(), P = TM.progress(), I = TM.levelInfo(s.xp);
+  /* 상태창 */
+  var por = TM.$('#jpor'); por.innerHTML = '';
+  var img = TM.el('img', {src:'art/gen/rank_' + TM.rankOf(I.lv) + '.webp', alt:'하루 — ' + I.title});
+  img.onerror = function(){ por.innerHTML = '<div class="pf pf-haru-E13" aria-hidden="true"></div>'; };
+  por.appendChild(img);
+  TM.$('#jlv').textContent = 'Lv.' + I.lv; TM.$('#jttl').textContent = I.title;
+  setTimeout(function(){ TM.$('#jbar').style.width = Math.round(I.frac * 100) + '%'; }, 60);
+  TM.$('#jnext').textContent = '경험치 ' + s.xp + (I.next ? ' · 다음 칭호 「' + I.next + '」까지 ' + I.toNext + ' XP' : ' · 최고 칭호');
+  var tot = {r:0, l:0, q:0}, got = {r:0, l:0, q:0, qa:0, qt:0, b:0, k:0};
+  SITE.chapters.forEach(function(c){
+    c.pages.forEach(function(p){
+      var pid = c.dir + '/' + p.id; tot.r++; tot.l += p.l; tot.q += p.q;
+      if(s.got['read:' + pid]) got.r++;
+      for(var i = 0; i < 8; i++) if(s.got['lab:' + pid + ':' + i]) got.l++;
+      for(var j = 1; j <= p.q; j++){ var v = s.quiz[pid + ':q' + j]; if(v != null){ got.qt++; if(v) got.qa++; } if(s.got['quiz:' + pid + ':q' + j]) got.q++; }
+      if(s.boss[pid] === 'F') got.b++;
+    });
+    if(s.got['skill:' + c.skill.id]) got.k++;
+  });
+  var N = SITE.chapters.length;
+  var stats = [['방 탐험', got.r + ' / ' + tot.r], ['실습', got.l + ' / ' + tot.l], ['맞힌 퀴즈', got.q + ' / ' + tot.q], ['처음 답 정답률', got.qt ? Math.round(got.qa / got.qt * 100) + '%' : '—'], ['보스 격파', got.b + ' / ' + N], ['스킬 카드', got.k + ' / ' + N]];
+  TM.$('#jstats').innerHTML = stats.map(function(x){ return '<div class="stat"><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('');
+  /* 능력치 그래프 */
+  var A = [['탐험', got.r / tot.r], ['실습', got.l / Math.max(1, tot.l)], ['지식', got.q / Math.max(1, tot.q)], ['정확', got.qt ? got.qa / got.qt : 0], ['전투', got.b / N], ['수집', got.k / N]];
+  var cv = TM.$('#jradar'), x = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2 + 6, R = Math.min(W, H) / 2 - 52;
+  x.clearRect(0, 0, W, H);
+  function pt(i, r){ var a = -Math.PI / 2 + i * Math.PI * 2 / A.length; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; }
+  for(var g = 1; g <= 4; g++){ x.beginPath(); A.forEach(function(_, i){ var p = pt(i, R * g / 4); if(i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.closePath(); x.strokeStyle = 'rgba(141,155,232,' + (g === 4 ? .6 : .25) + ')'; x.lineWidth = g === 4 ? 2 : 1; x.stroke(); }
+  x.beginPath(); A.forEach(function(a, i){ var p = pt(i, R * Math.max(.03, a[1])); if(i) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); x.closePath();
+  x.fillStyle = 'rgba(242,201,76,.35)'; x.fill(); x.strokeStyle = '#f2c94c'; x.lineWidth = 3; x.stroke();
+  x.font = '13px Galmuri11, monospace'; x.textAlign = 'center';
+  A.forEach(function(a, i){ var p = pt(i, R + 22); x.fillStyle = '#e7e9f3'; x.fillText(a[0], p[0], p[1]); x.fillStyle = '#f2c94c'; x.fillText(Math.round(a[1] * 100), p[0], p[1] + 15); });
+  /* 퀘스트 현황 */
+  var rows = '<tr><th>장</th><th>보스</th><th>읽은 방</th><th>퀴즈</th><th>결과</th></tr>';
+  var NAMES = {F:'격파', D:'무승부', C:'조건부', R:'패배', X:'실격'};
+  SITE.chapters.forEach(function(c){
+    var rd = 0, qa = 0, qt = 0, res = null, bp = null;
+    c.pages.forEach(function(p){ var pid = c.dir + '/' + p.id; if(s.got['read:' + pid]) rd++; for(var j = 1; j <= p.q; j++){ qt++; if(s.got['quiz:' + pid + ':q' + j]) qa++; } if(s.boss[pid]){ res = s.boss[pid]; } if(p.id === c.pages[c.pages.length - 1].id) bp = p; });
+    var bimg = 'art/gen/boss_' + c.bkey + '_' + (res === 'F' ? 'down' : 'appear') + '.webp';
+    rows += '<tr><td><a href="' + c.dir + '/' + c.pages[0].slug + '.html">' + c.n + '장 ' + esc(c.title) + '</a></td>'
+      + '<td><div style="display:flex;gap:6px;align-items:center"><div class="bimg" style="background-image:url(' + bimg + ')"></div><span class="small">' + esc(c.boss) + '</span></div></td>'
+      + '<td><div class="mini"><i style="width:' + Math.round(rd / c.pages.length * 100) + '%"></i></div><span class="small">' + rd + '/' + c.pages.length + '</span></td>'
+      + '<td><div class="mini"><i style="width:' + Math.round(qa / Math.max(1, qt) * 100) + '%;background:var(--quiz)"></i></div><span class="small">' + qa + '/' + qt + '</span></td>'
+      + '<td><a class="badge ' + (res || 'none') + '" href="' + c.dir + '/' + bp.slug + '.html#boss">' + (res ? NAMES[res] : '도전 전') + '</a></td></tr>';
+  });
+  TM.$('#jboard').innerHTML = rows;
+  /* 스킬 카드 */
+  TM.$('#jcards').innerHTML = SITE.chapters.map(function(c){
+    var on = !!s.got['skill:' + c.skill.id] || !!P.chapters[c.skill.id];
+    return '<div class="cardc' + (on ? '' : ' lock') + '"><img src="art/gen/skill_ch' + (c.n < 10 ? '0' : '') + c.n + '.webp" alt="" onerror="this.style.visibility=\'hidden\'">'
+      + '<b>' + (on ? esc(c.skill.name) : '??? (' + c.n + '장)') + '</b><p>' + (on ? esc(c.skill.front) : esc(c.boss) + '를 쓰러뜨리고 카드를 얻자') + '</p>'
+      + (on ? '<p class="small" style="color:var(--gold)">필살기 「' + esc(c.finish) + '」</p>' : '') + '</div>';
+  }).join('');
+  /* 최근 기록 */
+  TM.$('#jlog').innerHTML = s.log.length ? s.log.slice(0, 15).map(function(e){ var d = new Date(e.t); return '<li><b>+' + e.a + ' XP</b> ' + esc(e.l) + ' <span class="small">· ' + esc(e.p) + ' · ' + d.toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) + '</span></li>'; }).join('') : '<li class="small">아직 기록이 없다. 세계지도에서 첫 퀘스트를 시작하자.</li>';
+}
+function init(){
+  render();
+  var msg = TM.$('#jmsg');
+  TM.$('#jexp').addEventListener('click', function(){ TM.download('technomagia_save.json', JSON.stringify({xp:TM.xp(), progress:TM.progress()}, null, 1), 'application/json'); msg.textContent = '내려받았어요.'; });
+  TM.$('#jimp').addEventListener('change', function(e){
+    var f = e.target.files[0]; if(!f) return; var r = new FileReader();
+    r.onload = function(){ try{ var d = JSON.parse(r.result); if(!d.xp || typeof d.xp.xp !== 'number') throw 0; TM.store.set('tm-xp', d.xp); if(d.progress) TM.store.set('tm-progress', d.progress); msg.textContent = '불러왔어요.'; render(); }catch(err){ msg.textContent = '이 파일은 모험 일지 기록이 아니에요.'; } };
+    r.readAsText(f);
+  });
+  var arm = false, rb = TM.$('#jreset');
+  rb.addEventListener('click', function(){
+    if(!arm){ arm = true; rb.textContent = '정말 지울까요? 한 번 더 누르기'; setTimeout(function(){ arm = false; rb.textContent = '기록 지우기'; }, 4000); return; }
+    try{ localStorage.removeItem('tm-xp'); localStorage.removeItem('tm-progress'); }catch(err){}
+    arm = false; rb.textContent = '기록 지우기'; msg.textContent = '지웠어요.'; render();
+  });
+}
+window.TM_INIT = (window.TM_INIT || []).concat([init]);
+})();
+</script></body></html>
