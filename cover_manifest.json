@@ -308,6 +308,81 @@
     "path": "ch08/8-8_borrowed_eye.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch09/9-1_order_matters.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-2_memory_bead.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-3_fading_thread.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-4_gatekeeper.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-5_light_gatekeeper.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-6_one_step_at_a_time.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch09/9-7_mist_serpent.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-1_words_are_numbers.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-2_word_scissors.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-3_meaning_map.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-4_near_and_far.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-5_paths_on_the_map.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-6_next_word.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-7_mirror_witch.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch10/10-8_many_meanings.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -317,7 +392,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 61
+   "ko": 76
   }
  },
  "languages": [
