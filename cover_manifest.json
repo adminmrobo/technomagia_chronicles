@@ -383,6 +383,46 @@
     "path": "ch10/10-8_many_meanings.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch11/11-1_look_back.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-2_ask_find_take.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-3_read_all_at_once.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-4_many_gazes.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-5_bigger_library.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-6_casting_well.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-7_mirage_dragon.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch11/11-8_check_the_facts.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -392,7 +432,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 76
+   "ko": 84
   }
  },
  "languages": [

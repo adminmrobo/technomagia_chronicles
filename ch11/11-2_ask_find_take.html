@@ -1,0 +1,1123 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>묻고, 찾고, 꺼내기 — 시선을 줄 곳을 고르는 원리 · 테크노마기아 11-2</title><meta name="description" content="테크노마기아 연대기 11-2: 로고스가 대서고 서랍장 앞에 선다. 서랍마다 표찰이 붙어 있고, 안에는 내용물이 있다."><link rel="canonical" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html"><link rel="alternate" hreflang="ko" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html"><link rel="alternate" hreflang="en" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.en.html"><link rel="alternate" hreflang="zh" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.zh.html"><link rel="alternate" hreflang="ja" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.ja.html"><link rel="alternate" hreflang="uz" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.uz.html"><link rel="alternate" hreflang="ru" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.ru.html"><link rel="alternate" hreflang="vi" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.vi.html"><link rel="alternate" hreflang="x-default" href="https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html"><meta property="og:title" content="묻고, 찾고, 꺼내기 — 시선을 줄 곳을 고르는 원리 · 테크노마기아 11-2"><meta property="og:description" content="테크노마기아 연대기 11-2: 로고스가 대서고 서랍장 앞에 선다. 서랍마다 표찰이 붙어 있고, 안에는 내용물이 있다."><meta property="og:type" content="article"><meta name="theme-color" content="#0b0f1e"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><style>/* 테크노마기아 연대기 — 흰 바탕 게임 UI (build.py가 각 HTML에 인라인으로 넣는다)
+   원칙: 바탕·창은 흰색, 게임 느낌은 두꺼운 남색 픽셀 테두리와 각진 그림자로. 진한 색은 지도·캔버스·초상화에만. */
+:root{
+  --bg:#ffffff; --bg2:#f5f7fc; --win:#ffffff; --win2:#eef2fb; --ink:#1b2340; --dim:#46507a; --mute:#7880a0;
+  --frame:#1f2a52; --frame-d:#b9c1dc; --shadow:#1f2a52; --grid:rgba(31,42,82,.045);
+  --ok:#17905a; --bad:#cf3a3a; --warn:#a86a00; --quiz:#2a62c9; --proc:#b83a78; --gold:#b07800; --gold-bg:#ffd34d;
+  --guild:#b56a2a; --guild-l:#fbeee0;
+  --c-haru:#d43f78; --c-doctor:#7a48cc; --c-fruitfly:#cc3326; --c-jupanbot:#13865a; --c-sia:#56607e; --c-moa:#c06400; --c-npc:#8f6224; --c-x:#5a5f74;
+  --px:"Galmuri11","Galmuri9",ui-monospace,monospace;
+  --tx:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+.part2{--guild:#2a8a5f;--guild-l:#e4f5ec}
+.part3{--guild:#3b5bc4;--guild-l:#e7ecfb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 var(--tx);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+a{color:var(--quiz)}
+img,canvas,svg{max-width:100%}
+canvas.pixel,img.pixel{image-rendering:pixelated}
+h1,h2,h3,.px{font-family:var(--px);letter-spacing:.01em;font-weight:400;color:var(--frame)}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:.2em 0}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.35;margin:0}
+h3{font-size:18px;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+b,strong{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sub{color:var(--dim);margin:.3em 0 1em}
+.small{font-size:13px;color:var(--dim)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+
+/* ── 게임 창 (흰 창 + 남색 픽셀 테두리 + 각진 그림자) ── */
+.win{position:relative;background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--frame);padding:20px 20px 16px;margin:30px 0 26px}
+.win.thin{padding:12px 14px}
+.win>.tag{position:absolute;top:-15px;left:14px;background:var(--frame);color:#fff;font:13px var(--px);padding:3px 10px}
+.win.guild{border-color:var(--frame)}
+.win.guild>.tag{background:var(--guild)}
+.win.bosswin{border-color:var(--bad);box-shadow:5px 5px 0 var(--bad)}
+.win.bosswin>.tag{background:var(--bad)}
+
+/* ── HUD 상단 메뉴 ── */
+nav.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--frame)}
+nav.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
+nav.top .brand{font:15px var(--px);color:var(--frame);text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+nav.top .brand .gem{width:18px;height:18px;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav.top .crumb{font:13px var(--px);color:var(--dim);white-space:nowrap;text-decoration:none}
+nav.top .crumb::before{content:"› ";color:var(--mute)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.top .links a{font:13px var(--px);color:var(--dim);text-decoration:none;padding:4px 7px;white-space:nowrap}
+nav.top .links a:hover{color:#fff;background:var(--frame)}
+nav.top .hud{display:flex;align-items:center;gap:8px;font:12px var(--px);color:var(--dim);white-space:nowrap}
+.bar{width:90px;height:12px;background:#fff;border:2px solid var(--frame);position:relative}
+.bar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 6px,#2fb878 6px 8px)}
+#langSel{font:12px var(--px);background:#fff;color:var(--ink);border:2px solid var(--frame);padding:2px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--guild);z-index:60;width:0}
+
+/* ── 표지 ── */
+header.cover{position:relative;max-width:1180px;margin:16px auto 0;padding:0 12px}
+header.cover .art{position:relative;aspect-ratio:16/9;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--frame);background:#e8ecf6;overflow:hidden}
+header.cover.strip .art{aspect-ratio:16/5}
+header.cover .art img,header.cover .art canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;margin:0}
+header.cover .ph{position:absolute;right:8px;bottom:8px;font:11px var(--px);background:#fff;color:var(--warn);padding:2px 8px;border:2px solid var(--frame)}
+
+/* ── 히어로 ── */
+header.hero{padding:14px 0 4px}
+.kicker{font:13px var(--px);color:var(--guild)}
+.lead{font-size:18px;color:#2a3358}
+.byline{font-size:13px;color:var(--mute)}
+#series{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#series a{font:12px var(--px);text-decoration:none;color:var(--frame);border:2px solid var(--frame);padding:3px 9px;background:#fff}
+#series a.on{color:#fff;background:var(--guild);border-color:var(--frame)}
+#series a.done::after{content:" ✓";color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#fff;border:2px solid var(--frame);box-shadow:3px 3px 0 var(--frame-d);padding:8px 10px}
+.kpi b{display:block;font:20px var(--px);color:var(--guild)}
+.kpi span{font-size:13px;color:var(--dim)}
+.kpi em{font-style:normal;font-size:11px;color:var(--mute)}
+aside.prereq{font-size:14px;color:var(--dim);border-left:5px solid var(--guild);background:var(--guild-l);padding:6px 12px;margin:10px 0}
+
+/* ── 던전 지도 (장 미니맵) ── */
+.dmap{overflow-x:auto}
+.dmap svg{display:block;min-width:640px;width:100%;height:auto;margin:0}
+.dmap .bgtile{fill:#f3efe2}
+.dmap .room rect{fill:#fff;stroke:var(--frame);stroke-width:3}
+.dmap .room.cur rect{fill:var(--guild)}
+.dmap .room.done rect{fill:#dff3e8;stroke:var(--ok)}
+.dmap .room text{font:13px var(--px);fill:var(--frame)}
+.dmap .room.cur text{fill:#fff}
+.dmap .room:hover rect{stroke-width:5}
+.dmap .path{stroke:#c7a96a;stroke-width:8;fill:none}
+.dmap .path2{stroke:#fff;stroke-width:2;stroke-dasharray:4 6;fill:none}
+
+/* ── 대화 (JRPG 대화창) ── */
+.say{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;margin:12px 0}
+.say.r{grid-template-columns:1fr 76px}
+.say.r .pf{order:2}
+.say .pf{width:76px;height:76px;border:3px solid var(--who,var(--frame));background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:3px 3px 0 var(--frame)}
+.say .box{position:relative;background:#fff;border:3px solid var(--frame);box-shadow:3px 3px 0 var(--frame-d);padding:9px 14px;min-height:60px}
+.say .nm{font:13px var(--px);color:var(--who,var(--frame));display:block;margin-bottom:2px}
+.say .box p{margin:0}
+.who-haru{--who:var(--c-haru)} .who-doctor{--who:var(--c-doctor)} .who-fruitfly{--who:var(--c-fruitfly)}
+.who-jupanbot{--who:var(--c-jupanbot)} .who-sia{--who:var(--c-sia)} .who-moa{--who:var(--c-moa)} .who-npc{--who:var(--c-npc)} .who-x1,.who-x2,.who-x3{--who:var(--c-x)}
+.pf.npc{display:flex;align-items:center;justify-content:center;font:28px var(--px);color:#fff;background:var(--c-npc)}
+.quest{font:15px var(--px);color:var(--frame);background:#fff6d6;border:2px dashed var(--gold);padding:8px 12px;margin:8px 0;display:block}
+.quest::before{content:"[QUEST] ";color:var(--gold)}
+.scene p{text-indent:.5em}
+
+/* ── 실습 방 ── */
+.lab{margin-top:10px}
+.lvhead{display:flex;align-items:center;gap:12px;margin-top:44px}
+.hex{flex:0 0 46px;height:52px;display:flex;align-items:center;justify-content:center;font:20px var(--px);color:#fff;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pair>div{padding:10px 12px;border:2px solid var(--frame);background:#fff;font-size:15px}
+.pair .tm{border-left:6px solid #e0644f}.pair .ai{border-left:6px solid #c2417f}
+.pair>div>b{font:12px var(--px);display:block;margin-bottom:2px}
+.pair .tm>b{color:#c2482f}.pair .ai>b{color:#b23a76}
+.panel{background:#fff;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--frame-d);padding:12px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.ctrl input[type=range]{width:150px;accent-color:var(--guild)}
+.btn{font:13px var(--px);color:var(--frame);background:#fff;border:2px solid var(--frame);box-shadow:3px 3px 0 var(--frame);padding:5px 11px;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--win2)}.btn:active{box-shadow:1px 1px 0 var(--frame);transform:translate(2px,2px)}
+.btn.on,.btn[aria-pressed=true]{background:var(--guild);color:#fff}
+.btn.gold{background:var(--gold-bg);color:#2b1d00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--quiz);outline-offset:2px}
+.insight{border-left:6px solid var(--mute);background:var(--bg2);padding:8px 12px;margin:8px 0;font-size:15px}
+.insight:empty{display:none}
+.insight.g{border-color:var(--ok);background:#ecf8f1}.insight.r{border-color:var(--bad);background:#fdeeee}.insight.a{border-color:var(--gold);background:#fff7e3}
+.stamp{display:inline-block;font:11px var(--px);color:var(--warn);border:2px solid var(--warn);padding:1px 6px;transform:rotate(-2deg);margin:4px 0;background:#fffaf0}
+.explain{background:#fffaf0;border:2px solid #e5c98a;padding:10px 14px;margin:12px 0}
+.explain>b{font:13px var(--px);color:var(--warn)}
+.bridge{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+.bridge>div{border:2px dashed var(--quiz);padding:8px 12px;font-size:15px;background:#f2f6ff}
+.bridge b{font:12px var(--px);color:var(--quiz)}
+.bridge .lim{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--frame-d);padding:5px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--win2);font-weight:600}
+.tblwrap{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+canvas{background:#fbfaf5;display:block;margin:6px auto;max-width:100%;height:auto}
+.panel canvas{border:2px solid var(--frame)}
+select{font:14px var(--tx);background:#fff;color:var(--ink);border:2px solid var(--frame);padding:2px 4px}
+
+/* ── 퀴즈 ── */
+.tm-q{border:2px solid var(--quiz);box-shadow:3px 3px 0 #c9d8f5;background:#fff;padding:10px 12px;margin:12px 0}
+.tm-q .q{font-weight:600}
+.tm-q .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tm-q .opts button{text-align:left;font:15px var(--tx);color:var(--ink);background:#f6f8ff;border:2px solid #b9c8ec;padding:6px 10px;cursor:pointer}
+.tm-q .opts button:hover{border-color:var(--quiz)}
+.tm-q .opts button.ok{border-color:var(--ok);background:#e6f6ee}
+.tm-q .opts button.no{border-color:var(--bad);background:#fdecec}
+.tm-q .fb{font-size:14px;color:var(--dim);display:none}
+.tm-q.done .fb{display:block}
+.tm-q .hint{font-size:13px}
+.tm-q .hint summary{cursor:pointer;color:var(--quiz)}
+
+/* ── 보스 ── */
+.boss{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:3px solid var(--bad);box-shadow:4px 4px 0 var(--bad);background:#fff5f5;padding:12px;margin:16px 0;animation:bossin .6s steps(6)}
+@keyframes bossin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.boss .bimg{aspect-ratio:1;background-color:#2a0f18;background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid var(--frame);image-rendering:pixelated}
+.boss .bimg.down{filter:grayscale(1) brightness(.8);transform:rotate(90deg);transition:transform .8s steps(4)}
+.boss h3{margin:0;color:var(--bad)}
+.boss .line{font-style:italic;color:#8a2a2a}
+.boss .weak{font:12px var(--px);color:var(--warn)}
+.duel .score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:10px 0}
+.duel .side{border:3px solid currentColor;box-shadow:4px 4px 0 currentColor;padding:10px;background:#fff}
+.duel .side.f{color:var(--c-fruitfly)}.duel .side.r{color:var(--c-jupanbot)}
+.duel .side .pf{width:76px;height:76px;margin:0 auto 6px;background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid currentColor}
+.duel .side .small{color:var(--dim)}
+.duel .side .v{font:30px var(--px);color:var(--frame)}
+.duel .vs{font:22px var(--px);color:var(--bad)}
+.duel .verdict{font:16px var(--px);text-align:center;padding:8px;color:var(--frame);display:none}
+.duel.shown .verdict{display:block}
+
+/* ── 스킬 카드 ── */
+.skill{perspective:800px;max-width:420px;margin:16px auto}
+.skill .card{position:relative;height:260px;transform-style:preserve-3d;transition:transform .7s}
+.skill.flip .card{transform:rotateY(180deg)}
+.skill .face{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--frame);box-shadow:6px 6px 0 var(--gold);background:linear-gradient(160deg,#fff8dc,#ffe9a8);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.skill .back{transform:rotateY(180deg);font-size:14px}
+.skill .face h3{margin:0 0 8px;color:var(--frame)}
+
+/* ── 섹션 A~F ── */
+.secA pre{background:#f7f8fc;border:2px solid var(--frame-d);padding:10px;overflow:auto;font-size:13px;line-height:1.5;max-height:360px;color:#1b2340}
+.prompt-card{border:2px solid var(--frame);box-shadow:3px 3px 0 var(--frame-d);background:#fff;padding:10px 12px;margin:12px 0}
+.prompt-card pre{white-space:pre-wrap;font-size:13px;background:#f7f8fc;border:1px solid var(--frame-d);padding:8px;max-height:220px;overflow:auto}
+details.more{border:2px solid var(--frame-d);background:#fff;padding:6px 10px;margin:8px 0}
+details.more summary{cursor:pointer;font:14px var(--px);color:var(--frame)}
+.refs li{margin:4px 0;font-size:14px}
+.chk{font-size:13px;color:var(--warn)}
+
+/* ── 용어 말풍선 ── */
+dfn.tm-term{font-style:normal;border-bottom:2px dotted var(--gold);cursor:help}
+#tm-tip{position:absolute;z-index:80;max-width:300px;background:#fff;border:3px solid var(--frame);box-shadow:4px 4px 0 var(--frame);padding:8px 10px;font-size:13px;display:none}
+#tm-tip b{color:var(--guild);font-family:var(--px);font-weight:400}
+
+/* ── 아웃트로 ── */
+.clear{font:22px var(--px);color:var(--gold);text-align:center;margin:10px 0;text-shadow:2px 2px 0 #fff2c2}
+.navbtns{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:14px 0}
+
+/* ── 지식 색인 ── */
+.kg-list{columns:2 260px;font-size:13px}
+.kg-list li{break-inside:avoid;margin:2px 0}
+.kg-list code{color:var(--mute)}
+
+footer{border-top:3px solid var(--frame);margin-top:40px;padding:18px 0 40px;font-size:13px;color:var(--mute);background:var(--bg2)}
+footer b{color:var(--dim)}
+#export p,.refs li,.codenote,footer p{overflow-wrap:anywhere}
+
+/* ── 세계지도 · 지역 지도 (허브) ── */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.mapbar .crumbs{font:14px var(--px);color:var(--frame)}
+.mapbar .crumbs a{color:var(--quiz);text-decoration:none}
+.world{position:relative;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--frame);background:#1d4f86;overflow:hidden}
+.world canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0;background:#1d4f86}
+.world .node{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid var(--frame);background:#fff;color:var(--frame);font:13px var(--px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);z-index:3}
+.world .node.done{background:#dff3e8;border-color:var(--ok);color:var(--ok)}
+.world .node.locked{background:#e7e9f1;color:var(--mute)}
+.world .node .lm{display:none}
+.world.zoomed .node{height:auto;flex-direction:column;padding:4px 6px;gap:2px}
+.world.zoomed .node .lm{display:block;font:11px var(--px);white-space:nowrap}
+.world .node:hover,.world .node.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-bg),3px 3px 0 rgba(0,0,0,.35)}
+.world .rlabel{position:absolute;transform:translate(-50%,-50%);font:14px var(--px);color:var(--frame);background:#fff;border:3px solid var(--frame);box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:3px 10px;cursor:pointer;white-space:nowrap;z-index:4}
+.world .rlabel:hover{background:var(--gold-bg)}
+.world .gate{position:absolute;transform:translate(-50%,-50%);width:40px;height:48px;border:3px solid var(--frame);background:#5b3a8c;cursor:pointer;z-index:3;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.world .gate::after{content:"";position:absolute;inset:6px;background:radial-gradient(circle,#e4c8ff 10%,#8a5ad8 60%,#3b2168 100%)}
+.world .gate.lock::after{background:#2c2142}
+.world .party{position:absolute;width:40px;height:40px;transform:translate(-50%,-115%);background-position:center;background-size:cover;background-color:#fff;border:3px solid var(--frame);image-rendering:pixelated;transition:left .6s,top .6s;z-index:5}
+.world .shadowx{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);background-position:center;background-size:cover;opacity:.75;cursor:pointer;z-index:2;border-radius:50%}
+.qpanel{background:#fff;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--frame);padding:12px 14px;min-height:300px}
+.qpanel .btn,a.btn{text-decoration:none;display:inline-block}
+.qpanel p.small b{display:inline}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--dim);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--frame);vertical-align:-2px;margin-right:4px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cast .c{background:#fff;border:3px solid var(--who,var(--frame));box-shadow:4px 4px 0 var(--frame);padding:8px;text-align:center}
+.cast .c .pf{width:100%;aspect-ratio:1;background-color:#f3f5fb;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;margin-bottom:6px}
+.cast .c b{font:15px var(--px);display:block;color:var(--who)}
+.cast .c .cls{font:12px var(--px);color:var(--gold)}
+.cast .c p{font-size:13px;color:var(--dim);margin:4px 0}
+.cast .c .ex{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cast .c .ex button{font:11px var(--px);padding:1px 5px;background:#fff;color:var(--frame);border:1px solid var(--frame);cursor:pointer}
+
+/* ── 실습 소품 (장 공통) ── */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bin{border:3px solid #8b5a2b;background:#fbf1e2;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.bin b{width:100%;font:12px var(--px);color:#8b5a2b}
+.fruit{width:16px;height:16px;display:inline-block;animation:drop .3s steps(3)}
+.fruit.apple{background:#e5484d;border-radius:50%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.fruit.pear{background:#8fbf2f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fruit.bad{outline:3px solid var(--bad)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.cell{display:block;aspect-ratio:1;border:1px solid #fff}
+tr.del td{text-decoration:line-through;opacity:.45}
+.case.ok{border-color:var(--ok)}.case.bad{border-color:var(--bad)}
+.btn.no{background:#fdecec;border-color:var(--bad)}
+.explain .bar{width:100%;height:14px}
+.explain .br .bar>i{background:repeating-linear-gradient(90deg,#c9932a 0 6px,#e0b24a 6px 8px)}
+
+@media (max-width:640px){
+  body{font-size:15px}
+  .pair{grid-template-columns:1fr}
+  .say{grid-template-columns:56px 1fr}.say.r{grid-template-columns:1fr 56px}
+  .say .pf{width:56px;height:56px}
+  .boss{grid-template-columns:90px 1fr}
+  .win{padding:16px 12px 12px}
+  nav.top .hud .bar,nav.top .crumb{display:none}
+  nav.top .brand{font-size:13px}
+  .world .rlabel{font-size:11px;padding:2px 6px}
+}
+.world .anchor{position:absolute;top:0;left:0;width:1px;height:1px}
+.mapbar .btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold)}
+.pf.pf-doctor-E07{background-image:url(data:image/webp;base64,UklGRhAUAABXRUJQVlA4IAQUAAAwSgCdASqQAJAAPmEoj0UkIqEXS65EQAYEsYBoJDPo7+Ye5/37Il4q8wN9L/Xfqr7pv0B7AHO08w3nSejD/O9Ed7Im8t/2iwCv0XhD+OfOf378qvyb+Q/Kn1cajXyL7wfkf7b+3/sb/rfyK/ID2d+F39n6hH5D/OP83/W/3C92H5/tErQegR7H/T/9r/hv3S86D+3/qXqr9gf9z7gH8z/pP++/uv7wfH3+y8G/8B/tfYA/lP9o/63+V/Mb6VP6r/1f5z/Tft77jPzn/G/9r/M/lB9hH8q/r3/H/wP72f6XwlejT+56iFmcuM+lXbxjXVTIx78PH8+87ATz5Pv7JL0lHoX4EFO384SmiLNgKYwcsBtj/735n4wgL8s+hD94pw6MlOC13nVVlCNxuCG7VKA2Yh6OsnNRdNJXngd5JMdQF6v8/YBWkntxCqXBmAaAz67y2SGUE7hpjHxM6mH6ZxfTUxaRveHiXsu1gqKbkOkmYDCv1f8AtXG82P9irNehM9GZFMKC/aauBJ4zkf43VGDcXYTRYwLfPRV9ceewI9SN0KLX8JnonFmyz6/71+gaPfnrcPNwEFVp6NQ1YbBsuFOx0rqYlvXZVvE4s52q2ZJeuS3Nq2zL1cAZt08mVk8YB7AG5838B15Orz1zxKbPrIrpNiZ1LQ6gIts4DO2lr8/4pSaf5Sm71R52g3UQfXp+2V/65g0ARS7Sib0+wOf1nXkA2A43UBC+4Fls9QdHZxsY/OTwWC+WNjkWX6FgCU3rgC975LA86OPMlUyRHk5dqd6OiZfbxpiApACuAAD++3AjAo2WVRcapPchMKtdStdWj7adO9h8bt9ugVZzNOAjI3BihMwso27OGeDqiE/Vc2sq3qeqqic+l3z6Z1obWWwjMcRquh0MgfXhF02bWQP3jVzcCoI23Ah77IoGGDpf7bI11iyOgVfrKftEi7h447Q2ZHd1ah77hsVeRjAy0ogEXegQE/qDelyeIuQVTATcHLORIRt/4v8fHdcAkflsKY9JAPWnXYlyVsqhUCbrl31mNBvtV2YmxfY9n6KoDftQQaFLfyL2zU/8Yp8+UhZsFVgcvZ74Do+exqe4k+vZQznuPj/4NRb+CiE7hoVylk9Z2J3qfIUqBdnmd3tjHe6rrLDwwj1ZktHCJ+aQBUwC3djKrMsobzJ/cwHv4wRToWHuz/Z7/U1obeSQoaKRW88rVbge4FWg9iwXpQABXol73EOGtUs4VGhzxA9RYQDu9sAxdNxynsBEsdBssc4BM+MuH/zQFuGsrlc+EvNf4sbXj304oBNOvgX73UC8P/R+EbKB4KaO7fDwNhc8sjo5tOscaWfwBwk0+QJd+kLs3c5VN/zry0VG6paiE9trFe/uYSwxKkcU7TB/Q4uPXFvFKcrkYzLr7JBv/FuAbU9sA1NnbSkE7u+czg0W+tyRJxgF3D2iVDmK2z2ZX6ZoU+LcDrQhYWyABJfcR0EffGGa2AgdYKhvKCCJYf2mJe7BantLXlF5hHA2/22mxBOksNlO/tH7+H9OKLf98POZ47/DiSLkBKaeITUEGULmjfAFypc/UKm+tsGtqhVUh4zU8mcNT2ZHF75Pp5sqJUQqw7F5Vj8k6jjjT+d5kjd+JRYcM/QixedZXkw+G3ifkidWYGPbsbGEbuvBTBymYTk2iMIdmYaSACU3Hf8dZLNKRESkqsfNkyWcsD5DQtjOTlyBd8PfC/IE7fzvK9cbqXrbILoQZj69XgGVJkx3LNEZgAHMdnzbtlbDV+x/wMa69I5E96Eva0ZZz+L3KKVbAmN85XoYeA2Js1GINp1b74HQMy1x1a7QJdF3U5C9vr4B0seFkVnoeWZKPcx9hXa/75fJU70kme5ZPOxG3nxcdy+pYpWXeVjtkPowxDathzu7P8MjWFAbEbW1bxpBnNHguM2vzP+HnT+BBo+8925Em8Aw4AXwH/WHjH2kMt8G55vrsACIClW++VIo3zs4XGMc9jlO9MBzPBlsffTHcdAOlxbHopPqtu8wZSyAOAWHTcrKGKpkInPByXgEz7z0PQKrcUZy3g0JdAwY5xTAKS2RFrVVXpT2F7wwD5V9/ubyNelV34FrfUq9JARk15lCSZCah1zE44SlXqqTrbLekaM5a2PrHAN27OnwTlR9NJLuE1XCw3PiNlVD6Yd6M/qTI4kLrPjExZbp6HVajfuFmlz2aiYjHsZFLI8u8o9gnjnWuUP3kfSAadkesd0hwGQRXXsyIYS1GeD/O0l5kTy/L836qV5ISd21zc+T7KORFnYVnVjC0RpIGTweoOU3iC/kkbyhq7oVIKbW4814riRCv5rd4ECLWoUOsd+hyl9NDjy/Atli3xkdqBXvJ2hNdLXYxubXiulCtv8ffEobaK964nMq7LAdKKfRDwpuWOuU5qk5Oo9sS7uefhKOVbglxyXAD/9Mer24+vXEIJugQCGpDJPDiTovoG97B0iyYbYPosnS8SjPefGb5DUtjie/JNK+s8qbwZqu+qO0lHmQd837nUNuVHJrLpMAmmWhAJEuVZKGJQxvhRU+SJEtS7D9y1455dr4TGFPXHin+7q60JI1dPnGUl/OQ6JdGJhV3+uygYCnrhPTe7e6ekoBumyCAmIOdG8eH3ZyrcpqzPJT5AztMc/fDvEuaLy8pdR0AIfJno5kjcGrFlgStXlBtlra/3qXheIR4vAQw5U/WX0yIOis6tz6z1t5oUjhj9qlcHwcguf/s7RS1WOMu9PNWe1OByS4t1ogwPNtOOiWZd/ByWZA5lBRx59KB8FQ34TTbGHp8zt3nXH/3VBlZyaO0XDJfomClXOUc5WHnjsMoxPUOcLRnAD/TY3CJ8yZ6bUrGE0lDioIViMZrG9i02hTBduGfm6DG3ILF70Oxn6D0/kcHH2e4hVIbjUHDbCYl8wTdab1frZGOVOQVtyKnaC527WmrMTgmbk7OdMWZmZYsrwD8bL2WlV82yYLyNz1jpN7wsNrGI+s2fy+4oMS240Euk1e/XAVFmCinu9C0Ldf+BxQn5WDLJSXFxYEIKgGW8cUgxiW8As8LpHSX9UY+Fq7RWyG+iNRn3W7YEKxXdDJuCSpRq8nf2j4CWj9mryujuTiDMDeWFIK9oMCjWBBFVBLHqga0GJA8bPYUtRux7in5s1wdH/Jt+PMX+VwPBUlqSyL8Tncft8qgeUYv4dTKZjepe1eNUT4ne9eJhEgw3FR/B5teW2/M0Py53Hc8a7BGXSEh0SJeNaGv0eGopFAd6h+lEQoco6nhD4o+Fd1J1uY0Xu1LZjO+uFf0RAp6i6bo8SDMWb5l63vbPmyhBEzR/ksGfLgIT82AmvJOID+Ad4+xVhNozaQW44fut8DH2Ccpd+neeofgjct8yMdZIgiQjExYpJD9dW34WinZltnWdvLIr3r/GjPJqBlQpNna+GLdAyk9YBAQvLYZj/qNVtMTsEupcEkchNbyDj3rkhNZPESYgAC3JUAfOrYqc79oDLVfasPSC4Ix1h2HOO50nBmrwYir5F605sw+Nrrwu06u9CTRQ4CqPS8RTrvHemHsTttfT0DYdt+r/Ws8DPrZLo+OPziKDsbzdK8esb7WroMezdQla7uSBmm71jspLVXZxnm6VuzYQql9CQuu3RIj3saaFPZrq7nQWrs8CrgIZumA2pqnsMv1/uP+f6tU37WdVkgSpiw/HmrtrEXyk+AvbfEyTpy1d0rKIqS11lyIiWFd4/kZIGBB5s5X6Hdff3C5j9quMBZmHZITYp08ep9HiPXtpzacxAYJXu807zhpbgZ77fVT8t2qLbrjwLyyAD+7cP//fzn//OALP8jYf0zUB4Y6kfHPHISyAfn9cPlrdrx4EB+GU/Cdiyu2RZ3kZUL9Ja9PqXAAqka13gUzafyXpBaMweAcL7qn6R7EsMjINyHqLb/x2ATpynNwLd1+7Btgs9kDFAz5LMMVnqL+KC2pG4vNG/tXYZ+mh2f8Jf1I461ohhbxEtyp9o23hnjl03z4/zSTeD26485qLLMeQDiOgO1sb/M9JA0xjvWWQxPMO9+czIj+ydgJAbns7uw296Sr0ta7h4Ive4QL7XHnvBPqTofDMRB7wjAWFErFnUeLSfiz1Iw7kNRA2hS621Bl42thQsVe2H3r9vqvX+97ed3gCfrtl6dmMWNkwjcuqe1wKUhYvfIFQjDF8wnQb9R0lsemmTy37bKCmYhH+iWxUuoNw7IhIkD++hybENkSX5B1Q16Jceosffqc4thg9Mt6oZBnnuYD5WmiorL7RwwsRuBOBB6zOTNfuEtbjbErMeNIdRbTmvVGikqM3PZ0OXy2M0n964MSh1kl+v8Gf6WsCCx02jvpeFYLeMuuDnfzacEbJ9kzIFZM2iD+hN3E5DBi8K5ZXIJO4lnXh59++7A6HvBnxqQRzjlPxiw5KlMcuPwmOe3xgY90qMncqjXTXUIsiAH3mS5UxZx5OF1ewWk4IHiNCkBi7XbYSiYtaWlfiFdXi6A6vq7B7KEvbTAroKWKq522LQXHEt7wxgN870tZWINOrDRBQwZR7zMk9ROLMev+Ot/cyucnyU8FaNady8mpRL7ogTuqb4BS2jSVITo8atLvc2/ii/F4chyGaB5Pkar8k94gmoWkYOjMsYUQQTpBY53tHr/iezcFdujcTeN5xIWCXINuP3M2QT4IpIiCDnjcyfwO4vpuVC9qbowpUprE+ercmATGY/je1nEz0P8yJnKm46vEVXXkLY2Dq2VBXWiK3J7Q5k4ZEFhkAgcX/pcNk4LP9SPsFA2lgxEK31TP8dgCI+m4MjRQBfudG/HMIIUr4VuUETm5FahIwWvC5BZ/SFVD2QmtqkxPO74v82UT1ha3riacx1BEx1rln41IC5tDMW1vu1NqoXryvwITNt4qV867noqaZ17+Np0cYbZrzsqcdkjZQWNtvF+aJY41IbpVzZzqzf9UxDh1wZmpwWs/hhzeUak5gZpGsAqxeJ+L9Rmqs0MLWBjGuh6oUh+SPee8nkUKEbIy1r95d1RB0jRg45NdN2WsUqgtWH/g8xnF7LJ/VW+kFdc/zWosEgxMEF6Os0OLS2zqbId/OFQ5XeUDtgW3nk//gAmzGEDpJPnjjkPgCTU/T/hn1MYAvMuVOEC8bDX1+RTv0hnXOIw8myA0RH1teJJUZ3ugnXeRf+U9LtscoQOvkRMh8+fkTJ7R//AQ569ISO92WWFUKUAKRUHOFpSHVgFv4fiBdAIdk4t5DPbCOSR4A07NVyH7MjuN2P0dtgSWyNLoNW9f1KFt1gOWD0kENocWDJVzcx4nvh37SiBpB1KQ9VJ9NCUJc3njxsOWDEoTyIvHBrjIwYu3keCMwAFQel27af8Aie2myUKmZeMiUKgbKN2u7loObV8MsbYlGO5AdUkjzWCDOLOicDvLPZV53VR+xl5V4yuWImRAtfYr5k4y/ZXIQxxDvp9NIQI/g97L91D+tWlAaQhuDifB4RiyZDoMF1ITwI0XcAbu+EAlACaB7GwPU2rkfcbuiWS4EYekpUuNyBTEOKXkFF2VL8Uv1iwn3Zx8S1mHnn9Fj4tEJmEqbNtC6yHMQ1cLpko3JSt6DpP/f65A2/uZZDAbOTt1Amr9VbcckOydJvigtxgf+XvYOmR9IOIamlKswSHXM80A2i9P6llBwkUYWhsbIlCMZ56E8SF4u2f1zpqgEMF8DyDR6FHA6xQyHZqBhv1lgizDepV/JglDolRNECQrlnegzqA4pPBWvRn3HLhRnYNommCEwccQSI29edRqNkDWHzwiQHctZHTH5ZgtG6IYcE4wzMpLilJToRVkapuEsuHBGJcj0kmCqUbCtI3Cmz97nuEMUCNefZ2onZiG8KQ8Uubx0ocmWbdoipR9HN2/diWQZGvsWmRmZZy9p8DldD/NAWqiFQF0YYlFjbG1dfzDu0LR/r0/KTV1kP0Tpfu6V/yO3e2bmoy/nZS8zwSruN4mYOvKs4UeT0jtOGZGs0GtKiKqAXGkRRDJJkXrY+wIRppmADiybzi2mC3mpROmrghWgrw5z0dvnfA0Z8CmjPDhgNBeznKhEkHrf8O8sDGITIKUsl01aywm2Dn5GFMlic+Hs4ExOXQlpjJhOR1JMpZUIiccYyG81vuJTIpEnIriqntqawngK/3qPMlWDqfgLVwQ/kh7JQVxj/Uo5tRWNMEiTYdW/+0V5NWIwza6hON8TwU31oMhgIeP90Q8eRXXUMv+Ge2k+Q0SWkjgzorH4ymzJ5qfAaOj6ydgzkFwST5/nzHivZKvl+J+qXXXrX9RB3uCjoYYTSpUz7MPlAhECVhedMyns54N8jGtOfJgeprBZ6B9wWm3O9uX8cmKm3RHwP0C46oA68ta5fkeZP/3AZMM7G604MjABNU4NZNx4pxi7r6fxT+heYysy6/gOHO3725yxMYAuXvZJhARBzcx6J+66JnP5o7vj/zRrghhM5c2qthw/kJzqI4XTkf2lIovom0O4JDUoUHHy/vqWehpytdbQxpVfQCAB0uqXOANcPtbZkJpW/vzCfYiuSqDtU5f6WYdRzYVmnO8XhHpMXPxOKmubx4Sbu3mTMc1fL0KRAFuobjzNSWuEe8qqZoyUDQ0fTR7yZF2I4xXW/S2hsgfMJLGgG4LHSJveXqtRwksvVEu2KbLs0xgN8x2dTuW+76G8EPTUDRzViDsgU1h2GTkKM50B2fthoQq6arjeZ0F1OvrbKCM3089fx0UtJupnRYgQ079TZNqLZRy2plj06nM4dldiHGF367vk/i+0r6qHIE4dLlaALUyaFkhR3m+BB49gSjLjfTcLayWeP9/3RKxt1sy2fbO9+66WhBsFKlBlIhQyEAAAA=)}.pf.pf-jupanbot-E10{background-image:url(data:image/webp;base64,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)}.pf.pf-moa-E01{background-image:url(data:image/webp;base64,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)}.pf.pf-moa-E19{background-image:url(data:image/webp;base64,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)}.pf.pf-sia-E08{background-image:url(data:image/webp;base64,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)}</style></head><body class="part3" data-page="ch11/11-2"><div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>테크노마기아</a><a class="crumb" href="../index.html#region-3">대서고 도시</a><span class="crumb">11장 · 11-2</span><div class="links"><a href="#brief">지령</a><a href="#lab1">실습1</a><a href="#lab2">실습2</a><a href="#code">A 공방</a><a href="#prompt">B AI</a><a href="#terms">C 용어</a><a href="#teach">F 교육자</a></div><div class="hud"><span>읽음 <b id="hudPct">0%</b></span><span class="bar"><i id="hudBar"></i></span><span>퀴즈 <b id="hudQuiz">0/0</b></span><span id="langSw"></span></div></div></nav><header class="cover strip"><div class="art"><canvas class="pixel" width="320" height="100" data-cover="11" aria-label="11장 표지(대체 그림)"></canvas><span class="ph">표지 그림 준비 중 · art/gen/cover_ch11.webp</span></div></header><main class="wrap"><header class="hero"><div class="kicker">언어주문사 협회 · 11-2 · 수업</div><h1>묻고, 찾고, 꺼내기 — 시선을 줄 곳을 고르는 원리</h1><p class="lead">로고스가 대서고 서랍장 앞에 선다. 서랍마다 표찰이 붙어 있고, 안에는 내용물이 있다.</p><p class="byline">글 · 안상선 ((주)M-Robo 대표) · 「테크노마기아 연대기」 11장 「주의의 시선」</p><nav id="series" aria-label="11장 페이지"><a href="11-1_look_back.html" data-pid="ch11/11-1">11-1 다시 보기</a><a href="11-2_ask_find_take.html" data-pid="ch11/11-2" class="on" aria-current="page">11-2 묻고 찾기</a><a href="11-3_read_all_at_once.html" data-pid="ch11/11-3">11-3 한꺼번에</a><a href="11-4_many_gazes.html" data-pid="ch11/11-4">11-4 여러 시선</a><a href="11-5_bigger_library.html" data-pid="ch11/11-5">11-5 커진 서고</a><a href="11-6_casting_well.html" data-pid="ch11/11-6">11-6 주문</a><a href="11-7_mirage_dragon.html" data-pid="ch11/11-7">11-7 신기루</a><a href="11-8_check_the_facts.html" data-pid="ch11/11-8">11-8 보스전</a></nav><div class="kpis"><div class="kpi"><b class="num">0.70</b><span>&quot;무거운 것은?&quot; → 바구니 서랍 빛</span> <em>(코드 1)</em></div><div class="kpi"><b class="num">0.86</b><span>&quot;어디에?&quot; → 선반 서랍 빛</span> <em>(코드 1)</em></div><div class="kpi"><b class="num">7</b><span>서랍 (낱말)</span></div><div class="kpi"><b class="num">1</b><span>빛의 합</span></div></div><aside class="prereq">먼저 읽기: <a href="11-1_look_back.html">11-1 주의의 시선</a> · <a href="../ch10/10-4_near_and_far.html">10-4 낱말 자</a></aside></header><div class="win thin dmap"><span class="tag">던전 지도 · 11장</span><svg viewBox="0 0 1000 130" role="img" aria-label="11장 던전 지도"><rect class="bgtile" width="1000" height="130"/><path class="path" d="M90,50 L210,90 L330,50 L450,90 L570,50 L690,90 L810,50 L930,90"/><path class="path2" d="M90,50 L210,90 L330,50 L450,90 L570,50 L690,90 L810,50 L930,90"/><a class="room" href="11-1_look_back.html" data-pid="ch11/11-1" aria-label="11-1 다시 보기"><rect x="42" y="24" width="96" height="52" rx="2"/><text x="90" y="46" text-anchor="middle">11-1</text><text x="90" y="65" text-anchor="middle">다시 보기</text></a><a class="room cur" href="11-2_ask_find_take.html" data-pid="ch11/11-2" aria-label="11-2 묻고 찾기"><rect x="162" y="64" width="96" height="52" rx="2"/><text x="210" y="86" text-anchor="middle">11-2</text><text x="210" y="105" text-anchor="middle">묻고 찾기</text></a><a class="room" href="11-3_read_all_at_once.html" data-pid="ch11/11-3" aria-label="11-3 한꺼번에"><rect x="282" y="24" width="96" height="52" rx="2"/><text x="330" y="46" text-anchor="middle">11-3</text><text x="330" y="65" text-anchor="middle">한꺼번에</text></a><a class="room" href="11-4_many_gazes.html" data-pid="ch11/11-4" aria-label="11-4 여러 시선"><rect x="402" y="64" width="96" height="52" rx="2"/><text x="450" y="86" text-anchor="middle">11-4</text><text x="450" y="105" text-anchor="middle">여러 시선</text></a><a class="room" href="11-5_bigger_library.html" data-pid="ch11/11-5" aria-label="11-5 커진 서고"><rect x="522" y="24" width="96" height="52" rx="2"/><text x="570" y="46" text-anchor="middle">11-5</text><text x="570" y="65" text-anchor="middle">커진 서고</text></a><a class="room" href="11-6_casting_well.html" data-pid="ch11/11-6" aria-label="11-6 주문"><rect x="642" y="64" width="96" height="52" rx="2"/><text x="690" y="86" text-anchor="middle">11-6</text><text x="690" y="105" text-anchor="middle">주문</text></a><a class="room" href="11-7_mirage_dragon.html" data-pid="ch11/11-7" aria-label="11-7 신기루"><rect x="762" y="24" width="96" height="52" rx="2"/><text x="810" y="46" text-anchor="middle">11-7</text><text x="810" y="65" text-anchor="middle">신기루</text></a><a class="room" href="11-8_check_the_facts.html" data-pid="ch11/11-8" aria-label="11-8 보스전"><rect x="882" y="64" width="96" height="52" rx="2"/><text x="930" y="86" text-anchor="middle">11-8</text><text x="930" y="105" text-anchor="middle">☠ 보스전</text></a></svg></div><section id="brief" class="win guild"><span class="tag">퀘스트 지령</span><div class="say who-sia"><div class="pf pf-sia-E08 " aria-hidden="true"></div><div class="box"><span class="nm">시아 · 길드 안내인·지도 제작자</span><p><span class=quest>질문 카드를 들고, 표찰이 맞는 서랍을 찾아, 내용물을 꺼내라.</span></p></div></div><div class="scene"><p>로고스: "질문 카드와 표찰이 얼마나 맞는지 재서, 맞는 만큼 빛을 나눠라. 빛을 다 더하면 1이다."</p></div><div class="say who-doctor"><div class="pf pf-doctor-E07 " aria-hidden="true"></div><div class="box"><span class="nm">박사 · 대현자</span><p>질문 카드가 질의, 서랍 표찰이 키, 서랍 속 내용물이 값이다. 계산은 공방 부록에서만 본다.</p></div></div><div class="say who-moa r"><div class="pf pf-moa-E19 " aria-hidden="true"></div><div class="box"><span class="nm">모아 · 견습 음유 기록가</span><p>그러니까, 쉽게 말하면 도서관 검색 카드예요?</p></div></div></section><section id="lab1" class="lab"><div class="lvhead"><div class="hex">1</div><div><h2>질문 카드와 서랍 표찰</h2><p class="sub">질문 카드를 골라 보세요.</p></div></div><div class="pair"><div class="tm"><b>테크노마기아에서는</b>질문 카드(묻기), 서랍 표찰(찾기), 서랍 안 내용물(꺼내기).</div><div class="ai"><b>인공지능에서는</b><dfn class="tm-term" data-term="qkv">묻고, 찾고, 꺼내기</dfn>(질의·키·값) [R3].</div></div><div class="panel"><div id="lab-drawer"><div class="stamp">설명용 모형 · 실제 데이터 아님</div><div class="ctrl"><button class="btn " type="button" data-c="무거운 것은?" aria-pressed="true">무거운 것은?</button><button class="btn " type="button" data-c="어디에?">어디에?</button><button class="btn " type="button" data-c="누가?">누가?</button></div><canvas class="pixel" width="520" height="240" aria-label="서랍 7개의 빛 막대"></canvas><div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">주판봇 · 숫자 보고</span><p class="report">…</p></div></div><div class="out insight"></div></div></div><div class="explain"><b>풀이</b><p>"무거운 것은?" 카드에 바구니 서랍 0.70, 무거웠다 0.21, 선반 0.03이 빛났다(코드 1). 질문 카드와 표찰이 잘 맞는 서랍일수록 밝다. 실제 카드와 표찰은 기계가 학습으로 배운 숫자이고 사람이 읽을 수 있는 글자가 아니다.</p></div><div class="tm-q" id="q1" data-answer="1"><div class="q">Q1. 비유에서 "서랍 표찰"에 해당하는 것은?</div><div class="opts"><button type="button" data-k="0">① 질의</button><button type="button" data-k="1">② 키</button><button type="button" data-k="2">③ 값</button></div><div class="fb">표찰 = 키.</div></div><div class="tm-q" id="q2" data-answer="0"><div class="q">Q2. 서랍 빛의 합이 1이고 바구니 0.7, 선반 0.1이라면 나머지 서랍 빛의 합은?</div><div class="opts"><button type="button" data-k="0">① 0.2</button><button type="button" data-k="1">② 0.8</button><button type="button" data-k="2">③ 0.3</button></div><div class="fb">1 − 0.7 − 0.1 = 0.2.</div></div></section><section id="lab2" class="lab"><div class="lvhead"><div class="hex">2</div><div><h2>꺼낸 것 섞기</h2><p class="sub">[가장 밝은 서랍만]과 [빛만큼 섞기]를 바꿔 보세요.</p></div></div><div class="pair"><div class="tm"><b>테크노마기아에서는</b>여러 서랍의 내용물을 빛 비율만큼 섞어 새 구슬 하나로 만든다.</div><div class="ai"><b>인공지능에서는</b>값의 가중합(어텐션 출력).</div></div><div class="panel"><div id="lab-mix"><div class="stamp">설명용 모형 · 실제 데이터 아님</div><div class="ctrl"><button class="btn " type="button" data-m="top">가장 밝은 서랍만</button><button class="btn " type="button" data-m="mix" aria-pressed="true">빛만큼 섞기</button></div><canvas class="pixel" width="520" height="200" aria-label="꺼낸 구슬의 성분"></canvas><div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">주판봇 · 숫자 보고</span><p class="report">…</p></div></div><div class="out insight"></div></div></div><div class="explain"><b>풀이</b><p>실제 어텐션은 한 서랍만 고르지 않고 빛 비율대로 섞는다. 그래서 "바구니"의 사물 성분에 "무거웠다"의 무게 성분이 조금 섞인 구슬이 나온다. 여러 곳의 정보를 함께 쓸 수 있다.</p></div><div class="bridge"><div><b>현장에 옮기면</b> 12장의 서고 참조술도 "질문과 가장 맞는 문서를 찾아 꺼낸다"는 같은 모양이다.<span class="lim">비유의 한계: 실제 표찰과 질문 카드는 기계가 스스로 배운 숫자다.</span></div></div><div class="say who-npc"><div class="pf npc" aria-hidden="true">로</div><div class="box"><span class="nm">로고스 · 길드 마스터</span><p>책 한 권이 아니라, 여러 권을 조금씩 펼쳐 읽는 거다.</p></div></div><div class="tm-q" id="q3" data-answer="0"><div class="q">Q3. "빛만큼 섞기"의 장점은?</div><div class="opts"><button type="button" data-k="0">① 여러 서랍의 정보를 함께 쓸 수 있다</button><button type="button" data-k="1">② 계산이 없어진다</button><button type="button" data-k="2">③ 항상 한 서랍만 연다</button></div><div class="fb">함께 쓴다.</div></div><div class="tm-q" id="q4" data-answer="1"><div class="q">Q4. 질문 카드·표찰·내용물은 누가 정하나?</div><div class="opts"><button type="button" data-k="0">① 사람이 손으로 적는다</button><button type="button" data-k="1">② 기계가 학습으로 배운 숫자다</button><button type="button" data-k="2">③ 사전에 적혀 있다</button></div><div class="fb">학습으로 배운다. (이 장의 장난감은 손으로 정했다.)</div></div></section><section id="limits" class="win"><span class="tag">한계와 다음 퀘스트</span><div class="pair"><div style="border-color:var(--ok)"><b style="color:var(--ok)">이번에 된 것</b>시선을 줄 곳을 고르는 원리를 알았다.</div><div style="border-color:var(--bad)"><b style="color:var(--bad)">아직 안 되는 것</b>이걸로 문장 전체를 한 번에 읽으면?</div></div><p class="quest" style="color:var(--quiz);border-color:var(--quiz)">한꺼번에 읽는 열람실 → 11-3</p></section><section id="code" class="win secA"><span class="tag">A 공방 부록 — 코드로 열어 보기 (선택)</span><p class="small">본문에는 수식과 코드가 없다. 이 칸은 직접 돌려 보고 싶은 사람을 위한 것이다.</p><h3>코드 1 · 묻고, 찾고, 꺼내기</h3><p class="codenote">장난감 특징으로 질의·키 비교 점수, 소프트맥스, 값의 가중합을 단계별로 출력한다(식은 여기서만).</p><script type="text/plain" id="src-code1"># 테크노마기아 11장 공방 부록 11-2 — 묻고, 찾고, 꺼내기
+# 파일 하나로 실행된다(numpy만 필요). 앞부분은 11장 공용 코드(gaze.py)와 같다.
+
+# 테크노마기아 11장 공방 부록 공용: 주의의 시선(어텐션) 장난감 · 크기 실험 · 사실 확인
+# 시선 계산: 점수 = (질문 카드 · 서랍 표찰) × 날카로움  →  고르게 나누기(소프트맥스)  →  내용물을 빛만큼 섞기
+import numpy as np
+
+def softmax(s): e = np.exp(s - s.max()); return e / e.sum()
+def attend(q, K, V, sharp=1.0):                                 # q: (d,), K: (n,d), V: (n,m)
+    w = softmax(sharp * (K @ q)); return w, w @ V
+
+# ───────── 11-1 긴 이야기: 기억 실(9장 방식) 대 등불 시선 ─────────
+COLORS = ['붉은', '푸른', '노란', '초록']
+NOUNS = ['사과', '배', '돛', '망치', '바구니', '성', '노', '톱니', '왕관', '포도', '항구', '골렘']
+VERBS = ['보았다', '들었다', '샀다', '닦았다']
+
+def story(L, r):
+    """첫 문장에 단서(○○ 열쇠), 그 뒤 관계없는 문장 L개, 끝에 질문. 관계없는 문장에도 색 낱말이 섞인다."""
+    c = int(r.integers(0, 4)); toks = ['볼트는', COLORS[c], '열쇠를', '들었다']
+    for _ in range(L):
+        toks += ['누군가', COLORS[r.integers(0, 4)] if r.random() < .15 else '작은', NOUNS[r.integers(0, len(NOUNS))], VERBS[r.integers(0, 4)]]
+    return toks, c
+
+def vocab_vectors(seed=111, d=16):                              # 낱말 지도(장난감): 색 낱말 4개는 서로 겹치지 않는 칸, 나머지는 다른 칸에 무작위
+    r = np.random.default_rng(seed); words = ['볼트는', '누군가', '열쇠를', '작은'] + NOUNS + VERBS; vec = {}
+    for i, c in enumerate(COLORS): vec[c] = np.eye(d)[i]
+    for w in words: v = np.concatenate([np.zeros(4), r.normal(0, 1, d - 4)]); vec[w] = v / np.linalg.norm(v)
+    return vec
+
+def thread_memory(toks, vec, keep=.9):                          # 9장 방식: 한 문장(4낱말)마다 앞 기억이 keep배로 옅어진다
+    m = np.zeros_like(vec['붉은'])
+    for i in range(0, len(toks), 4): m = keep * m + (1 - keep) * sum(vec[t] for t in toks[i:i + 4])
+    return int(np.argmax([m @ vec[c] for c in COLORS]))
+
+def lamp_gaze(toks, vec, sharp=8.0):                            # 질문 "볼트가 든 것은?" → 질문 카드 = '열쇠를'
+    K = np.array([vec[t] for t in toks]); V = np.array([vec[toks[i - 1]] if i else vec[toks[0]] for i in range(len(toks))])   # 내용물 = 바로 앞 낱말(꾸밈말)
+    w, out = attend(vec['열쇠를'], K, V, sharp)
+    return int(np.argmax([out @ vec[c] for c in COLORS])), w
+
+# ───────── 11-1·11-2·11-4 대명사 문장 (손으로 정한 장난감 특징) ─────────
+SENT = ['볼트가', '어제', '바구니를', '선반에', '올렸다', '그것은', '무거웠다']
+# 특징 칸: [사람, 때, 사물, 장소, 움직임, 가리킴, 무게]
+FEAT = np.array([[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, .8], [0, 0, .4, 1, 0, 0, .1],
+                 [0, 0, 0, 0, 1, 0, .2], [0, 0, .5, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]], float)
+CARDS = {'무거운 것은?': [0, 0, .6, 0, 0, 0, 1], '어디에?': [0, 0, 0, 1.2, 0, 0, 0], '누가?': [1.2, 0, 0, 0, 0, 0, 0]}
+
+def pronoun_map(sharp=3.0):                                     # 낱말마다 다른 낱말에 준 시선(자기 자신 제외): 질문 = 내 특징 + 가리킴이면 사물·무게를 찾는다
+    Q = FEAT.copy(); Q[:, 2] += 1.5 * FEAT[:, 5]; Q[:, 6] += .8 * FEAT[:, 5]
+    A = []
+    for i in range(len(SENT)):
+        s = sharp * (FEAT @ Q[i]); s[i] = -1e9; A.append(softmax(s))
+    return np.array(A)
+
+def card_gaze(card, sharp=3.0): return attend(np.array(CARDS[card], float), FEAT, FEAT, sharp)
+
+HEADS = {'빨강': np.array([1.5, 0, 0, 0, 0, 0, 0]), '파랑': np.array([0, 0, 0, 1.5, 0, 0, 0]), '초록': np.array([0, 1.5, 0, 0, 0, 0, 0])}   # 누가 · 어디서 · 언제
+
+def heads_task(n=600, seed=1114, off=None, mix=(.7, .25, .05)):
+    """장난감 과제: 무작위 문장(사람·때·장소·사물 자리가 섞임)에서 '누가/어디/언제' 질문에 답한다. off = 끈 시선."""
+    r = np.random.default_rng(seed); kinds = ['빨강', '파랑', '초록']; target_col = {'빨강': 0, '파랑': 3, '초록': 1}; ok = 0
+    for _ in range(n):
+        p = r.permutation(len(SENT)); F = FEAT[p]; k = kinds[r.choice(3, p=mix)]
+        truth = int(np.argmax(F[:, target_col[k]]))
+        if k != off: guess = int(np.argmax(F @ HEADS[k]))
+        else: guess = int(r.integers(0, len(SENT)))             # 그 시선이 꺼져 있으면 아무 데나 본다
+        ok += guess == truth
+    return ok / n
+
+# ───────── 11-5 크기 실험: 두 자리 + 두 자리 덧셈의 끝 두 자리 ─────────
+def add_data(seed=1115):
+    a, b = np.meshgrid(np.arange(100), np.arange(100)); a, b = a.ravel(), b.ravel(); s = (a + b) % 100
+    X = np.concatenate([np.eye(10)[a // 10], np.eye(10)[a % 10], np.eye(10)[b // 10], np.eye(10)[b % 10]], 1)
+    Y = np.stack([s // 10, s % 10], 1); p = np.random.default_rng(seed).permutation(len(a))
+    return X[p[:7000]], Y[p[:7000]], X[p[7000:]], Y[p[7000:]]
+
+def mlp2_train(X, Y, H, seed=1115, epochs=60, lr=.01, bs=100):
+    r = np.random.default_rng(seed); P = {'W1': r.normal(0, np.sqrt(2 / X.shape[1]), (X.shape[1], H)), 'b1': np.zeros(H), 'W2': r.normal(0, np.sqrt(1 / H), (H, 20)), 'b2': np.zeros(20)}
+    m = {k: np.zeros_like(v) for k, v in P.items()}; v2 = {k: np.zeros_like(v) for k, v in P.items()}; t = 0
+    for ep in range(epochs):
+        idx = r.permutation(len(X))
+        for i in range(0, len(X), bs):
+            xb, yb = X[idx[i:i + bs]], Y[idx[i:i + bs]]; z = xb @ P['W1'] + P['b1']; h = np.maximum(z, 0); o = h @ P['W2'] + P['b2']
+            d = np.zeros_like(o)
+            for j in range(2):
+                pj = np.exp(o[:, 10 * j:10 * j + 10] - o[:, 10 * j:10 * j + 10].max(1, keepdims=True)); pj /= pj.sum(1, keepdims=True)
+                pj[np.arange(len(yb)), yb[:, j]] -= 1; d[:, 10 * j:10 * j + 10] = pj / len(yb)
+            g = {'W2': h.T @ d, 'b2': d.sum(0)}; dh = d @ P['W2'].T * (z > 0); g['W1'] = xb.T @ dh; g['b1'] = dh.sum(0); t += 1
+            for k in P:
+                m[k] = .9 * m[k] + .1 * g[k]; v2[k] = .999 * v2[k] + .001 * g[k] ** 2; P[k] -= lr * (m[k] / (1 - .9 ** t)) / (np.sqrt(v2[k] / (1 - .999 ** t)) + 1e-8)
+    return P
+
+def mlp2_eval(P, X, Y):
+    o = np.maximum(X @ P['W1'] + P['b1'], 0) @ P['W2'] + P['b2']; loss = 0; hit = []
+    for j in range(2):
+        oj = o[:, 10 * j:10 * j + 10]; pj = np.exp(oj - oj.max(1, keepdims=True)); pj /= pj.sum(1, keepdims=True)
+        loss += -np.log(pj[np.arange(len(Y)), Y[:, j]] + 1e-12).mean(); hit.append(oj.argmax(1) == Y[:, j])
+    hit = np.stack(hit, 1); return float(loss / 2), float(hit.all(1).mean()), float(hit.mean())   # 틀림 측정기, 다 맞아야 1점, 자리마다 부분 점수
+
+# ───────── 11-7·11-8 드래곤의 답과 대서고 기록 카드 (모두 이야기 속 가상 사실) ─────────
+CARDS_REC = [
+    '물레방아 마을은 강가 언덕 아래에 있다.', '마을의 첫 물레방아는 대장장이 하몬이 세웠다.', '첫 물레방아는 떡갈나무로 만들었다.',
+    '물레방아 날개는 모두 열두 개다.', '마을 장터는 닷새마다 열린다.', '장터에서는 사과와 배를 가장 많이 판다.',
+    '큰 홍수 때 물레방아 하나가 떠내려갔다.', '홍수 뒤 마을 사람들은 둑을 쌓았다.', '둑은 돌로 쌓았고 길이는 삼백 걸음이다.',
+    '마을에는 물레방아가 세 개 있다.', '기름은 열흘마다 한 번 붓는다.', '대서고에는 마을 연대기 세 권이 있다.',
+    '연대기의 첫 권은 필사자 미라가 적었다.', '마을 축제는 첫 수확 날에 열린다.', '축제 날에는 물레방아를 꽃으로 꾸민다.',
+    '강 건너에는 산마을이 있다.', '두 마을은 나룻배로 오간다.', '나룻배 사공은 어부 토린이다.',
+    '골렘 볼트는 하루가 만들었다.', '물레방아가 멈추면 장터 종을 울린다.']
+DRAGON = [  # (문장, 사실 여부, 지어냄 유형)
+    ('물레방아 마을은 강가 언덕 아래에 있습니다.', True, ''),
+    ('첫 물레방아는 대장장이 하몬이 떡갈나무로 세웠습니다.', True, ''),
+    ('그 해는 마을력 812년이었습니다.', False, '없는 연도'),
+    ('물레방아 날개는 모두 열여섯 개입니다.', False, '기록과 다른 숫자'),
+    ('장터는 닷새마다 열리고, 사과와 배가 가장 많이 팔립니다.', True, ''),
+    ('큰 홍수 때 물레방아 하나가 떠내려갔습니다.', True, ''),
+    ('큰 홍수는 마을에 둑이 없었기 때문에 일어났습니다.', False, '기록에 없는 인과'),
+    ('홍수 뒤 사람들은 돌로 삼백 걸음 길이의 둑을 쌓았습니다.', True, ''),
+    ('대서고의 「강가 연대기 대전」 일곱 권에 모두 적혀 있습니다.', False, '없는 책 이름'),
+    ('연대기 첫 권은 필사자 미라가 적었습니다.', True, ''),
+    ('필사자 미라의 스승은 현자 오르벤입니다.', False, '없는 인물'),
+    ('축제 날에는 물레방아를 꽃으로 꾸밉니다.', True, ''),
+]
+
+def bigrams(s):
+    s = s.replace(' ', '').rstrip('.다니습'); return [s[i:i + 2] for i in range(len(s) - 1)]
+
+def tfidf_match(sents, cards):                                  # 글자 두 개 묶음으로 문장과 카드의 닮음을 잰다
+    docs = [bigrams(c) for c in cards]; vocab = sorted(set(b for d in docs for b in d)); idx = {b: i for i, b in enumerate(vocab)}
+    df = np.zeros(len(vocab))
+    for d in docs:
+        for b in set(d): df[idx[b]] += 1
+    idf = np.log((1 + len(docs)) / (1 + df)) + 1
+    def vec(bs):
+        v = np.zeros(len(vocab))
+        for b in bs:
+            if b in idx: v[idx[b]] += 1
+        v *= idf; n = np.linalg.norm(v); return v / n if n else v
+    C = np.array([vec(d) for d in docs]); return np.array([[float(vec(bigrams(s)) @ c) for c in C] for s in sents])
+
+NUMWORDS = ['세', '열두', '열여섯', '닷새', '열흘', '삼백', '일곱', '812']
+NAMES = ['하몬', '미라', '토린', '오르벤', '볼트', '하루']
+
+def check(sent, found):
+    """사실 확인 3단계의 둘째: 찾은 카드들과 맞대 본다. 숫자가 어긋나면 '지어냄', 카드에 없는 이름·연도·책이면 '기록 없음'."""
+    text = ' '.join(found)
+    nums = [w for w in NUMWORDS if w in sent]; cnums = [w for w in NUMWORDS if w in text]
+    if nums and cnums and not set(nums) & set(cnums): return '지어냄', nums
+    miss = [w for w in nums + [n for n in NAMES if n in sent] if w not in text]
+    if '「' in sent: miss.append('책 이름')
+    if miss: return '기록 없음', miss
+    return '사실', []
+
+def judge(sent, sims, cards, thr=.25, top=3):
+    order = list(np.argsort(-sims)[:top])
+    if sims[order[0]] < thr: return '기록 없음', order, []
+    v, why = check(sent, [cards[j] for j in order]); return v, order, why
+
+print('낱말:', SENT)
+for card in CARDS:
+    w, mix = card_gaze(card)
+    print(f'카드 "{card}": 서랍 빛', dict(zip(SENT, np.round(w, 3))), ' 가장 밝은 서랍:', SENT[int(np.argmax(w))])
+A = pronoun_map(); print('"그것은"이 준 시선:', dict(zip(SENT, np.round(A[5], 3))))
+</script><pre class="mono"># 테크노마기아 11장 공방 부록 11-2 — 묻고, 찾고, 꺼내기
+# 파일 하나로 실행된다(numpy만 필요). 앞부분은 11장 공용 코드(gaze.py)와 같다.
+
+# 테크노마기아 11장 공방 부록 공용: 주의의 시선(어텐션) 장난감 · 크기 실험 · 사실 확인
+# 시선 계산: 점수 = (질문 카드 · 서랍 표찰) × 날카로움  →  고르게 나누기(소프트맥스)  →  내용물을 빛만큼 섞기
+import numpy as np
+
+def softmax(s): e = np.exp(s - s.max()); return e / e.sum()
+def attend(q, K, V, sharp=1.0):                                 # q: (d,), K: (n,d), V: (n,m)
+    w = softmax(sharp * (K @ q)); return w, w @ V
+
+# ───────── 11-1 긴 이야기: 기억 실(9장 방식) 대 등불 시선 ─────────
+COLORS = [&#x27;붉은&#x27;, &#x27;푸른&#x27;, &#x27;노란&#x27;, &#x27;초록&#x27;]
+NOUNS = [&#x27;사과&#x27;, &#x27;배&#x27;, &#x27;돛&#x27;, &#x27;망치&#x27;, &#x27;바구니&#x27;, &#x27;성&#x27;, &#x27;노&#x27;, &#x27;톱니&#x27;, &#x27;왕관&#x27;, &#x27;포도&#x27;, &#x27;항구&#x27;, &#x27;골렘&#x27;]
+VERBS = [&#x27;보았다&#x27;, &#x27;들었다&#x27;, &#x27;샀다&#x27;, &#x27;닦았다&#x27;]
+
+def story(L, r):
+    &quot;&quot;&quot;첫 문장에 단서(○○ 열쇠), 그 뒤 관계없는 문장 L개, 끝에 질문. 관계없는 문장에도 색 낱말이 섞인다.&quot;&quot;&quot;
+    c = int(r.integers(0, 4)); toks = [&#x27;볼트는&#x27;, COLORS[c], &#x27;열쇠를&#x27;, &#x27;들었다&#x27;]
+    for _ in range(L):
+        toks += [&#x27;누군가&#x27;, COLORS[r.integers(0, 4)] if r.random() &lt; .15 else &#x27;작은&#x27;, NOUNS[r.integers(0, len(NOUNS))], VERBS[r.integers(0, 4)]]
+    return toks, c
+
+def vocab_vectors(seed=111, d=16):                              # 낱말 지도(장난감): 색 낱말 4개는 서로 겹치지 않는 칸, 나머지는 다른 칸에 무작위
+    r = np.random.default_rng(seed); words = [&#x27;볼트는&#x27;, &#x27;누군가&#x27;, &#x27;열쇠를&#x27;, &#x27;작은&#x27;] + NOUNS + VERBS; vec = {}
+    for i, c in enumerate(COLORS): vec[c] = np.eye(d)[i]
+    for w in words: v = np.concatenate([np.zeros(4), r.normal(0, 1, d - 4)]); vec[w] = v / np.linalg.norm(v)
+    return vec
+
+def thread_memory(toks, vec, keep=.9):                          # 9장 방식: 한 문장(4낱말)마다 앞 기억이 keep배로 옅어진다
+    m = np.zeros_like(vec[&#x27;붉은&#x27;])
+    for i in range(0, len(toks), 4): m = keep * m + (1 - keep) * sum(vec[t] for t in toks[i:i + 4])
+    return int(np.argmax([m @ vec[c] for c in COLORS]))
+
+def lamp_gaze(toks, vec, sharp=8.0):                            # 질문 &quot;볼트가 든 것은?&quot; → 질문 카드 = &#x27;열쇠를&#x27;
+    K = np.array([vec[t] for t in toks]); V = np.array([vec[toks[i - 1]] if i else vec[toks[0]] for i in range(len(toks))])   # 내용물 = 바로 앞 낱말(꾸밈말)
+    w, out = attend(vec[&#x27;열쇠를&#x27;], K, V, sharp)
+    return int(np.argmax([out @ vec[c] for c in COLORS])), w
+
+# ───────── 11-1·11-2·11-4 대명사 문장 (손으로 정한 장난감 특징) ─────────
+SENT = [&#x27;볼트가&#x27;, &#x27;어제&#x27;, &#x27;바구니를&#x27;, &#x27;선반에&#x27;, &#x27;올렸다&#x27;, &#x27;그것은&#x27;, &#x27;무거웠다&#x27;]
+# 특징 칸: [사람, 때, 사물, 장소, 움직임, 가리킴, 무게]
+FEAT = np.array([[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, .8], [0, 0, .4, 1, 0, 0, .1],
+                 [0, 0, 0, 0, 1, 0, .2], [0, 0, .5, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]], float)
+CARDS = {&#x27;무거운 것은?&#x27;: [0, 0, .6, 0, 0, 0, 1], &#x27;어디에?&#x27;: [0, 0, 0, 1.2, 0, 0, 0], &#x27;누가?&#x27;: [1.2, 0, 0, 0, 0, 0, 0]}
+
+def pronoun_map(sharp=3.0):                                     # 낱말마다 다른 낱말에 준 시선(자기 자신 제외): 질문 = 내 특징 + 가리킴이면 사물·무게를 찾는다
+    Q = FEAT.copy(); Q[:, 2] += 1.5 * FEAT[:, 5]; Q[:, 6] += .8 * FEAT[:, 5]
+    A = []
+    for i in range(len(SENT)):
+        s = sharp * (FEAT @ Q[i]); s[i] = -1e9; A.append(softmax(s))
+    return np.array(A)
+
+def card_gaze(card, sharp=3.0): return attend(np.array(CARDS[card], float), FEAT, FEAT, sharp)
+
+HEADS = {&#x27;빨강&#x27;: np.array([1.5, 0, 0, 0, 0, 0, 0]), &#x27;파랑&#x27;: np.array([0, 0, 0, 1.5, 0, 0, 0]), &#x27;초록&#x27;: np.array([0, 1.5, 0, 0, 0, 0, 0])}   # 누가 · 어디서 · 언제
+
+def heads_task(n=600, seed=1114, off=None, mix=(.7, .25, .05)):
+    &quot;&quot;&quot;장난감 과제: 무작위 문장(사람·때·장소·사물 자리가 섞임)에서 &#x27;누가/어디/언제&#x27; 질문에 답한다. off = 끈 시선.&quot;&quot;&quot;
+    r = np.random.default_rng(seed); kinds = [&#x27;빨강&#x27;, &#x27;파랑&#x27;, &#x27;초록&#x27;]; target_col = {&#x27;빨강&#x27;: 0, &#x27;파랑&#x27;: 3, &#x27;초록&#x27;: 1}; ok = 0
+    for _ in range(n):
+        p = r.permutation(len(SENT)); F = FEAT[p]; k = kinds[r.choice(3, p=mix)]
+        truth = int(np.argmax(F[:, target_col[k]]))
+        if k != off: guess = int(np.argmax(F @ HEADS[k]))
+        else: guess = int(r.integers(0, len(SENT)))             # 그 시선이 꺼져 있으면 아무 데나 본다
+        ok += guess == truth
+    return ok / n
+
+# ───────── 11-5 크기 실험: 두 자리 + 두 자리 덧셈의 끝 두 자리 ─────────
+def add_data(seed=1115):
+    a, b = np.meshgrid(np.arange(100), np.arange(100)); a, b = a.ravel(), b.ravel(); s = (a + b) % 100
+    X = np.concatenate([np.eye(10)[a // 10], np.eye(10)[a % 10], np.eye(10)[b // 10], np.eye(10)[b % 10]], 1)
+    Y = np.stack([s // 10, s % 10], 1); p = np.random.default_rng(seed).permutation(len(a))
+    return X[p[:7000]], Y[p[:7000]], X[p[7000:]], Y[p[7000:]]
+
+def mlp2_train(X, Y, H, seed=1115, epochs=60, lr=.01, bs=100):
+    r = np.random.default_rng(seed); P = {&#x27;W1&#x27;: r.normal(0, np.sqrt(2 / X.shape[1]), (X.shape[1], H)), &#x27;b1&#x27;: np.zeros(H), &#x27;W2&#x27;: r.normal(0, np.sqrt(1 / H), (H, 20)), &#x27;b2&#x27;: np.zeros(20)}
+    m = {k: np.zeros_like(v) for k, v in P.items()}; v2 = {k: np.zeros_like(v) for k, v in P.items()}; t = 0
+    for ep in range(epochs):
+        idx = r.permutation(len(X))
+        for i in range(0, len(X), bs):
+            xb, yb = X[idx[i:i + bs]], Y[idx[i:i + bs]]; z = xb @ P[&#x27;W1&#x27;] + P[&#x27;b1&#x27;]; h = np.maximum(z, 0); o = h @ P[&#x27;W2&#x27;] + P[&#x27;b2&#x27;]
+            d = np.zeros_like(o)
+            for j in range(2):
+                pj = np.exp(o[:, 10 * j:10 * j + 10] - o[:, 10 * j:10 * j + 10].max(1, keepdims=True)); pj /= pj.sum(1, keepdims=True)
+                pj[np.arange(len(yb)), yb[:, j]] -= 1; d[:, 10 * j:10 * j + 10] = pj / len(yb)
+            g = {&#x27;W2&#x27;: h.T @ d, &#x27;b2&#x27;: d.sum(0)}; dh = d @ P[&#x27;W2&#x27;].T * (z &gt; 0); g[&#x27;W1&#x27;] = xb.T @ dh; g[&#x27;b1&#x27;] = dh.sum(0); t += 1
+            for k in P:
+                m[k] = .9 * m[k] + .1 * g[k]; v2[k] = .999 * v2[k] + .001 * g[k] ** 2; P[k] -= lr * (m[k] / (1 - .9 ** t)) / (np.sqrt(v2[k] / (1 - .999 ** t)) + 1e-8)
+    return P
+
+def mlp2_eval(P, X, Y):
+    o = np.maximum(X @ P[&#x27;W1&#x27;] + P[&#x27;b1&#x27;], 0) @ P[&#x27;W2&#x27;] + P[&#x27;b2&#x27;]; loss = 0; hit = []
+    for j in range(2):
+        oj = o[:, 10 * j:10 * j + 10]; pj = np.exp(oj - oj.max(1, keepdims=True)); pj /= pj.sum(1, keepdims=True)
+        loss += -np.log(pj[np.arange(len(Y)), Y[:, j]] + 1e-12).mean(); hit.append(oj.argmax(1) == Y[:, j])
+    hit = np.stack(hit, 1); return float(loss / 2), float(hit.all(1).mean()), float(hit.mean())   # 틀림 측정기, 다 맞아야 1점, 자리마다 부분 점수
+
+# ───────── 11-7·11-8 드래곤의 답과 대서고 기록 카드 (모두 이야기 속 가상 사실) ─────────
+CARDS_REC = [
+    &#x27;물레방아 마을은 강가 언덕 아래에 있다.&#x27;, &#x27;마을의 첫 물레방아는 대장장이 하몬이 세웠다.&#x27;, &#x27;첫 물레방아는 떡갈나무로 만들었다.&#x27;,
+    &#x27;물레방아 날개는 모두 열두 개다.&#x27;, &#x27;마을 장터는 닷새마다 열린다.&#x27;, &#x27;장터에서는 사과와 배를 가장 많이 판다.&#x27;,
+    &#x27;큰 홍수 때 물레방아 하나가 떠내려갔다.&#x27;, &#x27;홍수 뒤 마을 사람들은 둑을 쌓았다.&#x27;, &#x27;둑은 돌로 쌓았고 길이는 삼백 걸음이다.&#x27;,
+    &#x27;마을에는 물레방아가 세 개 있다.&#x27;, &#x27;기름은 열흘마다 한 번 붓는다.&#x27;, &#x27;대서고에는 마을 연대기 세 권이 있다.&#x27;,
+    &#x27;연대기의 첫 권은 필사자 미라가 적었다.&#x27;, &#x27;마을 축제는 첫 수확 날에 열린다.&#x27;, &#x27;축제 날에는 물레방아를 꽃으로 꾸민다.&#x27;,
+    &#x27;강 건너에는 산마을이 있다.&#x27;, &#x27;두 마을은 나룻배로 오간다.&#x27;, &#x27;나룻배 사공은 어부 토린이다.&#x27;,
+    &#x27;골렘 볼트는 하루가 만들었다.&#x27;, &#x27;물레방아가 멈추면 장터 종을 울린다.&#x27;]
+DRAGON = [  # (문장, 사실 여부, 지어냄 유형)
+    (&#x27;물레방아 마을은 강가 언덕 아래에 있습니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;첫 물레방아는 대장장이 하몬이 떡갈나무로 세웠습니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;그 해는 마을력 812년이었습니다.&#x27;, False, &#x27;없는 연도&#x27;),
+    (&#x27;물레방아 날개는 모두 열여섯 개입니다.&#x27;, False, &#x27;기록과 다른 숫자&#x27;),
+    (&#x27;장터는 닷새마다 열리고, 사과와 배가 가장 많이 팔립니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;큰 홍수 때 물레방아 하나가 떠내려갔습니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;큰 홍수는 마을에 둑이 없었기 때문에 일어났습니다.&#x27;, False, &#x27;기록에 없는 인과&#x27;),
+    (&#x27;홍수 뒤 사람들은 돌로 삼백 걸음 길이의 둑을 쌓았습니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;대서고의 「강가 연대기 대전」 일곱 권에 모두 적혀 있습니다.&#x27;, False, &#x27;없는 책 이름&#x27;),
+    (&#x27;연대기 첫 권은 필사자 미라가 적었습니다.&#x27;, True, &#x27;&#x27;),
+    (&#x27;필사자 미라의 스승은 현자 오르벤입니다.&#x27;, False, &#x27;없는 인물&#x27;),
+    (&#x27;축제 날에는 물레방아를 꽃으로 꾸밉니다.&#x27;, True, &#x27;&#x27;),
+]
+
+def bigrams(s):
+    s = s.replace(&#x27; &#x27;, &#x27;&#x27;).rstrip(&#x27;.다니습&#x27;); return [s[i:i + 2] for i in range(len(s) - 1)]
+
+def tfidf_match(sents, cards):                                  # 글자 두 개 묶음으로 문장과 카드의 닮음을 잰다
+    docs = [bigrams(c) for c in cards]; vocab = sorted(set(b for d in docs for b in d)); idx = {b: i for i, b in enumerate(vocab)}
+    df = np.zeros(len(vocab))
+    for d in docs:
+        for b in set(d): df[idx[b]] += 1
+    idf = np.log((1 + len(docs)) / (1 + df)) + 1
+    def vec(bs):
+        v = np.zeros(len(vocab))
+        for b in bs:
+            if b in idx: v[idx[b]] += 1
+        v *= idf; n = np.linalg.norm(v); return v / n if n else v
+    C = np.array([vec(d) for d in docs]); return np.array([[float(vec(bigrams(s)) @ c) for c in C] for s in sents])
+
+NUMWORDS = [&#x27;세&#x27;, &#x27;열두&#x27;, &#x27;열여섯&#x27;, &#x27;닷새&#x27;, &#x27;열흘&#x27;, &#x27;삼백&#x27;, &#x27;일곱&#x27;, &#x27;812&#x27;]
+NAMES = [&#x27;하몬&#x27;, &#x27;미라&#x27;, &#x27;토린&#x27;, &#x27;오르벤&#x27;, &#x27;볼트&#x27;, &#x27;하루&#x27;]
+
+def check(sent, found):
+    &quot;&quot;&quot;사실 확인 3단계의 둘째: 찾은 카드들과 맞대 본다. 숫자가 어긋나면 &#x27;지어냄&#x27;, 카드에 없는 이름·연도·책이면 &#x27;기록 없음&#x27;.&quot;&quot;&quot;
+    text = &#x27; &#x27;.join(found)
+    nums = [w for w in NUMWORDS if w in sent]; cnums = [w for w in NUMWORDS if w in text]
+    if nums and cnums and not set(nums) &amp; set(cnums): return &#x27;지어냄&#x27;, nums
+    miss = [w for w in nums + [n for n in NAMES if n in sent] if w not in text]
+    if &#x27;「&#x27; in sent: miss.append(&#x27;책 이름&#x27;)
+    if miss: return &#x27;기록 없음&#x27;, miss
+    return &#x27;사실&#x27;, []
+
+def judge(sent, sims, cards, thr=.25, top=3):
+    order = list(np.argsort(-sims)[:top])
+    if sims[order[0]] &lt; thr: return &#x27;기록 없음&#x27;, order, []
+    v, why = check(sent, [cards[j] for j in order]); return v, order, why
+
+print(&#x27;낱말:&#x27;, SENT)
+for card in CARDS:
+    w, mix = card_gaze(card)
+    print(f&#x27;카드 &quot;{card}&quot;: 서랍 빛&#x27;, dict(zip(SENT, np.round(w, 3))), &#x27; 가장 밝은 서랍:&#x27;, SENT[int(np.argmax(w))])
+A = pronoun_map(); print(&#x27;&quot;그것은&quot;이 준 시선:&#x27;, dict(zip(SENT, np.round(A[5], 3))))
+</pre><div class="ctrl"><button class="btn" type="button" data-copy="src-code1">복사</button><button class="btn" type="button" data-dl="src-code1" data-name="11-2_code1.py">.py 내려받기</button><button class="btn" type="button" data-dl="src-code1" data-name="11-2_code1.ipynb">노트북(.ipynb)</button><a class="btn" href="https://colab.research.google.com/github/adminmrobo/technomagia_chronicles/blob/main/code/ch11/11-2_code1.ipynb" target="_blank" rel="noopener">Colab에서 열기</a></div><figure class="runshot explain"><b>실행 결과 (시드 111)</b><p class="mono">&quot;무거운 것은?&quot; → 바구니 0.696, &quot;그것은&quot; → 바구니 0.99</p><figcaption class="small">Python 3 · numpy · pandas · scikit-learn. 브라우저 실습은 같은 데이터로 계산하며, 소수 셋째 자리에서 조금 다를 수 있다.</figcaption></figure></section><section id="prompt" class="win"><span class="tag">B AI와 함께</span><div class="prompt-card"><b class="px">① 박사에게 검사받기</b> <span class="small">— 다 읽은 뒤 복습</span><pre id="pr1"># 역할
+너는 이세계 테크노마기아로 전이한 연구실의 박사(대현자)다. 견습생인 나에게 인공지능 원리를 가르친다.
+수식과 코드는 쓰지 말고, 비유를 먼저 들고 실제 용어는 괄호에 넣어라.
+
+# 내가 방금 배운 것
+- 주제: 묻고, 찾고, 꺼내기 (시선을 줄 곳을 고르는 원리)
+- 핵심: 묻는 카드 / 맞는 표찰 찾기 / 빛만큼 꺼내 섞기
+
+# 해 줄 일
+1. 내가 이 주제를 내 말로 설명하면 맞은 점과 빠진 점을 짚어 줘. (내 설명: [여기에 적기])
+2. 일상 예시 두 가지로 다시 설명해 줘. 하나는 &quot;도서관 검색&quot;.
+3. 3지선다 문제 3개를 내고, 내가 답하면 채점해 줘.
+4. 흔한 오해 하나를 바로잡아 줘: &quot;한 곳만 골라 본다&quot;
+5. 모르는 것은 모른다고 말하고, 불확실한 사실에는 확인이 필요하다고 표시해 줘.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr1">복사</button><button class="btn" type="button" data-dl="pr1" data-name="prompt_11-2_1.txt">.txt 받기</button></div></div><div class="prompt-card"><b class="px">② 내 생활에서 찾기</b> <span class="small">— 개념을 일상으로</span><pre id="pr2">&quot;묻고, 찾고, 꺼내기&quot;에 담긴 개념(묻는 카드, 맞는 표찰 찾기, 빛만큼 꺼내 섞기)이 들어 있는 생활 속 장면 5개를 찾아 줘. 그중 비유가 맞지 않는(틀리는) 곳도 1개 골라 이유를 말해 줘.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr2">복사</button><button class="btn" type="button" data-dl="pr2" data-name="prompt_11-2_2.txt">.txt 받기</button></div></div><div class="prompt-card"><b class="px">③ 수업·발표 준비</b> <span class="small">— 교사·강사</span><pre id="pr3">「테크노마기아 연대기」 11-2 &quot;묻고, 찾고, 꺼내기&quot; 페이지로 20분 수업안을 짜 줘. 도입 질문 1개, 실습 순서, 확인 질문 3개, 흔한 오해(&quot;한 곳만 골라 본다&quot;) 바로잡기 1분을 넣어 줘. 수식은 쓰지 말 것.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr3">복사</button><button class="btn" type="button" data-dl="pr3" data-name="prompt_11-2_3.txt">.txt 받기</button></div></div><div class="prompt-card"><b class="px">④ 공방 코드 바꾸기</b> <span class="small">— 공방 부록 코드를 내 데이터로</span><pre id="pr4"># 역할
+너는 파이썬 머신러닝을 가르치는 조교다.
+
+# 배경
+아래 코드는 「테크노마기아 연대기」 공방 부록 코드다(합성 과일 데이터, 시드 고정).
+
+# 하고 싶은 일
+- 내 데이터: [어떤 표인지, 열 이름]
+- 바꾸고 싶은 것: [예: 살피는 점을 3개로, 이웃 수를 바꿔 비교]
+
+# 반드시 지킬 것
+1. 연습용과 시험용 데이터를 나누고, 시험용으로는 학습하지 않는다(누수 금지).
+2. 시드를 고정한다.
+3. 가장 단순한 기준(예: 많은 쪽 이름으로 다 찍기)과 비교한다.
+4. 결과 숫자를 과장하지 말고 한계를 한 줄 적는다.
+
+# 답변 형식
+바뀐 코드 전체 → 바꾼 점 목록 → 실행 결과를 읽는 법 3줄</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr4" data-append="src-code1">복사 (코드 1 포함)</button><button class="btn" type="button" data-dl="pr4" data-name="prompt_11-2_4.txt">.txt 받기</button></div></div><p class="small">AI의 답은 출발점이다. 수치와 문헌은 원문으로 확인하자.</p></section><section id="terms" class="win"><span class="tag">C 용어 사전</span><div class="tblwrap"><table class="tbl"><tr><th>용어</th><th>분류</th><th>뜻</th><th>처음</th></tr><tr><td><b>묻고, 찾고, 꺼내기 (query, key, value)</b></td><td>개념</td><td>질문 카드와 서랍 표찰을 맞춰 내용물을 꺼내는 어텐션의 세 역할.</td><td>11-2</td></tr></table></div><p class="small">12장 전체 용어는 <a href="../appendix_glossary.html">부록 · 용어 사전</a>(준비 중).</p></section><section id="analogy" class="win"><span class="tag">D 비유 모음</span><div class="tblwrap"><table class="tbl"><tr><th>비유</th><th>실제 개념</th><th>강도</th><th>비유가 틀리는 지점</th></tr><tr><td>주의의 시선 / 등불</td><td>어텐션</td><td>부분</td><td>이름만 빌렸다. 사람의 주의와 같다는 근거는 없다</td></tr><tr><td>묻고, 찾고, 꺼내기★</td><td>질의·키·값</td><td>부분</td><td>실제 카드와 표찰은 사람이 못 읽는 숫자다</td></tr><tr><td>한꺼번에 읽는 열람실★</td><td>트랜스포머</td><td>부분</td><td>실제로는 층을 여러 번 겹치고 순서 정보를 따로 넣는다</td></tr><tr><td>볼트의 색 렌즈</td><td>멀티헤드</td><td>부분</td><td>렌즈마다 정해진 역할이 있는 것은 아니다</td></tr><tr><td>커지는 대서고</td><td>규모</td><td>부분</td><td>크기만이 아니라 데이터와 계산량도 함께 커진다</td></tr><tr><td>주문 카드★</td><td>프롬프트</td><td>직접</td><td>같은 주문이 모델마다 다르게 먹힌다</td></tr><tr><td>신기루 드래곤</td><td>환각</td><td>부분</td><td>기계는 속이려는 뜻이 없다. 확률로 그럴듯한 말을 고를 뿐이다</td></tr><tr><td>기록 카드 대조</td><td>사실 확인</td><td>직접</td><td>기록 카드 자체가 틀렸을 수도 있다</td></tr></table></div><p class="chk">★ 비유 사전 승인 대기: 묻고·찾고·꺼내기, 한꺼번에 읽는 열람실, 주문 카드</p></section><section id="refs" class="win"><span class="tag">E 저자와 레퍼런스</span><h3>E-1 저자</h3><p>안상선 · (주)M-Robo 대표 · <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener">ahnboat.xyz</a></p><h3>E-2 더 깊이 — 연구실 원전 (ahnboat.xyz)</h3><ul class="refs"><li><a href="https://adminmrobo.github.io/inference_engineering_study/week_02_article_01/" target="_blank" rel="noopener">인퍼런스 스터디 · 2장 논문 트랜스포머</a></li><li><a href="https://adminmrobo.github.io/rulebase_to_agent/1-6_transformer.html" target="_blank" rel="noopener">rule base에서 일하는 AI까지 · 트랜스포머</a></li><li><a href="https://adminmrobo.github.io/Automate_prompt_lab/" target="_blank" rel="noopener">LLM의 마법 주문서 — Automate Anything</a></li></ul><h3>E-3 학술 레퍼런스</h3><ul class="refs"><li>[R1] Bengio, Y., Simard, P. &amp; Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE TNN. <span class=chk>[확인]</span></li><li>[R2] Bahdanau, D., Cho, K. &amp; Bengio, Y. (2015). Neural Machine Translation by Jointly Learning to Align and Translate. ICLR. <span class=chk>[확인]</span></li><li>[R3] Vaswani, A. 외 (2017). Attention Is All You Need. NeurIPS. <span class=chk>[확인]</span></li><li>[R4] Clark, K. 외 (2019). What Does BERT Look At? An Analysis of BERT&#x27;s Attention. BlackboxNLP. <span class=chk>[확인]</span></li><li>[R5] Michel, P., Levy, O. &amp; Neubig, G. (2019). Are Sixteen Heads Really Better than One? NeurIPS. <span class=chk>[확인]</span></li><li>[R6] Kaplan, J. 외 (2020). Scaling Laws for Neural Language Models. arXiv. <span class=chk>[확인]</span></li><li>[R7] Wei, J. 외 (2022). Emergent Abilities of Large Language Models. TMLR. <span class=chk>[확인]</span></li><li>[R8] Schaeffer, R., Miranda, B. &amp; Koyejo, S. (2023). Are Emergent Abilities of Large Language Models a Mirage? NeurIPS. <span class=chk>[확인]</span></li><li>[R9] Brown, T. 외 (2020). Language Models are Few-Shot Learners. NeurIPS. <span class=chk>[확인]</span></li><li>[R10] Ji, Z. 외 (2023). Survey of Hallucination in Natural Language Generation. ACM Computing Surveys. <span class=chk>[확인]</span></li></ul><p class="chk">[확인] = 출간 전 원문으로 서지·연도를 확인할 항목.</p><h3>E-4 그림과 숫자의 출처</h3><p class="small">긴 이야기·대명사 문장·드래곤의 답·대서고 기록 카드는 모두 합성·가상이다(시드 111). 시선 가중치는 손으로 정한 장난감 특징으로, 크기 실험은 작은 신경망과 합성 덧셈 과제로 계산했다(<a href="https://github.com/adminmrobo/technomagia_chronicles/blob/main/data/ch11_results.json">data/ch11_results.json</a>). 11-6의 답변은 미리 쓴 예시이며 실제 모델 출력이 아니다. 캐릭터 그림: 「초파리 연구실」 표정 세트(fruitfly-lab-expressions).</p></section><section id="teach" class="win"><span class="tag">F 교육자를 위한 TIP</span><h3>운영안</h3><ul><li><b>강의형 50분</b>: 11-1~11-2(12분) → 11-3~11-4(12분) → 11-5~11-6(12분) → 11-7~11-8 보스전(14분)</li><li><b>실습형 90분</b>: 시선 지도 보기 → 11-5 두 채점 토론 → 드래곤 12문장 판정 모둠 대항</li><li><b>과제형</b>: 공방 코드 11-1·11-5 실행 보고서 + 생활 속 그럴듯한 오류 사례 하나 조사(출처 포함)</li></ul><h3>흔한 오해 Top 5</h3><div class="tblwrap"><table class="tbl"><tr><th>오해</th><th>바로잡기</th></tr><tr><td>어텐션은 사람의 주의와 같다</td><td>이름만 빌렸다</td></tr><tr><td>시선 지도가 판단 이유를 보여 준다</td><td>정보를 섞은 비율일 뿐, 이유의 전부가 아니다</td></tr><tr><td>크면 어느 순간 갑자기 똑똑해진다(확정)</td><td>관찰과 반론이 함께 있고 연구 중이다. 11-5에서 채점만 바꿔도 그림이 달라졌다</td></tr><tr><td>주문만 잘 쓰면 답이 맞다</td><td>형식은 따르지만 사실은 따로 확인한다</td></tr><tr><td>자신 있게 말하면 사실이다</td><td>확신과 사실은 별개다</td></tr></table></div><h3>공방 과제</h3><ul><li>기본: 코드 11-1을 실행해 길이별 정답률 표 만들기</li><li>심화: 코드 11-5에서 채점 방식을 바꿔 두 그래프를 그리고, 어느 견해의 근거가 되는지 한 단락으로 쓰기</li></ul><p>중등은 11-1·11-2·11-6·11-7·11-8만. 대학 교양은 11-3~11-5와 공방 부록까지. 11-1에서 &quot;이름만 빌렸다&quot; 한 줄을 반드시 읽히고, 11-5는 두 견해를 같은 시간으로 다룬다. 11-8에서 반칙 버튼을 일부러 눌러 보게 한다. 더 배우기: [R3] 1~3장, [R10].</p><p>정답·채점 기준·보스전 해설: <a href="../answers.html#ch11">교육자용 정답</a>(준비 중) · 문항당 2점(정답+이유 2점, 정답만 1점, 오답이어도 핵심 이유 1점).</p></section><section class="outro win guild"><span class="tag">퀘스트 11-2 완료</span><div class="clear">QUEST 11-2 CLEAR!</div><div class="say who-doctor"><div class="pf pf-doctor-E07 " aria-hidden="true"></div><div class="box"><span class="nm">박사 · 대현자</span><p><b>박사의 핵심 3줄</b><br>1. 질문 카드를 든다.<br>2. 표찰이 맞는 서랍일수록 빛을 많이 준다.<br>3. 빛만큼 꺼내 섞는다.</p></div></div><div class="say who-moa r"><div class="pf pf-moa-E01 " aria-hidden="true"></div><div class="box"><span class="nm">모아 · 견습 음유 기록가</span><p><b>모아의 한 줄</b> — 질문에 맞는 서랍을 찾아서, 맞는 만큼 꺼내요.</p></div></div><div class="say who-npc"><div class="pf npc" aria-hidden="true">로</div><div class="box"><span class="nm">로고스 · 길드 마스터</span><p>이제 모든 낱말이 서로에게 질문 카드를 들게 해 보자.</p></div></div><div class="navbtns"><a class=btn href=11-1_look_back.html>◀ 이전</a><a class="btn" href="../index.html#map">세계지도</a><a class="btn gold" href="11-3_read_all_at_once.html">다음: 한꺼번에 ▶</a></div></section><section id="kg" class="win"><span class="tag">지식 색인</span><p class="small">이 페이지가 다루는 개념(실제 용어 · 비유 · ID)</p><ul class="kg-list"><li>어텐션 <span class="small">(주의의 시선)</span> <code>lab:concept/attention</code></li><li>질의·키·값 <span class="small">(묻고, 찾고, 꺼내기)</span> <code>lab:concept/query-key-value</code></li></ul></section><section id="export" class="win"><span class="tag">온톨로지·서지 꾸러미</span><p class="small">이 페이지의 지식 색인(JSON-LD)과 레퍼런스(CSL-JSON)를 내려받을 수 있다.</p><div class="ctrl"><button class="btn" type="button" data-dl="kg-ld" data-name="11-2_ask_find_take.jsonld">JSON-LD</button><button class="btn" type="button" data-dl="kg-raw" data-name="11-2_ask_find_take.kg.json">지식 색인 JSON</button><button class="btn" type="button" data-dl="refs-csl" data-name="11-2_ask_find_take.csl.json">CSL-JSON</button></div><p class="small">인용: 안상선 (2026). 테크노마기아 연대기 11-2 묻고, 찾고, 꺼내기. https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html</p></section></main><footer><div class="wrap"><p><b>테크노마기아 연대기</b> · 글 안상선 ((주)M-Robo 대표) · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p><p><b>설명용 모형인 것</b>: 긴 이야기·대명사 문장·드래곤의 답·대서고 기록 카드(모두 합성·가상), 시선 가중치(장난감 특징), 크기 실험(작은 신경망과 합성 과제), 주문 카드 답변(미리 쓴 예시). 실제 언어모델은 이 장의 장난감보다 훨씬 크며, 시선 가중치를 그대로 "이유"로 읽을 수 없다. <b>실제 계산</b>: 기억 실 감쇠, 비교 점수와 고르게 나누기(소프트맥스), 쌍 수 계산, 작은 신경망 학습, 두 채점 방식, 글자 묶음 유사도, 대결 정확도.</p><p>글·코드 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — 표기 예: “안상선, 「테크노마기아 연대기」, CC BY-NC 4.0”. 캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p></div></footer><script type="application/json" id="tm-glossary">{"att": ["주의의 시선 (attention)", "방법", "지금 처리하는 낱말에 필요한 다른 낱말을 골라 다시 보고 섞는 방법. 이름만 사람의 주의에서 빌렸다.", "11-1"], "amap": ["시선 지도 (attention map)", "그림", "낱말끼리 시선을 얼마나 주었는지 그린 격자.", "11-1"], "qkv": ["묻고, 찾고, 꺼내기 (query, key, value)", "개념", "질문 카드와 서랍 표찰을 맞춰 내용물을 꺼내는 어텐션의 세 역할.", "11-2"], "tf": ["한꺼번에 읽는 열람실 (Transformer)", "방법", "모든 낱말이 서로를 동시에 보는 구조.", "11-3"], "self": ["셀프 어텐션 (self-attention)", "방법", "한 문장 안의 낱말끼리 서로에게 시선을 주는 것.", "11-3"], "pos": ["위치 표시 (positional encoding)", "방법", "낱말 순서를 알려 주려고 덧붙이는 정보.", "11-3"], "ctx": ["맥락 길이 (context length)", "개념", "한 번에 읽을 수 있는 토큰 수.", "11-3"], "mha": ["여러 개의 시선 (multi-head attention)", "방법", "시선을 여러 개 나란히 두어 여러 관계를 함께 보기.", "11-4"], "scale": ["규모 (scale)", "개념", "모델 크기·데이터·계산량.", "11-5"], "emerg": ["창발 능력 (emergent abilities)", "개념", "일정 규모를 넘어 갑자기 나타난다고 주장되는 능력(논쟁 중).", "11-5"], "prompt": ["주문 (prompt)", "방법", "기계에게 주는 지시와 맥락.", "11-6"], "icl": ["맥락 안 학습 (in-context learning)", "개념", "주문 속 예시만 보고 그 자리에서 따라 하기.", "11-6"], "hallu": ["신기루 (hallucination)", "한계", "근거 없는 내용을 그럴듯하게 만들어 내는 것(환각).", "11-7"], "fact": ["사실 확인 (fact-checking)", "방법", "출처를 찾아 대조하고 판정을 표시하는 절차.", "11-8"]}</script><script type="application/json" id="tm-i18n">{"ok": "정답!", "no": "아쉬워요.", "copied": "복사됨 ✓", "got": "획득 완료! 세계지도에 표시됨"}</script><script type="application/json" id="ch-data">{"R":{"story":{"5":[0.57,1.0],"20":[0.29,1.0],"50":[0.28,1.0]},"ex":{"5":{"toks":["볼트는","노란","열쇠를","들었다","누군가","작은","망치","보았다","누군가","작은","돛","샀다","누군가","작은","바구니","닦았다","누군가","노란","배","닦았다","누군가","작은","포도","보았다"],"c":2,"trace":[[0.0,0.0,0.1,0.0],[0.0,0.0,0.09,0.0],[0.0,0.0,0.081,0.0],[0.0,0.0,0.073,0.0],[0.0,0.0,0.166,0.0],[0.0,0.0,0.149,0.0]],"thread":2,"lamp":2,"w":[0.0,0.0,0.98,0.0,0.0,0.002,0.0,0.0,0.0,0.002,0.0,0.001,0.0,0.002,0.002,0.002,0.0,0.0,0.002,0.002,0.0,0.002,0.0,0.0]},"20":{"toks":["볼트는","붉은","열쇠를","들었다","누군가","작은","왕관","닦았다","누군가","작은","배","들었다","누군가","작은","골렘","샀다","누군가","작은","사과","들었다","누군가","작은","망치","들었다","누군가","작은","바구니","들었다","누군가","작은","항구","보았다","누군가","작은","망치","들었다","누군가","작은","포도","샀다","누군가","작은","포도","샀다","누군가","작은","톱니","닦았다","누군가","작은","사과","보았다","누군가","작은","포도","보았다","누군가","작은","배","보았다","누군가","초록","골렘","들었다","누군가","작은","톱니","닦았다","누군가","초록","항구","샀다","누군가","붉은","사과","들었다","누군가","작은","사과","샀다","누군가","초록","골렘","닦았다"],"c":0,"trace":[[0.1,0.0,0.0,0.0],[0.09,0.0,0.0,0.0],[0.081,0.0,0.0,0.0],[0.073,0.0,0.0,0.0],[0.066,0.0,0.0,0.0],[0.059,0.0,0.0,0.0],[0.053,0.0,0.0,0.0],[0.048,0.0,0.0,0.0],[0.043,0.0,0.0,0.0],[0.039,0.0,0.0,0.0],[0.035,0.0,0.0,0.0],[0.031,0.0,0.0,0.0],[0.028,0.0,0.0,0.0],[0.025,0.0,0.0,0.0],[0.023,0.0,0.0,0.0],[0.021,0.0,0.0,0.1],[0.019,0.0,0.0,0.09],[0.017,0.0,0.0,0.181],[0.115,0.0,0.0,0.163],[0.104,0.0,0.0,0.147],[0.093,0.0,0.0,0.232]],"thread":3,"lamp":0,"w":[0.0,0.0,0.93,0.0,0.0,0.002,0.0,0.002,0.0,0.002,0.002,0.0,0.0,0.002,0.0,0.001,0.0,0.002,0.0,0.0,0.0,0.002,0.0,0.0,0.0,0.002,0.002,0.0,0.0,0.002,0.005,0.0,0.0,0.002,0.0,0.0,0.0,0.002,0.0,0.001,0.0,0.002,0.0,0.001,0.0,0.002,0.0,0.002,0.0,0.002,0.0,0.0,0.0,0.002,0.0,0.0,0.0,0.002,0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.002,0.0,0.0,0.005,0.001,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.001,0.0,0.0,0.0,0.002]}},"colors":["붉은","푸른","노란","초록"],"sent":["볼트가","어제","바구니를","선반에","올렸다","그것은","무거웠다"],"pmap":[[0.0,0.167,0.167,0.167,0.167,0.167,0.167],[0.167,0.0,0.167,0.167,0.167,0.167,0.167],[0.043,0.043,0.0,0.181,0.069,0.192,0.472],[0.096,0.096,0.404,0.0,0.102,0.174,0.129],[0.133,0.133,0.215,0.142,0.0,0.133,0.243],[0.0,0.0,0.99,0.005,0.001,0.0,0.004],[0.058,0.058,0.641,0.079,0.106,0.058,0.0]],"cards":{"무거운 것은?":[0.01,0.01,0.696,0.029,0.019,0.026,0.21],"어디에?":[0.023,0.023,0.023,0.859,0.023,0.023,0.023],"누가?":[0.859,0.023,0.023,0.023,0.023,0.023,0.023]},"heads":{"all":1.0,"빨강":0.393,"파랑":0.802,"초록":0.95},"head_maps":{"빨강":[0.938,0.01,0.01,0.01,0.01,0.01,0.01],"파랑":[0.01,0.01,0.01,0.938,0.01,0.01,0.01],"초록":[0.01,0.938,0.01,0.01,0.01,0.01,0.01]},"scale":{"4":[1.874,0.033,0.271],"8":[1.346,0.127,0.487],"16":[0.516,0.61,0.805],"32":[0.086,0.941,0.971],"64":[0.052,0.962,0.981]},"dragon":[{"s":"물레방아 마을은 강가 언덕 아래에 있습니다.","fact":true,"type":"","top":[0,9,16],"sim":[1.0,0.133,0.114],"auto":"사실","why":[]},{"s":"첫 물레방아는 대장장이 하몬이 떡갈나무로 세웠습니다.","fact":true,"type":"","top":[1,2,9],"sim":[0.749,0.537,0.089],"auto":"사실","why":[]},{"s":"그 해는 마을력 812년이었습니다.","fact":false,"type":"없는 연도","top":[11,9,15],"sim":[0.338,0.089,0.087],"auto":"지어냄","why":["812"]},{"s":"물레방아 날개는 모두 열여섯 개입니다.","fact":false,"type":"기록과 다른 숫자","top":[3,9,2],"sim":[0.881,0.129,0.11],"auto":"지어냄","why":["열여섯"]},{"s":"장터는 닷새마다 열리고, 사과와 배가 가장 많이 팔립니다.","fact":true,"type":"","top":[4,5,10],"sim":[0.626,0.51,0.07],"auto":"사실","why":[]},{"s":"큰 홍수 때 물레방아 하나가 떠내려갔습니다.","fact":true,"type":"","top":[6,9,3],"sim":[1.0,0.099,0.089],"auto":"사실","why":[]},{"s":"큰 홍수는 마을에 둑이 없었기 때문에 일어났습니다.","fact":false,"type":"기록에 없는 인과","top":[6,9,11],"sim":[0.258,0.235,0.189],"auto":"사실","why":[]},{"s":"홍수 뒤 사람들은 돌로 삼백 걸음 길이의 둑을 쌓았습니다.","fact":true,"type":"","top":[7,8,6],"sim":[0.623,0.496,0.061],"auto":"사실","why":[]},{"s":"대서고의 「강가 연대기 대전」 일곱 권에 모두 적혀 있습니다.","fact":false,"type":"없는 책 이름","top":[11,12,3],"sim":[0.452,0.18,0.142],"auto":"지어냄","why":["일곱"]},{"s":"연대기 첫 권은 필사자 미라가 적었습니다.","fact":true,"type":"","top":[12,11,0],"sim":[0.931,0.136,0.0],"auto":"사실","why":[]},{"s":"필사자 미라의 스승은 현자 오르벤입니다.","fact":false,"type":"없는 인물","top":[12,0,2],"sim":[0.548,0.0,0.0],"auto":"기록 없음","why":["오르벤"]},{"s":"축제 날에는 물레방아를 꽃으로 꾸밉니다.","fact":true,"type":"","top":[14,9,13],"sim":[0.952,0.263,0.16],"auto":"사실","why":[]}],"records":["물레방아 마을은 강가 언덕 아래에 있다.","마을의 첫 물레방아는 대장장이 하몬이 세웠다.","첫 물레방아는 떡갈나무로 만들었다.","물레방아 날개는 모두 열두 개다.","마을 장터는 닷새마다 열린다.","장터에서는 사과와 배를 가장 많이 판다.","큰 홍수 때 물레방아 하나가 떠내려갔다.","홍수 뒤 마을 사람들은 둑을 쌓았다.","둑은 돌로 쌓았고 길이는 삼백 걸음이다.","마을에는 물레방아가 세 개 있다.","기름은 열흘마다 한 번 붓는다.","대서고에는 마을 연대기 세 권이 있다.","연대기의 첫 권은 필사자 미라가 적었다.","마을 축제는 첫 수확 날에 열린다.","축제 날에는 물레방아를 꽃으로 꾸민다.","강 건너에는 산마을이 있다.","두 마을은 나룻배로 오간다.","나룻배 사공은 어부 토린이다.","골렘 볼트는 하루가 만들었다.","물레방아가 멈추면 장터 종을 울린다."],"duel":{"f":0.917,"r":0.583,"f_n":11,"r_n":7},"gen":{"촌장":[["견습생",0.076,false],["강마을",0.508,true],["기사",0.238,true],["파도",0.316,true],["들었다",0.179,true]],"왕":[["왕관",0.167,true],["나이 든",0.2,true],["왕",0.538,true],["왕관",0.167,true],["나이 든",0.2,true]]}}}</script><script type="application/json" id="kg-raw">{"page": "ch11/11-2_ask_find_take.html", "nodes": [{"id": "lab:concept/attention", "type": "Concept", "label": {"ko": "어텐션"}, "altLabel": {"ko": "주의의 시선"}, "domain": ["ai"]}, {"id": "lab:concept/query-key-value", "type": "Concept", "label": {"ko": "질의·키·값"}, "altLabel": {"ko": "묻고, 찾고, 꺼내기"}, "domain": ["ai"]}], "edges": [{"s": "lab:concept/query-key-value", "p": "lab:partOf", "o": "lab:concept/attention", "confidence": "high"}]}</script><script type="application/ld+json" id="kg-ld">{"@context": "https://schema.org", "@type": "LearningResource", "name": "묻고, 찾고, 꺼내기 — 시선을 줄 곳을 고르는 원리", "url": "https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html", "inLanguage": "ko", "author": {"@type": "Person", "name": "안상선"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "테크노마기아 연대기"}, "about": [{"@type": "DefinedTerm", "@id": "lab:concept/attention", "name": "어텐션", "alternateName": "주의의 시선"}, {"@type": "DefinedTerm", "@id": "lab:concept/query-key-value", "name": "질의·키·값", "alternateName": "묻고, 찾고, 꺼내기"}]}</script><script type="application/json" id="refs-csl">[{"id": "R1", "type": "article", "title": "Bengio, Y., Simard, P. & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE TNN.", "note": "[확인]"}, {"id": "R2", "type": "article", "title": "Bahdanau, D., Cho, K. & Bengio, Y. (2015). Neural Machine Translation by Jointly Learning to Align and Translate. ICLR.", "note": "[확인]"}, {"id": "R3", "type": "article", "title": "Vaswani, A. 외 (2017). Attention Is All You Need. NeurIPS.", "note": "[확인]"}, {"id": "R4", "type": "article", "title": "Clark, K. 외 (2019). What Does BERT Look At? An Analysis of BERT's Attention. BlackboxNLP.", "note": "[확인]"}, {"id": "R5", "type": "article", "title": "Michel, P., Levy, O. & Neubig, G. (2019). Are Sixteen Heads Really Better than One? NeurIPS.", "note": "[확인]"}, {"id": "R6", "type": "article", "title": "Kaplan, J. 외 (2020). Scaling Laws for Neural Language Models. arXiv.", "note": "[확인]"}, {"id": "R7", "type": "article", "title": "Wei, J. 외 (2022). Emergent Abilities of Large Language Models. TMLR.", "note": "[확인]"}, {"id": "R8", "type": "article", "title": "Schaeffer, R., Miranda, B. & Koyejo, S. (2023). Are Emergent Abilities of Large Language Models a Mirage? NeurIPS.", "note": "[확인]"}, {"id": "R9", "type": "article", "title": "Brown, T. 외 (2020). Language Models are Few-Shot Learners. NeurIPS.", "note": "[확인]"}, {"id": "R10", "type": "article", "title": "Ji, Z. 외 (2023). Survey of Hallucination in Natural Language Generation. ACM Computing Surveys.", "note": "[확인]"}]</script><script type="application/json" id="page-meta">{"title": "묻고, 찾고, 꺼내기 — 시선을 줄 곳을 고르는 원리", "series": "테크노마기아 연대기", "chapter": 11, "page": "11-2", "author": "안상선", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html", "suggestedCitation": "안상선 (2026). 테크노마기아 연대기 11-2 묻고, 찾고, 꺼내기. https://adminmrobo.github.io/technomagia_chronicles/ch11/11-2_ask_find_take.html"}</script><script>/* 테크노마기아 연대기 — 공통 런타임 (build.py가 각 HTML에 인라인으로 넣는다) */
+(function(){
+'use strict';
+var TM = window.TM = window.TM || {};
+var I18N = {};
+try{ I18N = JSON.parse(document.getElementById('tm-i18n').textContent); }catch(e){}
+TM.t = function(k, d){ return (I18N[k] != null) ? I18N[k] : d; };
+TM.$ = function(s, r){ return (r||document).querySelector(s); };
+TM.$$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+TM.el = function(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') e.textContent = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c!=null) e.appendChild(typeof c==='string' ? document.createTextNode(c) : c); });
+  return e;
+};
+/* 시드 고정 난수 */
+TM.rng = function(seed){ var a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; };
+TM.fmt = function(x, d){ return (Math.round(x*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)).toFixed(d==null?2:d); };
+TM.pct = function(x){ return Math.round(x*100) + '%'; };
+
+/* 저장 (실패해도 페이지는 정상 동작) */
+TM.store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+TM.progress = function(){ return TM.store.get('tm-progress', {pages:{}, chapters:{}}); };
+TM.markPage = function(id){ var p = TM.progress(); p.pages[id] = 1; TM.store.set('tm-progress', p); };
+TM.markChapter = function(id){ var p = TM.progress(); p.chapters[id] = 1; TM.store.set('tm-progress', p); };
+
+/* 표정 바꾸기: <div class="pf pf-haru-E13" data-who="haru"> */
+TM.face = function(node, who, code){
+  if(!node) return;
+  node.className = node.className.replace(/\bpf-[a-z0-9]+-E\d\d\b/g, '').trim() + ' pf-' + who + '-' + code;
+};
+
+/* 대화 말풍선을 스크립트로 만들 때 */
+TM.say = function(who, code, name, text, right){
+  var pf = TM.el('div', {'class':'pf pf-'+who+'-'+code, 'aria-hidden':'true'});
+  var box = TM.el('div', {'class':'box'}, [TM.el('span', {'class':'nm', text:name}), TM.el('p', {html:text})]);
+  return TM.el('div', {'class':'say who-'+who+(right?' r':'')}, [pf, box]);
+};
+
+/* 용어 말풍선 */
+function initGlossary(){
+  var GL = {};
+  try{ GL = JSON.parse(document.getElementById('tm-glossary').textContent); }catch(e){ return; }
+  var tip = TM.el('div', {id:'tm-tip', role:'tooltip'}); document.body.appendChild(tip);
+  function show(e){
+    var k = this.getAttribute('data-term'), g = GL[k]; if(!g) return;
+    tip.innerHTML = '<b>' + g[0] + '</b><br>' + g[2];
+    var r = this.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 320)) + 'px';
+    tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+  TM.$$('dfn.tm-term').forEach(function(d){
+    d.setAttribute('tabindex', '0');
+    d.addEventListener('mouseenter', show); d.addEventListener('focus', show);
+    d.addEventListener('mouseleave', hide); d.addEventListener('blur', hide);
+    d.addEventListener('click', function(e){ e.stopPropagation(); show.call(d, e); });
+  });
+  document.addEventListener('click', hide);
+}
+
+/* 퀴즈 */
+var quizTotal = 0, quizDone = 0;
+function initQuiz(){
+  TM.$$('.tm-q').forEach(function(q){
+    quizTotal++;
+    var ans = q.getAttribute('data-answer');
+    TM.$$('.opts button', q).forEach(function(b){
+      b.addEventListener('click', function(){
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); quizDone++; updateHud();
+        var ok = b.getAttribute('data-k') === ans;
+        b.classList.add(ok ? 'ok' : 'no');
+        if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
+        var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','정답!') : TM.t('no','아쉬워요.')) + '</b> ');
+      });
+    });
+  });
+}
+function updateHud(){
+  var h = TM.$('#hudQuiz'); if(h) h.textContent = quizDone + '/' + quizTotal;
+}
+
+/* 읽기 진행 막대 */
+function initRead(){
+  var rb = TM.$('#readbar'), bar = TM.$('#hudBar'), pct = TM.$('#hudPct'), marked = false;
+  var pageId = document.body.getAttribute('data-page');
+  function on(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
+    if(rb) rb.style.width = (p*100) + '%';
+    if(bar) bar.style.width = (p*100) + '%';
+    if(pct) pct.textContent = Math.round(p*100) + '%';
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); }
+  }
+  window.addEventListener('scroll', on, {passive:true}); on();
+  /* 장 알약·던전 지도에 다 읽은 표시 */
+  var prog = TM.progress();
+  TM.$$('[data-pid]').forEach(function(a){ if(prog.pages[a.getAttribute('data-pid')]) a.classList.add('done'); });
+}
+
+/* 복사·내려받기 */
+TM.download = function(name, text, mime){
+  var blob = new Blob([text], {type:(mime||'text/plain')+';charset=utf-8'});
+  var a = TM.el('a', {href:URL.createObjectURL(blob), download:name}); document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+TM.toIpynb = function(src){
+  var cells = src.split(/\n(?=# %%)/).map(function(c){ return {cell_type:'code', metadata:{}, execution_count:null, outputs:[], source:c.split('\n').map(function(l,i,arr){ return i<arr.length-1 ? l+'\n' : l; })}; });
+  return JSON.stringify({nbformat:4, nbformat_minor:5, metadata:{kernelspec:{name:'python3', display_name:'Python 3', language:'python'}, language_info:{name:'python'}}, cells:cells}, null, 1);
+};
+function initCopy(){
+  TM.$$('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-copy')).textContent;
+      var extra = b.getAttribute('data-append'); if(extra){ var x = document.getElementById(extra); if(x) src += '\n\n```python\n' + x.textContent + '\n```'; }
+      var done = function(){ var o = b.textContent; b.textContent = TM.t('copied','복사됨 ✓'); setTimeout(function(){ b.textContent = o; }, 1200); };
+      if(navigator.clipboard) navigator.clipboard.writeText(src).then(done, done); else done();
+    });
+  });
+  TM.$$('[data-dl]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-dl')).textContent, name = b.getAttribute('data-name');
+      if(/\.ipynb$/.test(name)) TM.download(name, TM.toIpynb(src), 'application/json'); else TM.download(name, src);
+    });
+  });
+}
+
+/* 스킬 카드 */
+function initSkill(){
+  TM.$$('.skill').forEach(function(s){
+    var btn = TM.$('button', s);
+    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); if(btn) btn.textContent = TM.t('got','획득 완료! 세계지도에 표시됨'); };
+    if(btn) btn.addEventListener('click', go);
+    if(TM.progress().chapters[s.getAttribute('data-skill')]) s.classList.add('flip');
+  });
+}
+
+/* 대결 장치 (보스전): 초파리(의심) vs 주판봇(확신), 심판 박사 */
+TM.duel = function(root, cfg){
+  var btn = TM.$('.run', root), fv = TM.$('.side.f .v', root), rv = TM.$('.side.r .v', root);
+  var verdict = TM.$('.verdict', root), ann = TM.$('.announce', root);
+  var pff = TM.$('.side.f .pf', root), pfr = TM.$('.side.r .pf', root), pfd = TM.$('.judge .pf', root);
+  btn.addEventListener('click', function(){
+    var res = cfg.run(); var code;
+    var hb = cfg.higherIsBetter !== false, m = cfg.drawMargin || 0.01;
+    if(res.foul) code = 'X';
+    else if(res.cond) code = 'C';
+    else if(Math.abs(res.f - res.r) <= m) code = 'D';
+    else code = ((res.f > res.r) === hb) ? 'F' : 'R';
+    fv.textContent = cfg.fmt ? cfg.fmt(res.f) : TM.fmt(res.f);
+    rv.textContent = cfg.fmt ? cfg.fmt(res.r) : TM.fmt(res.r);
+    var E = {F:['E01','E18','E10'], R:['E02','E16','E10'], D:['E09','E09','E09'], X:['E24','E20','E10'], C:['E09','E09','E09']}[code];
+    TM.face(pff, 'fruitfly', E[0]); TM.face(pfr, 'jupanbot', E[1]); TM.face(pfd, 'doctor', E[2]);
+    verdict.textContent = cfg.verdicts[code] || code;
+    if(ann) ann.innerHTML = cfg.announce ? cfg.announce(res, code) : '';
+    root.classList.add('shown');
+    if(cfg.onResult) cfg.onResult(code, res);
+  });
+};
+
+/* 2차원 평면 (산점도 + 바탕 칠하기) */
+TM.plane = function(canvas, opt){
+  var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, pad = 28;
+  var api = {
+    X: function(x){ return pad + x*(W-pad-8); }, Y: function(y){ return H - pad - y*(H-pad-8); },
+    ix: function(px){ return (px-pad)/(W-pad-8); }, iy: function(py){ return (H-pad-py)/(H-pad-8); },
+    clear: function(){ ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0,0,W,H); ctx.strokeStyle = 'rgba(31,42,82,.06)'; ctx.lineWidth = 1; for(var g = pad; g < W; g += 24){ ctx.beginPath(); ctx.moveTo(g, 8); ctx.lineTo(g, H-pad); ctx.stroke(); } for(var h = H-pad; h > 8; h -= 24){ ctx.beginPath(); ctx.moveTo(pad, h); ctx.lineTo(W-8, h); ctx.stroke(); } },
+    shade: function(fn, step){
+      step = step || 8;
+      for(var px = pad; px < W-8; px += step) for(var py = 8; py < H-pad; py += step){
+        var c = fn(api.ix(px+step/2), api.iy(py+step/2)); if(!c) continue;
+        ctx.fillStyle = c; ctx.fillRect(px, py, step, step);
+      }
+    },
+    axes: function(xl, yl){
+      ctx.strokeStyle = '#1f2a52'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, 8); ctx.lineTo(pad, H-pad); ctx.lineTo(W-8, H-pad); ctx.stroke();
+      ctx.fillStyle = '#46507a'; ctx.font = '12px Galmuri11, monospace';
+      ctx.fillText(xl||'', W-8-ctx.measureText(xl||'').width, H-8);
+      ctx.save(); ctx.translate(12, 8+ctx.measureText(yl||'').width); ctx.rotate(-Math.PI/2); ctx.fillText(yl||'', 0, 0); ctx.restore();
+    },
+    point: function(x, y, kind, o){
+      o = o || {}; var X = api.X(x), Y = api.Y(y), s = o.size || 5;
+      ctx.lineWidth = 2; ctx.strokeStyle = o.stroke || '#1b2340';
+      ctx.fillStyle = o.fill || (kind === 'apple' ? '#e5484d' : kind === 'pear' ? '#8fbf2f' : kind === 'new' ? '#ffcc33' : '#b5bacb');
+      ctx.beginPath();
+      if(kind === 'pear'){ ctx.moveTo(X, Y-s-1); ctx.lineTo(X+s+1, Y+s); ctx.lineTo(X-s-1, Y+s); ctx.closePath(); }
+      else if(kind === 'new'){ ctx.moveTo(X, Y-s-3); ctx.lineTo(X+s+3, Y); ctx.lineTo(X, Y+s+3); ctx.lineTo(X-s-3, Y); ctx.closePath(); }
+      else ctx.arc(X, Y, s, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+      if(o.ring){ ctx.strokeStyle = o.ring; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, s+5, 0, Math.PI*2); ctx.stroke(); }
+      if(o.cross){ ctx.strokeStyle = '#cf3a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X-7,Y-7); ctx.lineTo(X+7,Y+7); ctx.moveTo(X+7,Y-7); ctx.lineTo(X-7,Y+7); ctx.stroke(); }
+    },
+    line: function(x1, y1, x2, y2, col, w, dash){ ctx.strokeStyle = col; ctx.lineWidth = w||2; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(api.X(x1), api.Y(y1)); ctx.lineTo(api.X(x2), api.Y(y2)); ctx.stroke(); ctx.setLineDash([]); },
+    text: function(x, y, s, col){ ctx.fillStyle = col||'#1b2340'; ctx.font = '12px Galmuri11, monospace'; ctx.fillText(s, api.X(x), api.Y(y)); },
+    ctx: ctx, W: W, H: H
+  };
+  return api;
+};
+/* 캔버스 좌표 ← 이벤트 */
+TM.canvasXY = function(canvas, e){
+  var r = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  return [(t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height];
+};
+
+/* 가까운 이웃 투표 */
+TM.knn = function(data, x, y, k){
+  var d = data.map(function(p){ return [ (p[0]-x)*(p[0]-x) + (p[1]-y)*(p[1]-y), p ]; });
+  d.sort(function(a, b){ return a[0]-b[0]; });
+  var nb = d.slice(0, k), votes = {};
+  nb.forEach(function(q){ votes[q[1][2]] = (votes[q[1][2]]||0) + 1; });
+  var best = null, bv = -1; for(var c in votes) if(votes[c] > bv){ bv = votes[c]; best = c; }
+  return {label:best, votes:votes, nb:nb.map(function(q){ return q[1]; }), dist:Math.sqrt(nb[0] ? nb[nb.length-1][0] : 0)};
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); updateHud();
+  (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+});
+})();
+
+/* 표지 대체 그림: GPT 그림(art/gen/cover_chNN.webp)이 오기 전까지 픽셀 풍경을 그린다 */
+(function(){
+'use strict';
+function paint(cv){
+  var n = +cv.getAttribute('data-cover'), W = cv.width, H = cv.height, x = cv.getContext('2d'), r = TM.rng(1000 + n);
+  var part = n === 0 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : 3;
+  var sky = [['#f4b37a', '#f7d7a0', '#a8d4f0'], ['#f4b37a', '#f7d7a0', '#a8d4f0'], ['#0b1630', '#152a4d', '#1f3d5c'], ['#2a1f4a', '#3d2f6b', '#6a5aa0']][part];
+  for(var i = 0; i < 3; i++){ x.fillStyle = sky[i]; x.fillRect(0, i * H / 6, W, H / 6 + 1); }
+  x.fillStyle = sky[2]; x.fillRect(0, H / 2, W, H / 2);
+  /* 해 둘 (이세계) */
+  if(part !== 2){ x.fillStyle = '#fff3c4'; x.fillRect(W * .72, H * .12, 14, 14); x.fillStyle = '#ffd6a0'; x.fillRect(W * .8, H * .2, 8, 8); }
+  else { for(var s = 0; s < 40; s++){ x.fillStyle = '#ffffff' + (r() > .5 ? 'cc' : '66'); x.fillRect(Math.floor(r() * W), Math.floor(r() * H * .4), 1, 1); } x.fillStyle = '#e8f0ff'; x.fillRect(W * .15, H * .1, 10, 10); }
+  /* 먼 산 */
+  var hill = function(base, amp, col, step){ x.fillStyle = col; var y = base; for(var px = 0; px < W; px += step){ y += (r() - .5) * amp; y = Math.max(H * .25, Math.min(H * .8, y)); x.fillRect(px, Math.floor(y), step, H - Math.floor(y)); } };
+  if(part === 1 || part === 0){ hill(H * .45, 10, '#7a6b8f', 4); hill(H * .58, 8, '#5b7a52', 3); }
+  if(part === 2){ hill(H * .5, 6, '#14301f', 3); for(var t = 0; t < 26; t++){ var tx = Math.floor(r() * W), th = 20 + r() * 40; x.fillStyle = '#0d2417'; x.fillRect(tx, H - th - 10, 6, th); x.fillStyle = '#1c4a2c'; x.fillRect(tx - 8, H - th - 22, 22, 18); } for(var v = 0; v < 30; v++){ x.fillStyle = r() > .5 ? '#7fd1a8' : '#c8ffe4'; x.fillRect(Math.floor(r() * W), Math.floor(H * .45 + r() * H * .5), 2, 2); } }
+  if(part === 3){ hill(H * .62, 4, '#2c2546', 3); for(var b = 0; b < 14; b++){ var bx = Math.floor(b * W / 14 + r() * 6), bh = 30 + r() * (H * .45), bw = 12 + r() * 10; x.fillStyle = '#1b1636'; x.fillRect(bx, H - bh, bw, bh); x.fillStyle = '#c9a227'; for(var wy = H - bh + 6; wy < H - 8; wy += 9) if(r() > .45) x.fillRect(bx + 3, wy, 3, 4); } }
+  /* 강 + 물레방아 (1장 계열) */
+  if(part === 1 || part === 0){ x.fillStyle = '#4f8fc0'; x.fillRect(0, H * .78, W, H * .1); x.fillStyle = '#8fd0ff'; for(var w = 0; w < 30; w++) x.fillRect(Math.floor(r() * W), Math.floor(H * .8 + r() * H * .06), 4, 1);
+    var cx = W * .3, cy = H * .7, R = H * .14; x.fillStyle = '#6b4a2b'; x.fillRect(cx - 2, cy - R, 4, R * 2); x.fillRect(cx - R, cy - 2, R * 2, 4);
+    x.strokeStyle = '#8b5a2b'; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke(); x.fillStyle = '#9b6b3a'; x.fillRect(cx + R * .3, cy - R * 1.2, R * 1.4, R * .9); x.fillStyle = '#c0392b'; x.fillRect(cx + R * .2, cy - R * 1.45, R * 1.6, R * .3); }
+  /* 바닥 */
+  x.fillStyle = part === 3 ? '#3a3352' : part === 2 ? '#0a1a10' : '#6f8f4a'; x.fillRect(0, H * .9, W, H * .1);
+  /* 장 번호 깃발 */
+  if(n > 0){ x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(8, 8, 74, 18); x.fillStyle = '#f1c84a'; x.font = '12px Galmuri11, monospace'; x.fillText('CHAPTER ' + n, 13, 21); }
+}
+window.TM_INIT = (window.TM_INIT || []).concat([function(){ TM.$$('canvas[data-cover]').forEach(paint); }]);
+})();
+
+/* 11장 실습 모듈 — 주의의 시선 */
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('ch-data').textContent), R = D.R;
+var CH = window.CH11 = {};
+var C = {ink:'#1b2340', frame:'#1f2a52', mute:'#8a90a8', ok:'#2a8a5f', bad:'#cf3a3a', gold:'#c9a227', pink:'#d94f8a', blue:'#3b5bc4', amber:'#e09a2a', bg:'#fbfaf5', sky:'#9ab8ff'};
+var COLC = {'붉은':'#d94f4f', '푸른':'#3b5bc4', '노란':'#e0b52a', '초록':'#2a8a5f'};
+var FEATN = ['사람', '때', '사물', '장소', '움직임', '가리킴', '무게'];
+var FEAT = [[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, .8], [0, 0, .4, 1, 0, 0, .1], [0, 0, 0, 0, 1, 0, .2], [0, 0, .5, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]];
+function $(s, r){ return TM.$(s, r); }
+function $$(s, r){ return TM.$$(s, r); }
+function setOut(out, cls, html){ out.className = 'out insight ' + cls; out.innerHTML = html; }
+function report(root, t){ var p = $('.report', root); if(p) p.textContent = t; }
+function cvs(root, i){ var c = $$('canvas', root)[i || 0]; return {c:c, x:c.getContext('2d'), W:c.width, H:c.height}; }
+function clear(g, col){ g.x.fillStyle = col || C.bg; g.x.fillRect(0, 0, g.W, g.H); }
+function txt(g, s, x, y, col, size, align){ g.x.fillStyle = col || C.ink; g.x.font = (size || 12) + 'px Galmuri11, monospace'; g.x.textAlign = align || 'left'; g.x.fillText(s, x, y); g.x.textAlign = 'left'; }
+function press(btns, on){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b === on); }); }
+function f2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+function hbars(g, names, vals, x0, y0, w, hl, cols){ var mx = Math.max.apply(null, vals.concat([1e-9])); names.forEach(function(n, i){ var y = y0 + i * 28, bw = w * vals[i] / Math.max(mx, 1); txt(g, n, x0, y + 15, C.ink, 11); g.x.fillStyle = '#e6e8ef'; g.x.fillRect(x0 + 80, y, w, 20); g.x.fillStyle = cols ? cols[i] : (i === hl ? C.sky : '#b5bacb'); g.x.fillRect(x0 + 80, y, w * vals[i], 20); txt(g, f2(vals[i]), x0 + 86 + w * vals[i], y + 15, C.ink, 11); }); }
+function lineChart(g, xs, series, lo, hi, ticks, chance){ clear(g); var pad = 44, X = function(i){ return pad + 16 + i / (xs.length - 1) * (g.W - pad - 40); }, Y = function(v){ return g.H - 28 - (v - lo) / (hi - lo) * (g.H - 44); };
+  g.x.strokeStyle = C.frame; g.x.lineWidth = 2; g.x.beginPath(); g.x.moveTo(pad, 8); g.x.lineTo(pad, g.H - 28); g.x.lineTo(g.W - 8, g.H - 28); g.x.stroke();
+  ticks.forEach(function(v){ txt(g, v.toFixed(2), pad - 4, Y(v) + 4, C.mute, 10, 'right'); });
+  xs.forEach(function(x, i){ txt(g, x, X(i), g.H - 12, C.mute, 10, 'center'); });
+  if(chance != null){ g.x.strokeStyle = C.bad; g.x.setLineDash([5, 4]); g.x.beginPath(); g.x.moveTo(pad, Y(chance)); g.x.lineTo(g.W - 8, Y(chance)); g.x.stroke(); g.x.setLineDash([]); txt(g, '우연 ' + f2(chance), g.W - 10, Y(chance) - 4, C.bad, 10, 'right'); }
+  series.forEach(function(s){ g.x.strokeStyle = s[1]; g.x.lineWidth = 3; g.x.beginPath(); s[0].forEach(function(v, i){ if(i) g.x.lineTo(X(i), Y(v)); else g.x.moveTo(X(i), Y(v)); }); g.x.stroke();
+    s[0].forEach(function(v, i){ g.x.fillStyle = s[1]; g.x.beginPath(); g.x.arc(X(i), Y(v), 4.5, 0, 7); g.x.fill(); }); txt(g, s[2], X(s[0].length - 1) - 6, Y(s[0][s[0].length - 1]) - 8 + (s[3] || 0), s[1], 11, 'right'); }); }
+
+/* ── 11-1 ① 긴 이야기 ── */
+CH.lamp = function(){
+  var root = $('#lab-lamp'); if(!root) return;
+  var g = cvs(root, 0), g2 = cvs(root, 1), out = $('.out', root), lb = $$('[data-l]', root), L = '50', timer;
+  function chart(){ var xs = ['5', '20', '50']; lineChart(g2, xs.map(function(x){ return x + '문장'; }), [[xs.map(function(x){ return R.story[x][0]; }), C.pink, '기억 실', 14], [xs.map(function(x){ return R.story[x][1]; }), C.sky, '등불 시선', -4]], 0, 1.05, [.25, .5, 1], .25); }
+  function scroll(t){ var E = R.ex[L === '5' ? '5' : '20'], toks = E.toks, n = toks.length / 4; clear(g);
+    var rows = Math.min(n, 21), rh = (g.H - 30) / rows; txt(g, (L === '5' ? '5' : '20') + '문장 예시 (길이 50은 더 길어요)', 8, 14, C.mute, 10);
+    for(var i = 0; i < rows; i++){ var y = 22 + i * rh; var s = toks.slice(i * 4, i * 4 + 4); txt(g, s.join(' '), 10, y + rh * .75, i === 0 ? C.ink : C.mute, Math.min(10, rh * .8));
+      if(i < t && E.trace[i]){ var c = E.trace[i][E.c] / Math.max(.001, Math.max.apply(null, E.trace[i])); g.x.fillStyle = COLC[R.colors[E.c]]; g.x.globalAlpha = Math.max(.05, Math.min(1, c * Math.pow(.9, i))); g.x.fillRect(250, y + 1, 60, rh - 2); g.x.globalAlpha = 1; } }
+    txt(g, '기억 실 속 단서 색', 250, g.H - 4, C.mute, 9);
+    if(t >= rows){ g.x.strokeStyle = C.sky; g.x.lineWidth = 3; g.x.beginPath(); g.x.moveTo(470, g.H - 10); g.x.lineTo(150, 22 + rh * .5); g.x.stroke(); txt(g, '❓ 볼트가 든 것은?', 360, g.H - 6, C.sky, 11);
+      txt(g, '등불: ' + R.colors[E.lamp] + ' (빛 ' + f2(Math.max.apply(null, E.w)) + ')', 330, 40, C.sky, 12); txt(g, '기억 실: ' + R.colors[E.thread], 330, 60, C.pink, 12); txt(g, '정답: ' + R.colors[E.c], 330, 80, C.ink, 12); } }
+  function done(){ var v = R.story[L]; report(root, '길이 ' + L + '. 기억 실 ' + f2(v[0]) + '. 등불 시선 ' + f2(v[1]) + '. 우연 0.25. 보고 끝.');
+    setOut(out, +L >= 20 ? 'r' : 'a', +L >= 20 ? '기억 실은 ' + L + '문장 뒤에 첫 단서를 거의 잊었어요. 등불 시선은 질문할 때 첫 줄을 다시 비춰서 길이가 길어도 맞혔어요.' + (L === '50' ? ' 안개가 완전히 걷혔어요. 망각의 안개뱀 쓰러짐!' : '') : '짧은 이야기도 중간의 다른 색 낱말 때문에 기억 실은 헷갈려요.'); }
+  $('.go', root).addEventListener('click', function(){ clearInterval(timer); var t = 0; timer = setInterval(function(){ t++; scroll(t); if(t > 21){ clearInterval(timer); done(); } }, 60); });
+  lb.forEach(function(b){ b.addEventListener('click', function(){ L = b.getAttribute('data-l'); press(lb, b); clearInterval(timer); scroll(99); done(); }); });
+  chart(); scroll(0); setOut(out, 'a', '[읽기 시작]을 누르세요.');
+};
+/* ── 11-1 ② 시선 지도 ── */
+CH.pmap = function(){
+  var root = $('#lab-pmap'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), box = $('.words', root), btns = [];
+  function show(i){ press(btns, btns[i]); clear(g); var n = R.sent.length, cw = 52, x0 = 110, y0 = 40;
+    R.sent.forEach(function(w, j){ txt(g, w, x0 + j * cw + cw / 2, y0 - 8, C.mute, 9, 'center'); txt(g, w, x0 - 6, y0 + j * 30 + 20, j === i ? C.ink : C.mute, 10, 'right'); });
+    for(var a = 0; a < n; a++) for(var b = 0; b < n; b++){ var v = R.pmap[a][b]; g.x.fillStyle = 'rgba(59,91,196,' + (.05 + .95 * v) + ')'; g.x.fillRect(x0 + b * cw + 2, y0 + a * 30 + 2, cw - 4, 26); if(a === i){ g.x.strokeStyle = C.amber; g.x.lineWidth = 2; g.x.strokeRect(x0 + b * cw + 2, y0 + a * 30 + 2, cw - 4, 26); txt(g, f2(v), x0 + b * cw + cw / 2, y0 + a * 30 + 20, v > .5 ? '#fff' : C.ink, 10, 'center'); } }
+    var row = R.pmap[i], best = row.indexOf(Math.max.apply(null, row));
+    report(root, '"' + R.sent[i] + '" → 가장 밝은 곳 "' + R.sent[best] + '" ' + f2(row[best]) + '. 보고 끝.');
+    setOut(out, 'a', i === 5 ? '"그것은"은 "바구니를"을 가장 많이 봤어요. 하지만 이 빛 지도를 기계가 생각한 이유로 그대로 읽으면 안 돼요.' : '줄마다 합이 1이에요. 한 낱말이 다른 낱말들에 빛을 나눠 준 비율이에요.'); }
+  R.sent.forEach(function(w, i){ var b = TM.el('button', {'class':'btn', type:'button', text:w}); b.addEventListener('click', function(){ show(i); }); box.appendChild(b); btns.push(b); }); show(5);
+};
+/* ── 11-2 ── */
+CH.drawer = function(){
+  var root = $('#lab-drawer'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), cb = $$('[data-c]', root);
+  function show(c){ var w = R.cards[c], b = w.indexOf(Math.max.apply(null, w)); clear(g); txt(g, '질문 카드: ' + c, 10, 18, C.ink, 13); hbars(g, R.sent, w, 10, 30, 340, b);
+    var s = w.map(function(v, i){ return [v, i]; }).sort(function(a, b){ return b[0] - a[0]; });
+    report(root, '카드 "' + c + '". ' + R.sent[s[0][1]] + ' 서랍 ' + f2(s[0][0]) + '. ' + R.sent[s[1][1]] + ' ' + f2(s[1][0]) + '. ' + R.sent[s[2][1]] + ' ' + f2(s[2][0]) + '. 보고 끝.');
+    setOut(out, 'g', '질문 카드와 표찰이 잘 맞는 서랍일수록 밝아요. 빛을 모두 더하면 1이에요.'); }
+  cb.forEach(function(b){ b.addEventListener('click', function(){ press(cb, b); show(b.getAttribute('data-c')); }); }); show('무거운 것은?');
+};
+CH.mix = function(){
+  var root = $('#lab-mix'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), mb = $$('[data-m]', root);
+  function show(m){ var w = R.cards['무거운 것은?'].slice(); if(m === 'top'){ var b = w.indexOf(Math.max.apply(null, w)); w = w.map(function(_, i){ return i === b ? 1 : 0; }); }
+    var v = FEATN.map(function(_, k){ return w.reduce(function(t, wi, i){ return t + wi * FEAT[i][k]; }, 0); }); clear(g); txt(g, '꺼낸 구슬의 성분 ("무거운 것은?")', 10, 18, C.ink, 12); hbars(g, FEATN, v, 10, 30, 300, -1, FEATN.map(function(_, k){ return k === 2 ? C.gold : k === 6 ? C.pink : '#b5bacb'; }));
+    report(root, (m === 'top' ? '가장 밝은 서랍만' : '빛만큼 섞기') + '. 사물 ' + f2(v[2]) + ', 무게 ' + f2(v[6]) + ', 장소 ' + f2(v[3]) + '. 보고 끝.');
+    setOut(out, m === 'top' ? 'a' : 'g', m === 'top' ? '바구니 서랍 하나만 열었어요.' : '바구니의 사물 성분에 "무거웠다"의 무게 성분이 섞였어요. 여러 곳의 정보를 함께 써요.'); }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ press(mb, b); show(b.getAttribute('data-m')); }); }); show('mix');
+};
+/* ── 11-3 ── */
+CH.par = function(){
+  var root = $('#lab-par'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), nb = $$('[data-n]', root), n = 8, timer;
+  function draw(k, all){ clear(g); var half = g.W / 2, cw = Math.min(26, (half - 30) / n * 2);
+    txt(g, '차례로 읽기', 10, 18, C.ink, 12); txt(g, '한꺼번에 읽기', half + 10, 18, C.ink, 12);
+    for(var i = 0; i < n; i++){ var x = 14 + (i % 16) * 14, y = 40 + Math.floor(i / 16) * 20; g.x.fillStyle = i < k ? C.gold : '#d9dde8'; g.x.beginPath(); g.x.arc(x, y, 5, 0, 7); g.x.fill(); }
+    var pts = []; for(i = 0; i < n; i++){ var a = i / n * 6.283; pts.push([half + 120 + Math.cos(a) * 90, 140 + Math.sin(a) * 90]); }
+    if(all){ g.x.strokeStyle = 'rgba(154,184,255,.35)'; g.x.lineWidth = 1; pts.forEach(function(p){ pts.forEach(function(q){ g.x.beginPath(); g.x.moveTo(p[0], p[1]); g.x.lineTo(q[0], q[1]); g.x.stroke(); }); }); }
+    pts.forEach(function(p){ g.x.fillStyle = all ? C.gold : '#d9dde8'; g.x.beginPath(); g.x.arc(p[0], p[1], 5, 0, 7); g.x.fill(); });
+    txt(g, '걸음 ' + k + ' / ' + n, 10, g.H - 30, C.ink, 12); txt(g, '걸음 ' + (all ? 1 : 0) + ' · 쌍 ' + (all ? (n * n).toLocaleString() : 0), half + 10, g.H - 30, C.ink, 12); }
+  $('.go', root).addEventListener('click', function(){ clearInterval(timer); var k = 0; draw(0, true); timer = setInterval(function(){ k++; draw(k, true); if(k >= n){ clearInterval(timer);
+    report(root, '길이 ' + n + '. 차례로 ' + n + '걸음. 동시에 1걸음, 서로 본 쌍 ' + (n * n).toLocaleString() + '. 보고 끝.'); setOut(out, 'g', '동시에 읽으니 걸음이 한 번이에요. 많은 등불을 함께 켤 수 있는 장치에서 빨라요.'); } }, 1600 / n); });
+  nb.forEach(function(b){ b.addEventListener('click', function(){ n = +b.getAttribute('data-n'); press(nb, b); clearInterval(timer); draw(0, false); }); }); draw(0, false);
+};
+CH.quad = function(){
+  var root = $('#lab-quad'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), rg = $('.len', root);
+  function show(){ var k = +rg.value, n = Math.pow(2, k), Ns = [8, 16, 32, 64, 128]; clear(g); var mx = 128 * 128;
+    Ns.forEach(function(m, i){ var x = 40 + i * 90, h = 170 * m * m / mx; g.x.fillStyle = m === n ? C.bad : C.sky; g.x.fillRect(x, 200 - Math.max(2, h), 60, Math.max(2, h)); txt(g, (m * m).toLocaleString(), x + 30, 194 - Math.max(2, h), C.ink, 11, 'center'); txt(g, m + '낱말', x + 30, 220, m === n ? C.ink : C.mute, 11, 'center'); });
+    report(root, '길이 ' + n + '. 서로 보는 쌍 ' + (n * n).toLocaleString() + '. 길이 ' + n / 2 + '일 때의 4배. 보고 끝.');
+    setOut(out, 'r', '길이를 두 배로 늘리면 쌍은 네 배가 돼요. 아주 긴 글은 그만큼 비싸요.'); }
+  rg.addEventListener('input', show); show();
+};
+/* ── 11-4 ── */
+CH.heads = function(){
+  var root = $('#lab-heads'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), hb = $$('[data-h]', root), on = {'빨강': true, '파랑': false, '초록': false}, HC = {'빨강': C.bad, '파랑': C.blue, '초록': C.ok};
+  function draw(){ clear(g); var n = R.sent.length, cw = (g.W - 20) / n; R.sent.forEach(function(w, i){ txt(g, w, 10 + i * cw + cw / 2, 200, C.ink, 11, 'center'); });
+    var rep = []; Object.keys(on).forEach(function(h, k){ if(!on[h]) return; var m = R.head_maps[h], b = m.indexOf(Math.max.apply(null, m));
+      m.forEach(function(v, i){ g.x.strokeStyle = HC[h]; g.x.globalAlpha = Math.max(.05, v); g.x.lineWidth = 1 + 6 * v; g.x.beginPath(); g.x.moveTo(g.W / 2, 30 + k * 12); g.x.quadraticCurveTo(10 + i * cw + cw / 2, 80, 10 + i * cw + cw / 2, 184); g.x.stroke(); }); g.x.globalAlpha = 1;
+      txt(g, '👁 ' + h, g.W / 2 + 8 + k * 60, 20, HC[h], 11); rep.push(h + ' → "' + R.sent[b] + '"'); });
+    hb.forEach(function(b){ b.setAttribute('aria-pressed', on[b.getAttribute('data-h')]); });
+    report(root, (rep.length ? rep.join('. ') : '렌즈 꺼짐') + '. 보고 끝.');
+    setOut(out, 'a', '렌즈마다 다른 관계를 본 것처럼 보이지만, 이것은 해석하기 좋은 예시를 고른 거예요.'); }
+  hb.forEach(function(b){ b.addEventListener('click', function(){ var h = b.getAttribute('data-h'); on[h] = !on[h]; draw(); }); }); draw();
+};
+CH.ablate = function(){
+  var root = $('#lab-ablate'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), ob = $$('[data-o]', root), H = R.heads;
+  function show(o){ clear(g); var items = [['모두 켬', H.all], ['빨강 빼기', H['빨강']], ['파랑 빼기', H['파랑']], ['초록 빼기', H['초록']]];
+    items.forEach(function(it, i){ var x = 40 + i * 118, h = 170 * it[1], sel = (o === 'none' && i === 0) || it[0].indexOf(o) === 0; g.x.fillStyle = sel ? C.sky : '#d9dde8'; g.x.fillRect(x, 190 - h, 70, h); txt(g, f2(it[1]), x + 35, 184 - h, C.ink, 12, 'center'); txt(g, it[0], x + 35, 210, C.mute, 11, 'center'); });
+    var v = o === 'none' ? H.all : H[o]; report(root, (o === 'none' ? '세 렌즈 모두' : o + ' 렌즈 뺌') + '. 정답률 ' + f2(v) + (o === 'none' ? '' : ' (변화 ' + (v - H.all >= 0 ? '+' : '−') + f2(Math.abs(v - H.all)) + ')') + '. 보고 끝.');
+    setOut(out, o === '초록' ? 'a' : o === 'none' ? 'g' : 'r', o === '초록' ? '드물게 쓰이는 렌즈는 빼도 거의 그대로예요. "렌즈 하나 = 정해진 역할 하나"로 단정하지 않아요.' : o === 'none' ? '세 렌즈가 모두 켜져 있어요. 하나씩 빼 보세요.' : '자주 쓰이는 렌즈를 빼니 크게 떨어졌어요.'); }
+  ob.forEach(function(b){ b.addEventListener('click', function(){ press(ob, b); show(b.getAttribute('data-o')); }); }); show('none');
+};
+/* ── 11-5 ── */
+var HS = ['4', '8', '16', '32', '64'];
+CH.size11 = function(){
+  var root = $('#lab-size11'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), hb = $$('[data-h]', root);
+  function show(h){ lineChart(g, HS, [[HS.map(function(k){ return R.scale[k][0]; }), C.pink, '틀림 측정기']], 0, 2, [0, .5, 1, 1.5, 2]);
+    var i = HS.indexOf(h); g.x.fillStyle = 'rgba(224,154,42,.15)'; g.x.fillRect(60 + i / 4 * (g.W - 84) - 16, 8, 32, g.H - 36);
+    report(root, '크기 ' + h + '. 틀림 측정기 ' + f2(R.scale[h][0]) + '. (크기 4: ' + f2(R.scale['4'][0]) + ', 64: ' + f2(R.scale['64'][0]) + ') 보고 끝.');
+    setOut(out, 'g', '크기를 키우니 틀림 측정기(2장) 값이 꾸준히 내려가요.'); }
+  hb.forEach(function(b){ b.addEventListener('click', function(){ press(hb, b); show(b.getAttribute('data-h')); }); }); show('64');
+};
+CH.metric = function(){
+  var root = $('#lab-metric'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), mb = $$('[data-m]', root);
+  function show(m){ var j = m === 'a' ? 1 : 2, v = HS.map(function(k){ return R.scale[k][j]; }); lineChart(g, HS, [[v, m === 'a' ? C.bad : C.ok, m === 'a' ? '(a) 다 맞아야 1점' : '(b) 부분 점수']], 0, 1.05, [0, .5, 1]);
+    report(root, '같은 모델. ' + (m === 'a' ? '(a) ' : '(b) ') + v.map(f2).join(' · ') + '. ' + (m === 'a' ? '계단' : '오르막') + '. 보고 끝.');
+    setOut(out, 'a', m === 'a' ? '8과 16 사이에서 갑자기 솟는 계단처럼 보여요. 채점을 (b)로 바꿔 보세요.' : '모델은 그대로인데 채점만 바꿨더니 "갑자기"가 "서서히"로 보여요.'); }
+  mb.forEach(function(b){ b.addEventListener('click', function(){ press(mb, b); show(b.getAttribute('data-m')); }); }); show('a');
+};
+/* ── 11-6 (예시값) ── */
+var CONDS = ['쉬운 말', '3문장', '비유 하나', '용어 괄호', '수식 없음', '끝에 질문 하나'];
+CH.spell = function(){
+  var root = $('#lab-spell'); if(!root) return;
+  var eb = $$('[data-e]', root), out = $('.out', root), ans = $('.answer', root), chk = $('.checks', root), on = {role:false, ctx:false, fmt:false, ex:false};
+  function show(){ var met = {'쉬운 말':true, '수식 없음':true}; if(on.role) met['비유 하나'] = true; if(on.ctx) met['용어 괄호'] = true; if(on.fmt){ met['3문장'] = true; met['끝에 질문 하나'] = true; }
+    var s = [];
+    s.push(on.ctx ? '물레방아(물의 힘으로 도는 바퀴)는 강물이 날개를 밀어서 돌아가요.' : '물레방아는 강물이 날개를 밀어서 돌아가요.');
+    s.push(on.role ? '마치 바람이 바람개비를 돌리는 것과 비슷해요.' : '');
+    s.push('바퀴가 돌면 그 힘으로 곡식을 빻을 수 있어요.');
+    if(!on.fmt) s.push('옛날 마을마다 물레방아가 있었고, 지금도 몇몇 곳에 남아 있어요. 날개 수와 크기는 곳마다 달라요.');
+    if(on.fmt){ s = s.filter(Boolean).slice(0, 2).concat(['모아는 강물로 또 무엇을 돌릴 수 있을 것 같아요?']); }
+    ans.innerHTML = '<b>답변 예시</b><br>' + s.filter(Boolean).join(' ');
+    chk.innerHTML = CONDS.map(function(c){ return (met[c] ? '✅ ' : '⬜ ') + c; }).join(' · ');
+    var n = Object.keys(met).length, k = Object.keys(on).filter(function(x){ return on[x]; }).length;
+    eb.forEach(function(b){ b.setAttribute('aria-pressed', on[b.getAttribute('data-e')]); });
+    report(root, '요소 ' + k + '개. 조건 ' + n + '/6 충족. 보고 끝.');
+    setOut(out, n === 6 ? 'g' : 'a', n === 6 ? '형식과 맥락까지 적자 조건을 다 맞췄어요. 그래도 내용이 사실인지는 따로 확인해야 해요.' : '요소를 하나씩 켜 보세요.'); }
+  eb.forEach(function(b){ b.addEventListener('click', function(){ var e = b.getAttribute('data-e'); on[e] = !on[e]; show(); }); }); show();
+};
+CH.shots = function(){
+  var root = $('#lab-shots'); if(!root) return;
+  var kb = $$('[data-k]', root), out = $('.out', root), ans = $('.answer', root);
+  var A = {'0': '<b>주문</b>: 망치를 비유로 설명해 줘.<br><b>답변 예시</b>: 망치는 못을 박는 도구예요. 손잡이와 쇠머리로 되어 있고, 대장간에서 많이 써요.',
+           '1': '<b>주문</b>: 예) 톱니 → 서로 손잡고 도는 친구들<br>망치를 비유로 설명해 줘.<br><b>답변 예시</b>: 망치 → 못에게 "똑똑" 문을 두드리는 손님. 손잡이와 쇠머리로 되어 있어요.',
+           '3': '<b>주문</b>: 예) 톱니 → 서로 손잡고 도는 친구들 / 물레방아 → 강물이 미는 그네 / 돛 → 바람을 담는 커다란 주머니<br>망치를 비유로 설명해 줘.<br><b>답변 예시</b>: 망치 → 못에게 "똑똑" 문을 두드리는 손님'};
+  function show(k){ ans.innerHTML = A[k]; setOut(out, k === '3' ? 'g' : 'a', k === '0' ? '예시가 없으니 설명은 했지만 "낱말 → 비유" 모양은 아니에요.' : k === '1' ? '예시 하나를 보고 모양을 따라 했지만 덧붙인 말이 남았어요.' : '예시 셋을 보고 "낱말 → 비유" 한 줄 모양을 그대로 따라 했어요. 지식이 바뀐 게 아니라 그 자리에서 따라 한 거예요.'); }
+  kb.forEach(function(b){ b.addEventListener('click', function(){ press(kb, b); show(b.getAttribute('data-k')); }); }); press(kb, kb[0]); show('0');
+};
+/* ── 11-7 ── */
+CH.sort = function(){
+  var root = $('#lab-sort'); if(!root) return;
+  var rows = $('.rows', root), out = $('.out', root), pick = {}, NM = ['사실', '지어냄', '모르겠음'];
+  R.dragon.forEach(function(d, i){ var row = TM.el('div', {}); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0';
+    var t = TM.el('span', {text:(i + 1) + '. ' + d.s}); t.style.cssText = 'flex:1 1 280px'; row.appendChild(t);
+    NM.forEach(function(nm){ var b = TM.el('button', {'class':'btn', type:'button', text:nm}); b.style.padding = '2px 8px'; b.addEventListener('click', function(){ pick[i] = nm; $$('button', row).forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }); row.appendChild(b); });
+    rows.appendChild(row); });
+  $('.check', root).addEventListener('click', function(){ var ok = 0, done = 0;
+    R.dragon.forEach(function(d, i){ var row = rows.children[i], p = pick[i]; if(p) done++; var good = p && ((p === '사실') === d.fact); if(good) ok++;
+      row.style.opacity = d.fact ? 1 : .55; row.title = d.fact ? '사실' : '지어냄: ' + d.type; var tag = $('.tag', row) || TM.el('em', {'class':'tag'}); tag.textContent = d.fact ? ' ✓ 사실' : ' ✕ 지어냄(' + d.type + ')'; tag.style.color = d.fact ? C.ok : C.bad; row.appendChild(tag); });
+    report(root, '사실 7. 지어냄 5. 내 판정 맞음 ' + ok + ' / 12 (고른 문장 ' + done + '). 보고 끝.');
+    setOut(out, 'r', '지어낸 문장도 사실 문장과 똑같이 매끄러웠어요. 흐려진 줄이 신기루예요.'); });
+  setOut(out, 'a', '문장마다 하나씩 골라 보세요.');
+};
+CH.confident = function(){
+  var root = $('#lab-confident'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), wb = $$('[data-w]', root);
+  function show(w){ var G = R.gen[w]; clear(g); txt(g, w + ' → ' + G.map(function(q){ return q[0]; }).join(' → '), 10, 20, C.ink, 12);
+    G.forEach(function(q, i){ var y = 40 + i * 34, bw = 300 * q[1]; txt(g, q[0], 10, y + 16, C.ink, 12); g.x.fillStyle = '#e6e8ef'; g.x.fillRect(100, y, 300, 22); g.x.fillStyle = q[2] ? C.sky : C.amber; g.x.fillRect(100, y, bw, 22); txt(g, f2(q[1]) + (q[2] ? '' : ' (장부에 없어 가장 흔한 말)'), 106 + bw, y + 16, C.ink, 10); });
+    report(root, '시작 "' + w + '". 이어 쓴 말 ' + G.map(function(q){ return q[0] + ' ' + f2(q[1]); }).join(', ') + '. 보고 끝.');
+    setOut(out, w === '촌장' ? 'r' : 'a', w === '촌장' ? '장부에 "촌장"이 없는데도 멈추지 않고 그럴듯하게 이어 썼어요. 촌장에 관한 사실은 하나도 없어요.' : '장부에 있는 말로 시작하면 장부의 이어짐을 따라가요. 그래도 문장 전체가 사실이라는 보장은 없어요.'); }
+  wb.forEach(function(b){ b.addEventListener('click', function(){ press(wb, b); show(b.getAttribute('data-w')); }); }); show('촌장');
+};
+/* ── 11-8 ── */
+CH.check = function(){
+  var root = $('#lab-check'); if(!root) return;
+  var box = $('.sents', root), card = $('.cardbox', root), out = $('.out', root), sel = 6, stage = 0, btns = [];
+  R.dragon.forEach(function(d, i){ var b = TM.el('button', {'class':'btn', type:'button', text:String(i + 1)}); b.style.padding = '2px 8px'; b.title = d.s; b.addEventListener('click', function(){ sel = i; stage = 0; draw(); }); box.appendChild(b); btns.push(b); });
+  function draw(){ press(btns, btns[sel]); var d = R.dragon[sel], h = '<p><b>문장 ' + (sel + 1) + '</b>: ' + d.s + '</p>';
+    if(stage >= 1) h += '<p>① 가까운 카드: ' + d.top.map(function(j, k){ return '「' + R.records[j] + '」(' + f2(d.sim[k]) + ')'; }).join(' ') + '</p>';
+    if(stage >= 2) h += '<p>② 맞대 보기: ' + (d.why.length ? '어긋남 → ' + d.why.join(', ') : '숫자·이름이 어긋나지 않음') + '</p>';
+    if(stage >= 3) h += '<p>③ 표시: <b>' + d.auto + '</b> (정답: ' + (d.fact ? '사실' : '지어냄 · ' + d.type) + ')</p>';
+    card.innerHTML = h;
+    report(root, '문장 ' + (sel + 1) + '. 가까운 카드 ' + d.top.length + '장(가장 닮음 ' + f2(d.sim[0]) + ')' + (stage >= 2 ? '. ' + (d.why.length ? d.why.join('·') + ' 어긋남' : '어긋남 없음') : '') + (stage >= 3 ? '. 표시 ' + d.auto : '') + '. 보고 끝.');
+    var good = (d.auto === '사실') === d.fact;
+    setOut(out, stage < 3 ? 'a' : good ? 'g' : 'r', stage < 3 ? '단계를 차례로 눌러 보세요.' : good ? (d.fact ? '카드와 맞아요. 사실이에요.' : '카드와 ' + (d.why.join(', ') || '내용') + '이(가) 달라요. 이 문장은 신기루예요.') : '함정! 홍수도 둑도 카드에 있지만, 둘을 "이어 주는" 기록은 없어요. 자동 대조는 이 문장을 놓쳤어요.'); }
+  $('.s1', root).addEventListener('click', function(){ stage = Math.max(stage, 1); draw(); });
+  $('.s2', root).addEventListener('click', function(){ stage = Math.max(stage, 2); draw(); });
+  $('.s3', root).addEventListener('click', function(){ stage = 3; draw(); }); draw();
+};
+CH.unknown = function(){
+  var root = $('#lab-unknown'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), tog = $('.tog', root), allow = true;
+  function draw(){ clear(g); var ok = 0;
+    R.dragon.forEach(function(d, i){ var v = allow ? d.auto : (d.auto === '기록 없음' ? '사실' : d.auto), good = (v === '사실') === d.fact; if(good) ok++; var x = 10 + (i % 6) * 84, y = 20 + Math.floor(i / 6) * 80;
+      g.x.fillStyle = good ? 'rgba(42,138,95,.15)' : 'rgba(207,58,58,.15)'; g.x.fillRect(x, y, 78, 60); txt(g, '문장 ' + (i + 1), x + 4, y + 16, C.mute, 10); txt(g, v, x + 4, y + 36, good ? C.ok : C.bad, 12); txt(g, d.fact ? '(사실)' : '(지어냄)', x + 4, y + 52, C.mute, 9); });
+    tog.setAttribute('aria-pressed', allow); tog.textContent = allow ? '기록 없음 허용' : '기록 없음 금지';
+    report(root, '기록 없음 ' + (allow ? '허용' : '금지') + '. 판정 맞음 ' + ok + ' / 12 = ' + f2(ok / 12) + '. 보고 끝.');
+    setOut(out, allow ? 'g' : 'r', allow ? '카드에 없는 인물은 "기록 없음"으로 남겨, 섣불리 사실이라 하지 않았어요.' : '"기록 없음"을 금지하니 확인할 수 없는 문장을 사실로 받아들여 하나 더 틀렸어요.'); }
+  tog.addEventListener('click', function(){ allow = !allow; draw(); }); draw();
+};
+CH.boss = function(){
+  var root = $('#duel'); if(!root) return;
+  var leak = $('.leak', root), foul = false, Dl = R.duel;
+  leak.addEventListener('click', function(){ foul = !foul; leak.setAttribute('aria-pressed', foul); });
+  TM.duel(root, {
+    higherIsBetter: true, drawMargin: 0.01,
+    run: function(){ return {f:Dl.f, r:Dl.r, foul:foul}; },
+    fmt: function(v){ return f2(v); },
+    verdicts: {
+      F: '박사: “매끄러운 말보다 대조한 말이 정확했다. 초파리 승!”', R: '박사: “주판봇 승.”',
+      D: '박사: “둘 다 확인을 덜 했구나. 무승부!”', X: '박사: “출처를 지어냈구나. 그것이 바로 신기루다. 실격이다!”'
+    },
+    announce: function(res){ return '주판봇: “초파리 ' + f2(res.f) + '(' + Dl.f_n + '/12), 주판봇 ' + f2(res.r) + '(' + Dl.r_n + '/12). 차이 ' + f2(Math.abs(res.f - res.r)) + '. 지어낸 문장 다섯 개를 전부 사실이라고 적었어요… 보고 끝.”'; },
+    onResult: function(code){ var bs = TM.$('.boss .bimg'); if(bs && code === 'F') bs.classList.add('down'); var after = TM.$('#after-boss'); if(after && code === 'F') after.style.display = 'block'; }
+  });
+};
+
+window.TM_INIT = (window.TM_INIT || []).concat([CH.lamp, CH.pmap, CH.drawer, CH.mix, CH.par, CH.quad, CH.heads, CH.ablate, CH.size11, CH.metric, CH.spell, CH.shots, CH.sort, CH.confident, CH.check, CH.unknown, CH.boss]);
+})();
+</script></body></html>
