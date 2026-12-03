@@ -43,6 +43,41 @@
     "path": "ch01/1-7_bad_records.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch02/2-1_feels_good.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-2_error_meter.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-3_distance_confidence.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-4_big_small_mistakes.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-5_design_choice.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-6_metric_gaming.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch02/2-7_many_meters.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -52,7 +87,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 8
+   "ko": 15
   }
  },
  "languages": [
