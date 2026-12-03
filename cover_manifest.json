@@ -1,0 +1,895 @@
+{
+ "series_ko": "테크노마기아 연대기",
+ "title_ko": "테크노마기아 연대기 — 연구실 식구들의 이세계 인공지능 모험",
+ "site_url": "https://adminmrobo.github.io/technomagia_chronicles/",
+ "ontology": {
+  "pages": [
+   {
+    "path": "index.html",
+    "kg": false,
+    "export": false
+   },
+   {
+    "path": "ch01/1-1_rule_scroll.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-2_endless_exceptions.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-3_show_records.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-4_record_verdict.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-5_taught_or_found.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-6_golem_reward.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch01/1-7_bad_records.html",
+    "kg": true,
+    "export": true
+   }
+  ],
+  "files": []
+ },
+ "i18n": {
+  "langs": [
+   "ko"
+  ],
+  "pages": {
+   "ko": 8
+  }
+ },
+ "languages": [
+  "ko"
+ ],
+ "items": [
+  {
+   "id": "cover_index",
+   "role": "cover",
+   "path": "art/gen/cover_index.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa",
+    "sia"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Key art: the lab family has just been transported into a fantasy game world called Technomagia. Wide 16:9 overworld vista with a riverside waterwheel village, a cogwheel mountain range in the north-west, a glowing neuron forest in the east and a library city with towers in the south; two suns. In the foreground stand Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler); Sia, a young woman intern with long straight black hair and no hair accessories, grey eyes, black-and-white maid dress; isekai outfit adds a guild guide satchel with rolled maps (guild guide and mapmaker). Everyone looks around in wonder; a faint purple portal glow behind them.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch01",
+   "role": "cover",
+   "path": "art/gen/cover_ch01.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 1 cover, wide 16:9. Place: a riverside waterwheel village at early morning, two suns low in the sky. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a comical many-headed hydra made of rolled parchment scrolls, each head sealed with a wax stamp. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_hydra_appear",
+   "role": "scene",
+   "path": "art/gen/boss_hydra_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a comical many-headed hydra made of rolled parchment scrolls, each head sealed with a wax stamp, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_hydra_weak",
+   "role": "scene",
+   "path": "art/gen/boss_hydra_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a comical many-headed hydra made of rolled parchment scrolls, each head sealed with a wax stamp, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_hydra_down",
+   "role": "scene",
+   "path": "art/gen/boss_hydra_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a comical many-headed hydra made of rolled parchment scrolls, each head sealed with a wax stamp, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch02",
+   "role": "cover",
+   "path": "art/gen/cover_ch02.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 2 cover, wide 16:9. Place: a bustling scale market at noon with brass weighing scales. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a treasure-chest mimic shaped like a crooked brass balance scale, its tray-tongue tipping the needle to a fake high score. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mimic_appear",
+   "role": "scene",
+   "path": "art/gen/boss_mimic_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a treasure-chest mimic shaped like a crooked brass balance scale, its tray-tongue tipping the needle to a fake high score, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mimic_weak",
+   "role": "scene",
+   "path": "art/gen/boss_mimic_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a treasure-chest mimic shaped like a crooked brass balance scale, its tray-tongue tipping the needle to a fake high score, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mimic_down",
+   "role": "scene",
+   "path": "art/gen/boss_mimic_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a treasure-chest mimic shaped like a crooked brass balance scale, its tray-tongue tipping the needle to a fake high score, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch03",
+   "role": "cover",
+   "path": "art/gen/cover_ch03.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 3 cover, wide 16:9. Place: a fog-covered mountain peak at dawn with a winding downhill path. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a mossy swamp keeper creature sitting in a small false valley, beckoning travelers to stay. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_bogkeeper_appear",
+   "role": "scene",
+   "path": "art/gen/boss_bogkeeper_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a mossy swamp keeper creature sitting in a small false valley, beckoning travelers to stay, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_bogkeeper_weak",
+   "role": "scene",
+   "path": "art/gen/boss_bogkeeper_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a mossy swamp keeper creature sitting in a small false valley, beckoning travelers to stay, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_bogkeeper_down",
+   "role": "scene",
+   "path": "art/gen/boss_bogkeeper_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a mossy swamp keeper creature sitting in a small false valley, beckoning travelers to stay, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch04",
+   "role": "cover",
+   "path": "art/gen/cover_ch04.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 4 cover, wide 16:9. Place: an outdoor training ground in the afternoon with practice dummies. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a stiff golem made of flashcards and engraved plates, perfect on copied answers, cracking on new questions. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_memgolem_appear",
+   "role": "scene",
+   "path": "art/gen/boss_memgolem_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a stiff golem made of flashcards and engraved plates, perfect on copied answers, cracking on new questions, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_memgolem_weak",
+   "role": "scene",
+   "path": "art/gen/boss_memgolem_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a stiff golem made of flashcards and engraved plates, perfect on copied answers, cracking on new questions, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_memgolem_down",
+   "role": "scene",
+   "path": "art/gen/boss_memgolem_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a stiff golem made of flashcards and engraved plates, perfect on copied answers, cracking on new questions, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch05",
+   "role": "cover",
+   "path": "art/gen/cover_ch05.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 5 cover, wide 16:9. Place: a hilltop examination fortress at sunset with three exam halls. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a fortune-teller in a golden robe holding a glowing golden ledger, secretly peeking at a page from tomorrow. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_fortune_teller_appear",
+   "role": "scene",
+   "path": "art/gen/boss_fortune_teller_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a fortune-teller in a golden robe holding a glowing golden ledger, secretly peeking at a page from tomorrow, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_fortune_teller_weak",
+   "role": "scene",
+   "path": "art/gen/boss_fortune_teller_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a fortune-teller in a golden robe holding a glowing golden ledger, secretly peeking at a page from tomorrow, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_fortune_teller_down",
+   "role": "scene",
+   "path": "art/gen/boss_fortune_teller_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a fortune-teller in a golden robe holding a glowing golden ledger, secretly peeking at a page from tomorrow, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch06",
+   "role": "cover",
+   "path": "art/gen/cover_ch06.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 6 cover, wide 16:9. Place: the entrance of a night forest with glowing neuron-like vines. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a sleepy, slightly comical mossy stone sphinx with four glowing orbs in a crossed diagonal pattern between its paws (two bright, two dark). Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_sphinx_appear",
+   "role": "scene",
+   "path": "art/gen/boss_sphinx_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a sleepy, slightly comical mossy stone sphinx with four glowing orbs in a crossed diagonal pattern between its paws (two bright, two dark), appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_sphinx_weak",
+   "role": "scene",
+   "path": "art/gen/boss_sphinx_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a sleepy, slightly comical mossy stone sphinx with four glowing orbs in a crossed diagonal pattern between its paws (two bright, two dark), weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_sphinx_down",
+   "role": "scene",
+   "path": "art/gen/boss_sphinx_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a sleepy, slightly comical mossy stone sphinx with four glowing orbs in a crossed diagonal pattern between its paws (two bright, two dark), defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch07",
+   "role": "cover",
+   "path": "art/gen/cover_ch07.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 7 cover, wide 16:9. Place: a layered echo cave with ripples of light on stacked rock shelves. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a quiet cave ghost swallowing faint sound ripples that travel through stacked stone layers. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_silent_ghost_appear",
+   "role": "scene",
+   "path": "art/gen/boss_silent_ghost_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a quiet cave ghost swallowing faint sound ripples that travel through stacked stone layers, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_silent_ghost_weak",
+   "role": "scene",
+   "path": "art/gen/boss_silent_ghost_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a quiet cave ghost swallowing faint sound ripples that travel through stacked stone layers, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_silent_ghost_down",
+   "role": "scene",
+   "path": "art/gen/boss_silent_ghost_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a quiet cave ghost swallowing faint sound ripples that travel through stacked stone layers, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch08",
+   "role": "cover",
+   "path": "art/gen/cover_ch08.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 8 cover, wide 16:9. Place: a mirror-pond gallery at dusk with framed pixel pictures. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a disguise-master chameleon painting tiny invisible smudges on a picture frame. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_chameleon_appear",
+   "role": "scene",
+   "path": "art/gen/boss_chameleon_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a disguise-master chameleon painting tiny invisible smudges on a picture frame, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_chameleon_weak",
+   "role": "scene",
+   "path": "art/gen/boss_chameleon_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a disguise-master chameleon painting tiny invisible smudges on a picture frame, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_chameleon_down",
+   "role": "scene",
+   "path": "art/gen/boss_chameleon_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a disguise-master chameleon painting tiny invisible smudges on a picture frame, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch09",
+   "role": "cover",
+   "path": "art/gen/cover_ch09.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 9 cover, wide 16:9. Place: a mist-wrapped thread-spinner hut at midnight with a long red thread. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a long translucent serpent made of soft mist, sleepy half-closed eyes, a glowing red thread fading where its body passes, dreamy not scary. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mistserpent_appear",
+   "role": "scene",
+   "path": "art/gen/boss_mistserpent_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a long translucent serpent made of soft mist, sleepy half-closed eyes, a glowing red thread fading where its body passes, dreamy not scary, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mistserpent_weak",
+   "role": "scene",
+   "path": "art/gen/boss_mistserpent_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a long translucent serpent made of soft mist, sleepy half-closed eyes, a glowing red thread fading where its body passes, dreamy not scary, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mistserpent_down",
+   "role": "scene",
+   "path": "art/gen/boss_mistserpent_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a long translucent serpent made of soft mist, sleepy half-closed eyes, a glowing red thread fading where its body passes, dreamy not scary, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch10",
+   "role": "cover",
+   "path": "art/gen/cover_ch10.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 10 cover, wide 16:9. Place: a word-scissors street in a library city in the morning with floating letter tiles (no readable text). Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a witch made of mirror shards tilting a glowing map of words so it leans to one side. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirror_witch_appear",
+   "role": "scene",
+   "path": "art/gen/boss_mirror_witch_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a witch made of mirror shards tilting a glowing map of words so it leans to one side, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirror_witch_weak",
+   "role": "scene",
+   "path": "art/gen/boss_mirror_witch_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a witch made of mirror shards tilting a glowing map of words so it leans to one side, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirror_witch_down",
+   "role": "scene",
+   "path": "art/gen/boss_mirror_witch_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a witch made of mirror shards tilting a glowing map of words so it leans to one side, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch11",
+   "role": "cover",
+   "path": "art/gen/cover_ch11.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 11 cover, wide 16:9. Place: a grand reading hall with tall bookshelves and beams of gaze-like light. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a shimmering mirage dragon made of heat haze, confidently speaking with a golden glow, partly transparent. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirage_dragon_appear",
+   "role": "scene",
+   "path": "art/gen/boss_mirage_dragon_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a shimmering mirage dragon made of heat haze, confidently speaking with a golden glow, partly transparent, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirage_dragon_weak",
+   "role": "scene",
+   "path": "art/gen/boss_mirage_dragon_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a shimmering mirage dragon made of heat haze, confidently speaking with a golden glow, partly transparent, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_mirage_dragon_down",
+   "role": "scene",
+   "path": "art/gen/boss_mirage_dragon_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a shimmering mirage dragon made of heat haze, confidently speaking with a golden glow, partly transparent, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "cover_ch12",
+   "role": "cover",
+   "path": "art/gen/cover_ch12.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "characters": [
+    "asst",
+    "doc",
+    "fly",
+    "jupanbot",
+    "moa"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Chapter 12 cover, wide 16:9. Place: a sealed archive vault at night with chained bookshelves and a small familiar spirit. Haru on the left looking right, curious; AbaBot on the right looking left, confident; the Professor in the back center with a purple flame; the Fruit Fly researcher with a magnifying glass; Moa taking notes at the side. In the background only the silhouette of the boss: a floating scroll wearing a theatrical mask, with a hidden glowing seal tucked inside the paper. Moment before the challenge, no hint of who wins. Characters: Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); the Fruit Fly researcher, an anthropomorphic fruit fly with large glossy red compound eyes, navy retro helmet with a yellow-white center stripe and side bolts, magenta, purple and blue cables trailing from the helmet, small white lab coat over black vest, translucent veined wings, six legs using the front pair as hands; isekai outfit adds a short hunter cloak and a magnifying-glass amulet (doubt hunter); AbaBot, a boxy beige retro CRT-monitor robot with a dark green screen face showing mint pixel eyes and mouth, a short antenna topped with one red-brown abacus bead, grey segmented arms with round mitten hands, dark grey tank treads instead of legs, holding a small wooden abacus; isekai version has softly glowing golem runes etched on its casing (abacus golem); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_masked_scroll_appear",
+   "role": "scene",
+   "path": "art/gen/boss_masked_scroll_appear.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a floating scroll wearing a theatrical mask, with a hidden glowing seal tucked inside the paper, appearing dramatically, cute and comical not scary.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_masked_scroll_weak",
+   "role": "scene",
+   "path": "art/gen/boss_masked_scroll_weak.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a floating scroll wearing a theatrical mask, with a hidden glowing seal tucked inside the paper, weakened and wobbling, sweat drops.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "boss_masked_scroll_down",
+   "role": "scene",
+   "path": "art/gen/boss_masked_scroll_down.webp",
+   "size": [
+    512,
+    512
+   ],
+   "characters": [],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Single boss monster sprite, centered, plain dark background: a floating scroll wearing a theatrical mask, with a hidden glowing seal tucked inside the paper, defeated and dizzy with stars, comical.",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "sc_1-1_scroll",
+   "role": "scene",
+   "path": "art/gen/sc_1-1_scroll.webp",
+   "size": [
+    1200,
+    675
+   ],
+   "characters": [
+    "asst"
+   ],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Haru writing a rule on a parchment scroll and slotting it into an old wooden waterwheel sorter, apples and pears in baskets. Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "sc_1-3_ledger",
+   "role": "scene",
+   "path": "art/gen/sc_1-3_ledger.webp",
+   "size": [
+    1200,
+    675
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "moa"
+   ],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. the Professor opening a dusty record ledger in a workshop storeroom while Haru and Moa look on. the Professor, a chibi scientist with dark charcoal spiky hair with one white streak in front and a small ponytail, very thick black eyebrows, teal square glasses, happy closed eyes, white lab coat over black vest and black tie, no beard; isekai outfit adds a purple-trimmed sage mantle, a purple flame floating above his palm (grand sage); Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer); Moa, a young woman intern with long light-brown hair, amber eyes, a white headband, maid outfit with a beige cardigan and a red plaid ribbon; isekai outfit adds a bard notebook and a feather quill (apprentice chronicler)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "sc_1-6_bolt",
+   "role": "scene",
+   "path": "art/gen/sc_1-6_bolt.webp",
+   "size": [
+    1200,
+    675
+   ],
+   "characters": [
+    "asst"
+   ],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. a knee-high round brass summoned golem with one green glowing eye carrying a fruit basket across a 5x5 workshop floor with oil puddles and tool piles; Haru cheering. Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer)",
+   "source_of": null,
+   "status": "redraw"
+  },
+  {
+   "id": "outro_ch01",
+   "role": "scene",
+   "path": "art/gen/outro_ch01.webp",
+   "size": [
+    1200,
+    675
+   ],
+   "characters": [
+    "asst"
+   ],
+   "robot": "none",
+   "prompt_en": "16-bit SNES-era JRPG pixel art, bold dark outlines, 2-3 step dithered shading, warm fantasy palette, isekai game-world atmosphere, crisp readable silhouettes. Haru holding a clean record ledger beside a waterwheel at dusk, a single peach rolling toward the sorter. Haru, a young woman apprentice with long pink hair streaked with navy-blue strands tied in two buns, bright blue eyes, lavender hoodie under a white lab coat; isekai outfit adds a brown leather tool belt with small brass gears and brass goggles pushed up on her head (apprentice artificer)",
+   "source_of": null,
+   "status": "redraw"
+  }
+ ],
+ "updated": "2026-12-03"
+}

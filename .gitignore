@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+art/gen/raw/
+.DS_Store
