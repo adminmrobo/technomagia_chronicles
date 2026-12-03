@@ -423,6 +423,46 @@
     "path": "ch11/11-8_check_the_facts.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch12/12-1_making_it_up.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-2_library_lookup.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-3_familiar_tools.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-4_plan_act_check.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-5_misread_order.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-6_masked_scroll.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-7_keys_and_oversight.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch12/12-8_entrust_and_answer.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -432,7 +472,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 84
+   "ko": 92
   }
  },
  "languages": [
