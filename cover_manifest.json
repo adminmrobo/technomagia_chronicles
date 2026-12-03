@@ -118,6 +118,46 @@
     "path": "ch03/3-8_handful.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch04/4-1_one_lap.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-2_memorize_understand.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-3_scores_split.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-4_underfit.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-5_complexity.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-6_early_stop.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-7_discipline.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch04/4-8_more_records.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -127,7 +167,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 23
+   "ko": 31
   }
  },
  "languages": [
