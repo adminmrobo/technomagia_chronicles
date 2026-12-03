@@ -66,6 +66,15 @@ def rows(CHAPTERS):
         for cut, pose in [('appear', 'appearing dramatically, cute and comical not scary'), ('weak', 'weakened and wobbling, sweat drops'), ('down', 'defeated and dizzy with stars, comical')]:
             out.append({'id': f'boss_{b}_{cut}', 'role': 'scene', 'size': '1024x1024', 'target': [512, 512], 'characters': [], 'refs': [],
                         'prompt': f'{STYLE}. Single boss monster sprite, centered, plain dark background: {BOSS[b]}, {pose}.', 'negative': NEG})
+    for c in CHAPTERS:
+        out.append({'id': f'landmark_ch{c["n"]:02d}', 'role': 'icon', 'size': '1024x1024', 'target': [128, 128], 'characters': [], 'refs': [],
+                    'prompt': f'{STYLE}. Single map landmark icon for an overworld game map, isometric 3/4 view, transparent or plain white background, no text: {SPOT[c["n"]]}.', 'negative': NEG})
+    out.append({'id': 'landmark_gate', 'role': 'icon', 'size': '1024x1024', 'target': [160, 160], 'characters': [], 'refs': [],
+                'prompt': f'{STYLE}. Single map landmark icon: an ancient stone portal gate with a swirling purple dimensional glow, isometric 3/4 view, plain white background, no text.', 'negative': NEG})
+    for k, what in [(1, 'a wooden signpost with cogwheels and a little anvil, mountain guild'), (2, 'a mossy wooden signpost wrapped in glowing green neuron vines, forest academy'),
+                    (3, 'a blue stone signpost with a quill and an open book on top, library city')]:
+        out.append({'id': f'region_sign_{k}', 'role': 'icon', 'size': '1024x1024', 'target': [160, 160], 'characters': [], 'refs': [],
+                    'prompt': f'{STYLE}. Single game map region sign icon, plain white background, blank sign board with no letters: {what}.', 'negative': NEG})
     scenes = [('sc_1-1_scroll', 'Haru writing a rule on a parchment scroll and slotting it into an old wooden waterwheel sorter, apples and pears in baskets', ['haru']),
               ('sc_1-3_ledger', 'the Professor opening a dusty record ledger in a workshop storeroom while Haru and Moa look on', ['doctor', 'haru', 'moa']),
               ('sc_1-6_bolt', 'a knee-high round brass summoned golem with one green glowing eye carrying a fruit basket across a 5x5 workshop floor with oil puddles and tool piles; Haru cheering', ['haru']),

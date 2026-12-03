@@ -83,37 +83,7 @@ def plain(s):
 
 
 # ───────────────────────── 장 데이터 ─────────────────────────
-def data_ch01():
-    import numpy as np
-    rows = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'ch01_fruit.csv'), encoding='utf-8')))
-    f = lambda s: [[float(r['redness']), float(r['elongation']), r['name'], r['group']] for r in rows if r['split'] == s]
-    L, B, M = f('ledger'), f('basket'), f('market')
-    order = np.random.default_rng(101).permutation(len(L)).tolist()
-    rng = np.random.default_rng(101); flips = {}
-    for fr in [0, .1, .2, .3, .5]:
-        flips[str(int(fr * 100))] = sorted(rng.choice(len(L), int(len(L) * fr), replace=False).tolist())
-    # 보스전 장부: 정상 16줄 + 엉터리 4줄 (5번째 값 = 엉터리 표시)
-    r2 = np.random.default_rng(11); pick = r2.choice(len(L), 16, replace=False).tolist()
-    boss = [[L[i][0], L[i][1], L[i][2], L[i][3], 0] for i in pick]
-    pear = next(p for p in L if p[3] == 'common_pear' and p[1] > .62)
-    redp = next(p for p in L if p[3] == 'red_pear')
-    boss.insert(3, [pear[0], pear[1], '사과', 'bad_label', 1])
-    boss.insert(9, [redp[0], redp[1], '사과', 'bad_label', 1])
-    boss.insert(13, [boss[6][0], boss[6][1], boss[6][2], 'dup', 1])
-    boss.insert(17, [1.7, 0.35, '사과', 'bad_range', 1])
-    # 주판봇의 큰 장부 (1-7_code2.py와 같은 절차)
-    rng = np.random.default_rng(7)
-    import pandas as pd
-    Ld = pd.DataFrame(L, columns=['redness', 'elongation', 'name', 'group'])
-    extra = Ld.sample(100, random_state=7).copy(); extra[['redness', 'elongation']] += rng.normal(0, .03, (100, 2))
-    O = pd.concat([Ld, extra]).reset_index(drop=True); y = O['name'].values.copy()
-    i = rng.choice(len(O), 90, replace=False); y[i] = np.where(y[i] == '사과', '배', '사과')
-    overfit = [[round(float(a), 4), round(float(b), 4), str(c)] for a, b, c in zip(O.redness, O.elongation, y)]
-    kinit = [0, 80, 160]
-    return {'ledger': L, 'basket': B, 'market': M, 'order': order, 'flips': flips, 'bossRows': boss, 'overfit': overfit, 'kinit': kinit}
 
-
-DATA = {'ch01': data_ch01}
 
 
 # ───────────────────────── 조각 ─────────────────────────
@@ -124,7 +94,7 @@ def pf(who, code, extra=''):
 def say(s, part, mk):
     who = s['who']
     if who == 'npc':
-        name = NPC_NAME[part]
+        name = s.get('name') or NPC_NAME[part]
         return (f'<div class="say who-npc{" r" if s["right"] else ""}"><div class="pf npc" aria-hidden="true">{esc(s["e"])}</div>'
                 f'<div class="box"><span class="nm">{name} · 길드 마스터</span><p>{mk(s["text"])}</p></div></div>')
     c = CAST[who]
@@ -157,7 +127,7 @@ def dungeon(ch, cur_id):
                   f'<rect x="{x - 48}" y="{y - 26}" width="96" height="52" rx="2"/>'
                   f'<text x="{x}" y="{y - 4}" text-anchor="middle">{pid}</text><text x="{x}" y="{y + 15}" text-anchor="middle">{"☠ " if boss else ""}{esc(short)}</text></a>')
     return (f'<div class="win thin dmap"><span class="tag">던전 지도 · {ch["n"]}장</span>'
-            f'<svg viewBox="0 0 {W} 130" role="img" aria-label="{ch["n"]}장 던전 지도"><path class="path" d="{path}"/>{rooms}</svg></div>')
+            f'<svg viewBox="0 0 {W} 130" role="img" aria-label="{ch["n"]}장 던전 지도"><rect class="bgtile" width="{W}" height="130"/><path class="path" d="{path}"/><path class="path2" d="{path}"/>{rooms}</svg></div>')
 
 
 def series(ch, cur_id):
@@ -260,17 +230,13 @@ def page_html(ch, mod, pg, idx):
     bossfight = ''
     if pg.get('boss_fight'):
         b = pg['boss']
-        bossfight = (f'<section id="boss" class="win" style="border-color:var(--bad)"><span class="tag" style="color:var(--bad);border-color:var(--bad)">BOSS · {esc(b["name"])}</span>'
-                     + boss_card(b, art(f'boss_{b["key"]}_weak') or boss_svg(b['key'])) +
-                     '<h3>준비: 장부 청소</h3><p class="small">보스전 장부 20줄에 엉터리 4줄이 섞여 있다. 줄을 지울 때마다 히드라 머리가 하나씩 떨어진다. 정상 줄을 지우면 알려 준다.</p>'
-                     '<div id="boss-ledger" class="panel"><div class="ctrl"><button class="btn hint" type="button">힌트 (3단계)</button></div>'
-                     '<div class="pair" style="align-items:start"><div class="tblwrap" style="max-height:360px;overflow:auto;border:none;padding:0"><table class="tbl"><thead><tr><th>#</th><th>붉은 정도</th><th>길쭉한 정도</th><th>이름</th><th></th></tr></thead><tbody></tbody></table></div>'
-                     '<div style="border:none;padding:0">' + mod.CANVAS(360, 300) + '</div></div><div class="out insight"></div></div>'
+        bossfight = (f'<section id="boss" class="win bosswin"><span class="tag">BOSS · {esc(b["name"])}</span>'
+                     + boss_card(b, art(f'boss_{b["key"]}_weak') or boss_svg(b['key']))
+                     + (f'<h3>{esc(pg["boss_prep"][0])}</h3><p class="small">{mk(pg["boss_prep"][1])}</p>' if pg.get('boss_prep') else '')
+                     + pg.get('boss_panel', '')
                      + duel_block(pg['duel']) +
-                     f'<div id="after-boss" class="explain" style="display:none"><b>쓰러짐 — 그리고</b><p>{mk(pg["after_boss"])}</p></div>'
-                     + ''.join(Qz(q) for q in [
-                         {'q': '주판봇의 장부가 더 컸는데도 진 이유는?', 'o': ['운', '잘못 붙은 이름이 많았고, 그것까지 통째로 외워서', '계산 실수'], 'a': 1, 'why': '크기보다 품질. 외우기(이웃 1)는 틀린 이름까지 그대로 답한다.'},
-                         {'q': '장날 과일을 장부에 넣으면 왜 실격인가?', 'o': ['시험 문제를 미리 보고 외운 셈이라 실력을 잴 수 없어서', '장부가 너무 커져서', '과일이 상해서'], 'a': 0, 'why': '시험지를 미리 본 셈이다(데이터 누수, 5장).'}]) +
+                     f'<div id="after-boss" class="explain" style="display:none"><b>{esc(pg.get("after_title", "쓰러짐 — 그리고"))}</b><p>{mk(pg["after_boss"])}</p></div>'
+                     + ''.join(Qz(q) for q in pg.get('boss_quiz', [])) +
                      '</section>')
     skill = skill_block(C['skill']) if pg.get('boss_fight') else ''
     # A 공방 부록
@@ -312,7 +278,7 @@ def page_html(ch, mod, pg, idx):
             f'<h3>E-1 저자</h3><p>{SITE["author"]} · {SITE["org"]} · <a href="{SITE["home"]}" target="_blank" rel="noopener">ahnboat.xyz</a></p>'
             f'<h3>E-2 더 깊이 — 연구실 원전 (ahnboat.xyz)</h3><ul class="refs">{ah}</ul>'
             f'<h3>E-3 학술 레퍼런스</h3><ul class="refs">{rf}</ul><p class="chk">[확인] = 출간 전 원문으로 서지·연도를 확인할 항목.</p>'
-            f'<h3>E-4 그림과 숫자의 출처</h3><p class="small">과일 수치는 모두 합성 데이터(시드 {C["seed"]}, <a href="{SITE["repo"]}/blob/main/data/ch01_fruit.csv">data/ch01_fruit.csv</a>)이며, 정답률은 공방 부록 코드 실행값이다. 캐릭터 그림: 「초파리 연구실」 표정 세트(fruitfly-lab-expressions).</p></section>')
+            f'<h3>E-4 그림과 숫자의 출처</h3><p class="small">{C["source_note"]} 캐릭터 그림: 「초파리 연구실」 표정 세트(fruitfly-lab-expressions).</p></section>')
     # F 교육자
     T = mod.TEACH
     plans = ''.join(f'<li><b>{esc(a)}</b>: {esc(b)}</li>' for a, b in T['plans'])
@@ -346,7 +312,7 @@ def page_html(ch, mod, pg, idx):
              f'<div class="ctrl"><button class="btn" type="button" data-dl="kg-ld" data-name="{pg["slug"]}.jsonld">JSON-LD</button><button class="btn" type="button" data-dl="kg-raw" data-name="{pg["slug"]}.kg.json">지식 색인 JSON</button><button class="btn" type="button" data-dl="refs-csl" data-name="{pg["slug"]}.csl.json">CSL-JSON</button></div>'
              f'<p class="small">인용: {esc(meta["suggestedCitation"])}</p></section>')
     footer = (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]}) · <a href="{SITE["home"]}">ahnboat.xyz</a></p>'
-              f'<p><b>설명용 모형인 것</b>: 과일 데이터 전부(합성), 정답률, 볼트 격자, 히드라 머리 수(연출), 조항 시나리오. <b>실제 계산</b>: 가까운 이웃 투표, k-평균, Q-러닝, 정답률.</p>'
+              f'<p><b>설명용 모형인 것</b>: {C["models"][0]} <b>실제 계산</b>: {C["models"][1]}</p>'
               f'<p>글·코드 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — 표기 예: “{SITE["author"]}, 「{SITE["title"]}」, CC BY-NC 4.0”. '
               f'캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p></div></footer>')
     # 데이터 블록
@@ -359,7 +325,7 @@ def page_html(ch, mod, pg, idx):
              f'<script type="application/ld+json" id="kg-ld">{json.dumps(ld, ensure_ascii=False)}</script>'
              f'<script type="application/json" id="refs-csl">{json.dumps(csl, ensure_ascii=False)}</script>'
              f'<script type="application/json" id="page-meta">{json.dumps(meta, ensure_ascii=False)}</script>')
-    nav = (f'<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>테크노마기아 · {ch["n"]}장</a>'
+    nav = (f'<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>테크노마기아</a><a class="crumb" href="../index.html#region-{part}">{P["region"]}</a><span class="crumb">{ch["n"]}장 · {pid}</span>'
            f'<div class="links"><a href="#brief">지령</a>' + ''.join(f'<a href="#lab{i}">실습{i}</a>' for i in range(1, len(pg['labs']) + 1)) +
            ('<a href="#boss">보스전</a>' if pg.get('boss_fight') else '') + '<a href="#code">A 공방</a><a href="#prompt">B AI</a><a href="#terms">C 용어</a><a href="#teach">F 교육자</a></div>'
            f'<div class="hud"><span>읽음 <b id="hudPct">0%</b></span><span class="bar"><i id="hudBar"></i></span><span>퀴즈 <b id="hudQuiz">0/0</b></span><span id="langSw"></span></div></div></nav>')
@@ -401,7 +367,7 @@ def main():
         if not os.path.exists(os.path.join(SRC, 'content', name + '.py')):
             continue
         mod = load(name)
-        CHDATA[name] = DATA[name]()
+        CHDATA[name] = mod.make_data(ROOT) if hasattr(mod, 'make_data') else {}
         os.makedirs(os.path.join(ROOT, name), exist_ok=True)
         for i, pg in enumerate(mod.PAGES):
             out = page_html(ch, mod, pg, i)

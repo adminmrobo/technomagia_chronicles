@@ -12,7 +12,37 @@ CHAPTER = {
               'back': ['사람은 규칙 대신 기록(과 정답표, 또는 상·벌)을 준다.', '배움의 결과로 남는 판단 방식이 기록 결정(모델)이다.',
                        '배움은 셋: 가르쳐 주는 · 스스로 찾는 · 상과 벌로.', '기록이 나쁘면 결정도 나쁘다.']},
     'next': ('../ch02/2-1_feels_good.html', '2장 「틀림 측정기」로'),
+    'source_note': '과일 수치는 모두 합성 데이터(시드 101, <a href="https://github.com/adminmrobo/technomagia_chronicles/blob/main/data/ch01_fruit.csv">data/ch01_fruit.csv</a>)이며, 정답률은 공방 부록 코드 실행값이다.',
+    'models': ('과일 데이터 전부(합성), 정답률, 볼트 격자, 히드라 머리 수(연출), 조항 시나리오.', '가까운 이웃 투표, k-평균, Q-러닝, 정답률.'),
 }
+
+
+def make_data(ROOT):
+    """1장 페이지에 넣을 데이터 (data/ch01_fruit.csv + 공방 코드와 같은 절차)"""
+    import csv, os
+    import numpy as np, pandas as pd
+    rows = list(csv.DictReader(open(os.path.join(ROOT, 'data', 'ch01_fruit.csv'), encoding='utf-8')))
+    f = lambda s: [[float(r['redness']), float(r['elongation']), r['name'], r['group']] for r in rows if r['split'] == s]
+    L, B, M = f('ledger'), f('basket'), f('market')
+    order = np.random.default_rng(101).permutation(len(L)).tolist()
+    rng = np.random.default_rng(101); flips = {}
+    for fr in [0, .1, .2, .3, .5]:
+        flips[str(int(fr * 100))] = sorted(rng.choice(len(L), int(len(L) * fr), replace=False).tolist())
+    r2 = np.random.default_rng(11); pick = r2.choice(len(L), 16, replace=False).tolist()
+    boss = [[L[i][0], L[i][1], L[i][2], L[i][3], 0] for i in pick]
+    pear = next(p for p in L if p[3] == 'common_pear' and p[1] > .62)
+    redp = next(p for p in L if p[3] == 'red_pear')
+    boss.insert(3, [pear[0], pear[1], '사과', 'bad_label', 1])
+    boss.insert(9, [redp[0], redp[1], '사과', 'bad_label', 1])
+    boss.insert(13, [boss[6][0], boss[6][1], boss[6][2], 'dup', 1])
+    boss.insert(17, [1.7, 0.35, '사과', 'bad_range', 1])
+    rng = np.random.default_rng(7)
+    Ld = pd.DataFrame(L, columns=['redness', 'elongation', 'name', 'group'])
+    extra = Ld.sample(100, random_state=7).copy(); extra[['redness', 'elongation']] += rng.normal(0, .03, (100, 2))
+    O = pd.concat([Ld, extra]).reset_index(drop=True); y = O['name'].values.copy()
+    i = rng.choice(len(O), 90, replace=False); y[i] = np.where(y[i] == '사과', '배', '사과')
+    overfit = [[round(float(a), 4), round(float(b), 4), str(c)] for a, b, c in zip(O.redness, O.elongation, y)]
+    return {'ledger': L, 'basket': B, 'market': M, 'order': order, 'flips': flips, 'bossRows': boss, 'overfit': overfit, 'kinit': [0, 80, 160]}
 
 GL = {
     'rule':   ['규칙 주문서 (rule-based system)', '방법', '사람이 조건과 답을 적어 두고 기계가 그대로 따르게 하는 방식.', '1-1'],
@@ -450,6 +480,12 @@ PAGES = [
    'quiz': [Q('장부에 붉은 사과만 있다면 초록 사과 판정은?', ['더 정확해진다', '틀리기 쉽다(치우친 기록)', '판정하지 않는다'], 1, '치우친 기록에는 초록 사과의 근거가 없다.')]},
  ],
  'boss_fight': True,
+ 'boss_prep': ('준비: 장부 청소', '보스전 장부 20줄에 엉터리 4줄이 섞여 있다. 줄을 지울 때마다 히드라 머리가 하나씩 떨어진다. 정상 줄을 지우면 알려 준다.'),
+ 'boss_panel': '<div id="boss-ledger" class="panel"><div class="ctrl"><button class="btn hint" type="button">힌트 (3단계)</button></div>'
+               '<div class="pair" style="align-items:start"><div class="tblwrap" style="max-height:360px;overflow:auto;border:none;padding:0"><table class="tbl"><thead><tr><th>#</th><th>붉은 정도</th><th>길쭉한 정도</th><th>이름</th><th></th></tr></thead><tbody></tbody></table></div>'
+               '<div style="border:none;padding:0">' + CANVAS(360, 300) + '</div></div><div class="out insight"></div></div>',
+ 'boss_quiz': [Q('주판봇의 장부가 더 컸는데도 진 이유는?', ['운', '잘못 붙은 이름이 많았고, 그것까지 통째로 외워서', '계산 실수'], 1, '크기보다 품질. 외우기(이웃 1)는 틀린 이름까지 그대로 답한다.'),
+               Q('장날 과일을 장부에 넣으면 왜 실격인가?', ['시험 문제를 미리 보고 외운 셈이라 실력을 잴 수 없어서', '장부가 너무 커져서', '과일이 상해서'], 0, '시험지를 미리 본 셈이다(데이터 누수, 5장).')],
  'boss': {'key': 'hydra', 'name': '예외의 히드라', 'look': '엉터리 기록을 먹고 다시 일어선 히드라. 남은 머리 = 장부에 남은 엉터리 줄.', 'line': '"기록이라고? 엉터리 기록도 기록이지!"', 'weak': '약점: ???', 'heads': True},
  'duel': {'q': '장날 과일 80개를 누가 더 잘 맞힐까? 초파리의 <b>깨끗한 장부</b>(200줄 + 청소한 보스전 장부, 이웃 5)인가, 주판봇의 <b>큰 장부</b>(이름 30%가 뒤섞인 300줄을 통째로 외우기, 이웃 1)인가?',
           'f': '깨끗한 장부 · 이웃 5', 'r': '큰 장부 300줄 · 통째로 외우기', 'metric': '장날 정답률',

@@ -46,15 +46,24 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
     party = (f'<section id="party" class="win"><span class="tag">파티 소개 — 전이한 연구실 식구</span><div class="cast">{cards}</div>'
              '<p class="small">원주민 NPC: 기어하르트(기계공방 길드), 셀레네(생명마법 학파), 로고스(언어주문사 협회) — 퀘스트를 준다. 수업과 판정은 박사가, 숫자 발표는 주판봇이 맡는다. 보스전은 언제나 <b style="color:var(--c-fruitfly)">초파리(의심하는 쪽)</b> 대 <b style="color:var(--c-jupanbot)">주판봇(확신하는 쪽)</b>, 심판은 박사다.</p>'
              '<p class="small">이세계 복장 그림은 나중에 한꺼번에 만들어 넣는다(art/prompts/images.jsonl). 지금은 「초파리 연구실」 표정 세트를 쓴다.</p></section>')
-    mapdata = {'chapters': [], 'regions': [{'name': '⛰ 톱니 산맥 · 기계공방 길드', 'x': .05, 'y': .04}, {'name': '🌲 신경 숲 · 생명마법 학파', 'x': .58, 'y': .05}, {'name': '🏛 대서고 도시 · 언어주문사 협회', 'x': .30, 'y': .90}]}
+    mapdata = {'chapters': [], 'landmarks': []}
     for c in CHAPTERS:
         url = f'{c["dir"]}/{built[c["n"]][0]}.html' if c['n'] in built else None
         mapdata['chapters'].append({'n': c['n'], 'dir': c['dir'], 'title': c['title'], 'boss': c['boss'], 'star': c['star'], 'x': c['map'][0], 'y': c['map'][1], 'url': url,
-                                    'pages': c['pages'], 'q': c['q'], 'spot': c['spot'], 'guild': PARTS[c['part']]['guild']})
+                                    'part': c['part'], 'pages': c['pages'], 'q': c['q'], 'spot': c['spot'], 'guild': PARTS[c['part']]['guild']})
+        lm = art(f'landmark_ch{c["n"]:02d}')
+        if lm:
+            mapdata['landmarks'].append({'n': c['n'], 'src': lm})
     world = ('<section id="map" class="win"><span class="tag">세계지도 — 테크노마기아</span>'
+             '<div class="mapbar"><span id="mapcrumbs" class="crumbs">세계지도 — 테크노마기아</span><span style="flex:1"></span>'
+             '<button class="btn" type="button" data-goto="0">세계</button><button class="btn" type="button" data-goto="1">⛰ 톱니 산맥</button>'
+             '<button class="btn" type="button" data-goto="2">🌲 신경 숲</button><button class="btn" type="button" data-goto="3">🏛 대서고 도시</button></div>'
              '<div class="pair" style="grid-template-columns:2fr 1fr;align-items:start"><div style="border:none;padding:0;background:none"><div id="world" class="world">'
-             '<canvas width="960" height="600" aria-label="테크노마기아 세계지도: 북서 톱니 산맥, 동쪽 신경 숲, 남쪽 대서고 도시"></canvas></div>'
-             '<p class="small">지점(1~12)을 누르면 오른쪽에 퀘스트가 열린다. 보스를 쓰러뜨리고 스킬 카드를 얻으면 지점이 초록으로 바뀐다.</p></div>'
+             '<canvas width="960" height="600" aria-label="테크노마기아 세계지도: 북서 톱니 산맥, 동쪽 신경 숲, 남쪽 대서고 도시, 한가운데 귀환의 문"></canvas>'
+             '<span id="region-1" class="anchor"></span><span id="region-2" class="anchor"></span><span id="region-3" class="anchor"></span></div>'
+             '<div class="legend"><span><i style="background:#fff"></i>퀘스트 지점</span><span><i style="background:#dff3e8;border-color:var(--ok)"></i>클리어</span>'
+             '<span><i style="background:#e7e9f1"></i>안개 속(앞 지역을 먼저)</span><span><i style="background:#5b3a8c"></i>귀환의 문 · 12장 클리어 후 열림</span></div>'
+             '<p class="small">지역 이름표를 누르면 그 지역으로 들어가 랜드마크 이름이 보인다. 지점을 누르면 오른쪽에 퀘스트가 열리고 파티가 그곳으로 움직인다. 지도가 불편하면 아래 퀘스트 목록을 쓰면 된다.</p></div>'
              '<div id="qpanel" class="qpanel" style="border-color:var(--frame)"></div></div></section>')
     rows = ''
     for c in CHAPTERS:

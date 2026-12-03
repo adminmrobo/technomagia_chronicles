@@ -17,7 +17,7 @@ function drawSet(pl, set, pred, opt){
     pl.point(p[0], p[1], opt.gray ? 'gray' : kind(p[2]), {cross: wrong && !opt.noCross, size: opt.size || 5, ring: opt.ring && opt.ring(p, i)});
   });
 }
-function shadeBy(fn){ return function(x, y){ var c = fn(x, y); return c === A ? 'rgba(255,107,107,.18)' : c === P ? 'rgba(198,232,106,.16)' : null; }; }
+function shadeBy(fn){ return function(x, y){ var c = fn(x, y); return c === A ? 'rgba(229,72,77,.13)' : c === P ? 'rgba(143,191,47,.2)' : null; }; }
 function knnFn(data, k){ return function(x, y){ return TM.knn(data, x, y, k).label; }; }
 
 /* ── 1-1 ① 규칙 만들기 ── */
@@ -61,7 +61,7 @@ CH.rule = function(){
   var cv2 = TM.$('canvas', r2), pl2 = TM.plane(cv2), why = TM.$('.out', r2), sel = 0;
   function draw2(){
     pl2.clear(); pl2.shade(shadeBy(function(x, y){ return CH.ruleNow(x, y).label; }), 10); pl2.axes(t('red','붉은 정도') + ' →', t('elo','길쭉한 정도') + ' →');
-    drawSet(pl2, B, null, {size: 7, ring: function(p, i){ return i === sel ? '#ffd166' : null; }});
+    drawSet(pl2, B, null, {size: 7, ring: function(p, i){ return i === sel ? '#d69e00' : null; }});
     var p = B[sel], res = CH.ruleNow(p[0], p[1]);
     why.innerHTML = t('why1','이 과일(붉은 정도 {r}, 길쭉한 정도 {e})은 주문서 <b>{line}번 줄</b> 때문에 <b>{lab}</b>(으)로 판정됐어요.')
       .replace('{r}', p[0].toFixed(2)).replace('{e}', p[1].toFixed(2)).replace('{line}', res.hit ? 1 : 2).replace('{lab}', res.label);
@@ -104,15 +104,15 @@ CH.clauses = function(){
     list.innerHTML = od.map(function(c, i){ return '<li>' + t('but','단,') + ' ' + c.txt + ' <span class="small">(' + c.f + ')</span></li>'; }).join('') + '<li>' + t('base','붉은 정도 ≥ 0.5면 사과, 아니면 배') + '</li>';
     heads.textContent = 1 + 2 * k;
     /* 꺾은선 */
-    cx.fillStyle = '#070b18'; cx.fillRect(0, 0, ch.width, ch.height);
-    cx.strokeStyle = '#3a467a'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(30, 10); cx.lineTo(30, ch.height - 24); cx.lineTo(ch.width - 8, ch.height - 24); cx.stroke();
-    cx.font = '11px Galmuri11, monospace'; cx.fillStyle = '#a9b1cc';
+    cx.fillStyle = '#fbfaf5'; cx.fillRect(0, 0, ch.width, ch.height);
+    cx.strokeStyle = '#1f2a52'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(30, 10); cx.lineTo(30, ch.height - 24); cx.lineTo(ch.width - 8, ch.height - 24); cx.stroke();
+    cx.font = '11px Galmuri11, monospace'; cx.fillStyle = '#46507a';
     var X = function(i){ return 30 + i * (ch.width - 50) / 6; }, Y = function(v){ return ch.height - 24 - (v - .5) / .5 * (ch.height - 40); };
     [.5, .75, 1].forEach(function(v){ cx.fillText(Math.round(v*100) + '%', 0, Y(v) + 4); });
     for(var i = 0; i <= 6; i++) cx.fillText(i, X(i) - 3, ch.height - 8);
-    cx.strokeStyle = '#ffd166'; cx.lineWidth = 3; cx.beginPath();
+    cx.strokeStyle = '#d69e00'; cx.lineWidth = 3; cx.beginPath();
     hist.forEach(function(v, i){ if(v == null) return; if(i === 0) cx.moveTo(X(i), Y(v)); else cx.lineTo(X(i), Y(v)); }); cx.stroke();
-    hist.forEach(function(v, i){ if(v == null) return; cx.fillStyle = '#ffd166'; cx.fillRect(X(i) - 4, Y(v) - 4, 8, 8); });
+    hist.forEach(function(v, i){ if(v == null) return; cx.fillStyle = '#d69e00'; cx.fillRect(X(i) - 4, Y(v) - 4, 8, 8); });
     var msg = k === 0 ? t('c0','규칙 1줄. 장날 과일 80개 중 {n}개를 맞혔어요.') : k < 5 ? t('c1','조항 {k}개. 정답률 {a}. 낯선 과일이 하나씩 제자리를 찾아요.') : t('c5','조항 {k}개. 정답률 {a}. 조항을 더했는데 오히려 떨어졌어요. 조항끼리 부딪쳤어요.');
     out.className = 'out insight ' + (k >= 5 ? 'a' : k === 0 ? 'r' : 'g');
     out.innerHTML = msg.replace('{n}', Math.round(a * 80)).replace('{k}', k).replace('{a}', TM.pct(a));
@@ -129,7 +129,7 @@ CH.clauses = function(){
     var base = CL.slice(0, 6).reverse(), od = ord2();
     var p0 = M.map(function(p){ return judge(base, p[0], p[1]); }), p1 = M.map(function(p){ return judge(od, p[0], p[1]); });
     pl2.clear(); pl2.shade(shadeBy(function(x, y){ return judge(od, x, y); }), 8); pl2.axes(t('red','붉은 정도') + ' →', t('elo','길쭉한 정도') + ' →');
-    drawSet(pl2, M, p1, {size: 4, ring: function(p, i){ return p0[i] !== p1[i] ? '#ffd166' : null; }});
+    drawSet(pl2, M, p1, {size: 4, ring: function(p, i){ return p0[i] !== p1[i] ? '#d69e00' : null; }});
     var changed = p0.filter(function(v, i){ return v !== p1[i]; }).length;
     o2.className = 'out insight ' + (up ? 'g' : 'a');
     o2.innerHTML = (up ? t('o1','“붉은빛 배” 조항을 맨 위로 올렸어요. 판정이 바뀐 과일 {c}개(노란 고리), 정답률 {a}.') : t('o0','지금 순서: 새 조항이 맨 위. 정답률 {a}.')).replace('{c}', changed).replace('{a}', TM.pct(acc(p1, M)));
@@ -183,7 +183,7 @@ CH.verdict = function(){
     var res = TM.knn(L, nf[0], nf[1], k);
     pl.clear(); pl.shade(shadeBy(knnFn(L, k)), 8); pl.axes(t('red','붉은 정도') + ' →', t('elo','길쭉한 정도') + ' →');
     drawSet(pl, L, null, {size: 3});
-    res.nb.forEach(function(p){ pl.line(nf[0], nf[1], p[0], p[1], '#ffd166', 2, [4, 3]); });
+    res.nb.forEach(function(p){ pl.line(nf[0], nf[1], p[0], p[1], '#d69e00', 2, [4, 3]); });
     pl.point(nf[0], nf[1], 'new', {size: 7});
     var far = Math.sqrt(Math.pow(res.nb[0][0]-nf[0], 2) + Math.pow(res.nb[0][1]-nf[1], 2));
     var v = res.votes; out.className = 'out insight ' + (far > .15 ? 'r' : 'g');
@@ -212,7 +212,7 @@ CH.verdict = function(){
 CH.cluster = function(){
   var root = TM.$('#lab-label'); if(!root) return;
   var cv = TM.$('canvas', root), pl = TM.plane(cv), on = true, nk = 2, cent = null, asg = null, step = 0;
-  var COL = ['#ff9bd2', '#7ab8ff', '#ffd166'], out = TM.$('#lab-kmeans .out'), out3 = TM.$('#lab-overlay .out');
+  var COL = ['#d6449a', '#3b7be0', '#d69e00'], out = TM.$('#lab-kmeans .out'), out3 = TM.$('#lab-overlay .out');
   function init(){ cent = D.kinit.slice(0, nk).map(function(i){ return [L[i][0], L[i][1]]; }); asg = null; step = 0; }
   function assign(){ asg = L.map(function(p){ var b = 0, bd = 1e9; cent.forEach(function(c, j){ var d = Math.pow(p[0]-c[0], 2) + Math.pow(p[1]-c[1], 2); if(d < bd){ bd = d; b = j; } }); return b; }); }
   function update(){ var moved = 0; cent = cent.map(function(c, j){ var s = [0, 0, 0]; L.forEach(function(p, i){ if(asg[i] === j){ s[0] += p[0]; s[1] += p[1]; s[2]++; } }); if(!s[2]) return c; var n = [s[0]/s[2], s[1]/s[2]]; moved += Math.abs(n[0]-c[0]) + Math.abs(n[1]-c[1]); return n; }); return moved; }
@@ -283,7 +283,7 @@ CH.golem = function(){
   var C = 72, O = 8;
   function cell(x, y){ return [O + x*C, O + (4-y)*C]; }
   function board(pathUpto){
-    cx.fillStyle = '#070b18'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.fillStyle = '#fbfaf5'; cx.fillRect(0, 0, cv.width, cv.height);
     for(var x = 0; x < 5; x++) for(var y = 0; y < 5; y++){
       var p = cell(x, y), k = x + ',' + y;
       cx.fillStyle = (x + y) % 2 ? '#3b2f22' : '#45372a'; cx.fillRect(p[0], p[1], C-2, C-2);
@@ -400,7 +400,7 @@ CH.boss = function(){
   }
   function dot(sel){
     pl.clear(); pl.axes(t('red','붉은 정도') + ' →', t('elo','길쭉한 정도') + ' →');
-    rows.forEach(function(x, i){ if(x.del) return; var rr = Math.min(1, x.r[0]); pl.point(rr, x.r[1], kind(x.r[2]), {size: 6, ring: i === sel ? '#ffd166' : (x.r[0] > 1 ? '#ff2d2d' : null)}); });
+    rows.forEach(function(x, i){ if(x.del) return; var rr = Math.min(1, x.r[0]); pl.point(rr, x.r[1], kind(x.r[2]), {size: 6, ring: i === sel ? '#d69e00' : (x.r[0] > 1 ? '#ff2d2d' : null)}); });
   }
   TM.$('.hint', root).addEventListener('click', function(){
     var H = [t('h1','이름과 위치가 어울리지 않는 점을 찾아봐.'), t('h2','똑같은 줄이 두 번 있어.'), t('h3','0~1을 벗어난 값이 있어.')];
