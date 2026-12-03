@@ -29,7 +29,7 @@
 
 ## 3. 그림
 - 지금은 `fruitfly-lab-expressions`의 표정 그림(E01~E24)을 작게 줄여 넣는다(`src/assets/chars/`).
-- 이세계 복장·표지·장면·보스 그림은 나중에 GPT 이미지 API로 한꺼번에 만든다: `art/prompts/images.jsonl` → `scripts/gen_images.py` → `art/gen/*.webp` → `python src/build.py`로 다시 묶으면 페이지에 들어간다. 그림이 없는 자리는 픽셀풍 대체 그림이 그려진다.
+- 이세계 복장·표지·장면·보스 그림은 나중에 GPT 이미지 API로 한꺼번에 만든다: 연구실 공통 꾸러미 형식(kisa 묶음과 같은 16-bit RPG 픽셀·밝은 낮·흰 바탕 화풍)으로 `art/pack/jobs.jsonl`(61장) → `gpt_images.py` → `scripts/import_images.py` → `art/gen/*.webp` → `python src/build.py`로 다시 묶으면 페이지에 들어간다. 그림이 없는 자리는 픽셀풍 대체 그림이 그려진다.
 
 ## 4. 이론 출처 (ahnboat.xyz 콘텐츠)
 각 페이지 E 섹션 "더 깊이 — 연구실 원전"에 ahnboat.xyz 카탈로그의 연구실 해설을 단다. 장별 대응은 `src/content/site.py`의 `AHNBOAT`.

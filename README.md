@@ -27,9 +27,9 @@ ch01/1-1_rule_scroll.html  … (빌드 결과, 단일 HTML)
 src/                       빌드 소스: build.py · tm.css · tm.js · js/ · content/(장별 내용) · assets/chars/(표정 그림)
 code/ch01/*.py · *.ipynb   공방 부록 코드 (페이지 숫자의 출처)
 data/ch01_fruit.csv        합성 데이터 (시드 101)
-art/prompts/images.jsonl   GPT 이미지 일괄 생성 요청서 (78장)
+art/pack/                  GPT 이미지 작업 꾸러미 (jobs.jsonl 61장 · 00_안내.txt · gpt_images.py, 연구실 공통 화풍)
 art/gen/                   생성된 그림 (있으면 빌드 때 페이지에 들어감)
-scripts/gen_images.py      이미지 일괄 생성
+scripts/import_images.py   꾸러미 결과(out/ 또는 zip)를 페이지 크기로 맞춰 art/gen/에 넣기
 docs/guide/                제작 지침 (시리즈 팩·이세계 전이 오버레이)
 cover_manifest.json        표지 현황판(ahnboat_lab_cover_status)용
 ```
@@ -38,9 +38,10 @@ cover_manifest.json        표지 현황판(ahnboat_lab_cover_status)용
 ```bash
 pip install numpy pandas scikit-learn pillow
 python src/build.py                       # index.html과 chNN/*.html을 다시 만든다
-# 그림을 만들 때 (OPENAI_API_KEY 필요)
-pip install openai
-python scripts/gen_images.py --refdir ../fruitfly-lab-expressions/images
+# 그림: 꾸러미 zip 만들기(참고 그림 refs/는 비공개라 저장소에 없다) → 꾸러미 폴더에서 gpt_images.py 실행
+python src/tools/make_image_pack.py --refs <연구실 식구 시트 폴더> --out technomagia_images.zip
+#   (zip을 푼 폴더에서) export OPENAI_API_KEY=... ; python gpt_images.py . --dry-run ; python gpt_images.py .
+python scripts/import_images.py results.zip   # 결과를 art/gen/에 넣기
 python src/build.py
 ```
 

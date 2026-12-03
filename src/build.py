@@ -144,9 +144,9 @@ def procon(pc):
             '</ul></div><div style="border-color:var(--bad)"><b style="color:var(--bad)">한계</b><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in con) + '</ul></div></div>')
 
 
-def boss_card(b, img):
+def boss_card(b, img, down=None):
     heads = '<p class="px">남은 머리 <b class="heads" style="color:var(--bad)">4</b></p>' if b.get('heads') else ''
-    return (f'<div class="boss" role="note"><div class="bimg" style="background-image:url({img})" aria-hidden="true"></div>'
+    return (f'<div class="boss" role="note"><div class="bimg{' art' if not img.startswith('data:image/svg') else ''}" style="background-image:url({img}){f';--down:url({down})' if down else ''}" aria-hidden="true"></div>'
             f'<div><span class="px small" style="color:var(--bad)">BOSS</span><h3>{esc(b["name"])}</h3><p>{esc(b["look"])}</p>'
             f'<p class="line">{esc(b["line"])}</p><p class="weak">{esc(b["weak"])}</p>{heads}</div></div>')
 
@@ -231,7 +231,7 @@ def page_html(ch, mod, pg, idx):
     if pg.get('boss_fight'):
         b = pg['boss']
         bossfight = (f'<section id="boss" class="win bosswin"><span class="tag">BOSS · {esc(b["name"])}</span>'
-                     + boss_card(b, art(f'boss_{b["key"]}_weak') or boss_svg(b['key']))
+                     + boss_card(b, art(f'boss_{b["key"]}_weak') or boss_svg(b['key']), art(f'boss_{b["key"]}_down'))
                      + (f'<h3>{esc(pg["boss_prep"][0])}</h3><p class="small">{mk(pg["boss_prep"][1])}</p>' if pg.get('boss_prep') else '')
                      + pg.get('boss_panel', '')
                      + duel_block(pg['duel']) +

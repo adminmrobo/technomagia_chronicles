@@ -162,6 +162,8 @@ select{font:14px var(--tx);background:#fff;color:var(--ink);border:2px solid var
 @keyframes bossin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
 .boss .bimg{aspect-ratio:1;background-color:#2a0f18;background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid var(--frame);image-rendering:pixelated}
 .boss .bimg.down{filter:grayscale(1) brightness(.8);transform:rotate(90deg);transition:transform .8s steps(4)}
+.boss .bimg.art{background-color:#fff}
+.boss .bimg.art.down[style*="--down"]{background-image:var(--down)!important;filter:none;transform:none}
 .boss h3{margin:0;color:var(--bad)}
 .boss .line{font-style:italic;color:#8a2a2a}
 .boss .weak{font:12px var(--px);color:var(--warn)}

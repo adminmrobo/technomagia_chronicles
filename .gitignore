@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 art/gen/raw/
 .DS_Store
+art/pack/refs/
+art/pack/out/
+art/pack/log.csv
+*.zip
