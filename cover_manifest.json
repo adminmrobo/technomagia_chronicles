@@ -233,6 +233,41 @@
     "path": "ch06/6-7_other_paths.html",
     "kg": true,
     "export": true
+   },
+   {
+    "path": "ch07/7-1_stack_layers.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-2_whose_fault.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-3_echo.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-4_silent_cave.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-5_new_threshold.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-6_shortcut.html",
+    "kg": true,
+    "export": true
+   },
+   {
+    "path": "ch07/7-7_black_box.html",
+    "kg": true,
+    "export": true
    }
   ],
   "files": []
@@ -242,7 +277,7 @@
    "ko"
   ],
   "pages": {
-   "ko": 46
+   "ko": 53
   }
  },
  "languages": [
