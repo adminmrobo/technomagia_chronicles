@@ -121,8 +121,8 @@ comic('6-5', '스핑크스의 엇갈린 구슬', [
 ])
 # ── 7장 ──
 comic('7-2', '누구의 잘못일까', [
-    ('A row of small glowing knots passes a message along to a final answer, which is wrong.', ['haru'], [('haru', '답이 틀렸어! 누가 잘못한 거지?')]),
-    ('Every knot shrugs and points to the next one.', [], [('haru', '다들 시킨 대로 했다고…')]),
+    ('A row of small glowing knots passes a message along to a final answer, which is wrong.', ['haru'], [('haru', '매듭 넷을 거쳐 나온 답이 틀렸어! 누구 잘못이지?')]),
+    ('Every knot shrugs and points to the next one.', [], [('haru', '매듭마다 다들 "시킨 대로 했어요"래…')]),
     ('The Professor sends an amber ripple backward from the answer through the knots.', ['doctor'], [('doctor', '틀린 만큼의 꾸중을 거꾸로 보내 보자.')]),
     ('Each knot glows with a different size of amber mark, showing how much it contributed.', ['haru', 'doctor'], [('haru', '많이 기여한 매듭이 더 많이 고치는구나!')]),
 ])
@@ -159,7 +159,7 @@ comic('8-7', '카멜레온의 얼룩', [
 ])
 # ── 9장 ──
 comic('9-2', '순서가 중요해', [
-    ('Bolt does four waterwheel chores in the wrong order; oil splashes everywhere.', ['bolt', 'haru'], [('haru', '순서가 뒤죽박죽이잖아!')]),
+    ('Bolt does four waterwheel chores in the wrong order; oil splashes everywhere.', ['bolt', 'haru'], [('haru', '앗, 순서가 뒤죽박죽! 기름이…')]),
     ('Moa lays out picture cards in a row.', ['moa'], [('moa', '그림 한 장만 보면 순서를 몰라요.')]),
     ('Bolt walks along a red thread holding a glowing bead that changes color at each card.', ['bolt'], []),
     ('The bead now carries a mix of colors; Bolt does the chores in the right order.', ['bolt', 'haru'], [('haru', '구슬에 앞 내용을 담아 들고 가는 거야!')]),
