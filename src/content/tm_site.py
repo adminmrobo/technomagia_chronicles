@@ -115,3 +115,9 @@ AHNBOAT = {
          ('rule base에서 일하는 AI까지 · 에이전트', _G + 'rulebase_to_agent/2-1_agent.html'),
          ('확률로 읽는 보안 사건 · 승인 기록 유출', _G + 'agent_secret_leak_lab/')],
 }
+
+# 「LLM의 마법 주문서」(Automate Anything 하루판)를 11·12장 E-2에 더한다
+_SPELL = ('LLM의 마법 주문서 — Automate Anything (하루판)', 'https://adminmrobo.github.io/Automate_prompt_lab/')
+for _n in (11, 12):
+    AHNBOAT.setdefault(_n, []).append(_SPELL)
+

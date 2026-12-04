@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(SRC, 'content'))
 from tm_site import SITE, CAST, CAST_ORDER, PARTS, CHAPTERS, AHNBOAT  # noqa: E402
 sys.path.insert(0, os.path.join(SRC, 'content'))
 from scenes import FINISH, TITLES  # noqa: E402
+import spellbook as SPB  # noqa: E402
 PAGEINFO = {}
 
 FONTS = ('<link rel="preconnect" href="https://cdn.jsdelivr.net">'
@@ -43,12 +44,15 @@ def char_img(who, code):
     return b64(p, 'image/webp') if os.path.exists(p) else None
 
 
+ART_PREFIX = ['../']
+
+
 def art(key):
-    """GPT로 만든 그림(art/gen/{key}.webp|png)이 있으면 data URI, 없으면 None"""
-    for ext, mime in (('webp', 'image/webp'), ('png', 'image/png'), ('jpg', 'image/jpeg')):
-        p = os.path.join(ROOT, 'art', 'gen', f'{key}.{ext}')
-        if os.path.exists(p):
-            return b64(p, mime)
+    """GPT로 만든 그림(art/gen/{key}.webp|png)이 있으면 그 파일의 상대 주소, 없으면 None.
+    그림은 페이지 안에 넣지 않고 주소로 불러온다 → 브라우저가 한 번 받은 그림을 다른 방에서도 다시 쓴다."""
+    for ext in ('webp', 'png', 'jpg'):
+        if os.path.exists(os.path.join(ROOT, 'art', 'gen', f'{key}.{ext}')):
+            return f'{ART_PREFIX[0]}art/gen/{key}.{ext}'
     return None
 
 
@@ -182,7 +186,17 @@ def ipynb(src):
 
 
 # ───────────────────────── 페이지 ─────────────────────────
+def fold(sec):
+    """부록 칸(<section id class><span class=tag>)을 기본으로 접힌 <details>로 바꾼다."""
+    m = re.match(r'<section id="([^"]+)" class="([^"]*)"><span class="tag">(.*?)</span>', sec, re.S)
+    if not m:
+        return sec
+    inner = sec[m.end():-len('</section>')]
+    return f'<details id="{m.group(1)}" class="appx {m.group(2).replace("win", "").strip()}"><summary>{m.group(3)}</summary><div class="in">{inner}</div></details>'
+
+
 def page_html(ch, mod, pg, idx):
+    ART_PREFIX[0] = '../'
     C = mod.CHAPTER; part = ch['part']; P = PARTS[part]; mk = Mark(mod.GL)
     pid = pg['id']; base = SITE['base'] + ch['dir'] + '/'
     pages = ch['pages']; prev = pages[idx - 1][0] + '.html' if idx > 0 else None
@@ -267,11 +281,11 @@ def page_html(ch, mod, pg, idx):
         app = ' data-append="src-code1"' if j == 4 else ''
         cardhtml += (f'<div class="prompt-card"><b class="px">{t}</b> <span class="small">— {w}</span><pre id="pr{j}">{esc(body)}</pre>'
                      f'<div class="ctrl"><button class="btn" type="button" data-copy="pr{j}"{app}>복사{" (코드 1 포함)" if j == 4 else ""}</button><button class="btn" type="button" data-dl="pr{j}" data-name="prompt_{pid}_{j}.txt">.txt 받기</button></div></div>')
-    secB = f'<section id="prompt" class="win"><span class="tag">B AI와 함께</span>{cardhtml}<p class="small">AI의 답은 출발점이다. 수치와 문헌은 원문으로 확인하자.</p></section>'
+    secB = f'<section id="prompt" class="win"><span class="tag">B AI와 함께</span>{cardhtml}<p class="small">AI의 답은 출발점이다. 수치와 문헌은 원문으로 확인하자. 일을 통째로 맡기는 긴 주문서는 <a href="{SPB.BASE}#scroll" target="_blank" rel="noopener">「{SPB.TITLE}」</a>에 있다(목표 먼저 → 판단 기준 → 승인 전 멈춤).</p></section>'
     # C 용어
     used = [k for k in mod.GL if k in mk.seen] or [k for k, v in mod.GL.items() if v[3] == pid]
     rows = ''.join(f'<tr><td><b>{esc(mod.GL[k][0])}</b></td><td>{esc(mod.GL[k][1])}</td><td>{esc(mod.GL[k][2])}</td><td>{mod.GL[k][3]}</td></tr>' for k in used)
-    secC = f'<section id="terms" class="win"><span class="tag">C 용어 사전</span><div class="tblwrap"><table class="tbl"><tr><th>용어</th><th>분류</th><th>뜻</th><th>처음</th></tr>{rows}</table></div><p class="small">12장 전체 용어는 <a href="../appendix_glossary.html">부록 · 용어 사전</a>(준비 중).</p></section>'
+    secC = f'<section id="terms" class="win"><span class="tag">C 용어 사전</span><div class="tblwrap"><table class="tbl"><tr><th>용어</th><th>분류</th><th>뜻</th><th>처음</th></tr>{rows}</table></div><p class="small">12장 전체 용어는 <a href="../appendix_glossary.html">부록 · 용어 사전</a>.</p></section>'
     # D 비유
     arows = ''.join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>' for a, b, c, d in mod.ANALOGY)
     secD = f'<section id="analogy" class="win"><span class="tag">D 비유 모음</span><div class="tblwrap"><table class="tbl"><tr><th>비유</th><th>실제 개념</th><th>강도</th><th>비유가 틀리는 지점</th></tr>{arows}</table></div><p class="chk">★ 비유 사전 승인 대기: {esc(mod.STAR)}</p></section>'
@@ -290,7 +304,7 @@ def page_html(ch, mod, pg, idx):
     secF = (f'<section id="teach" class="win"><span class="tag">F 교육자를 위한 TIP</span><h3>운영안</h3><ul>{plans}</ul>'
             f'<h3>흔한 오해 Top 5</h3><div class="tblwrap"><table class="tbl"><tr><th>오해</th><th>바로잡기</th></tr>{myths}</table></div>'
             f'<h3>공방 과제</h3><ul><li>{esc(T["tasks"][0])}</li><li>{esc(T["tasks"][1])}</li></ul><p>{esc(T["level"])}</p>'
-            f'<p>정답·채점 기준·보스전 해설: <a href="../answers.html#ch{ch["n"]:02d}">교육자용 정답</a>(준비 중) · 문항당 2점(정답+이유 2점, 정답만 1점, 오답이어도 핵심 이유 1점).</p></section>')
+            f'<p>정답·채점 기준·보스전 해설: <a href="../answers.html#ch{ch["n"]:02d}">교육자용 정답</a> · 반 전체 진도 모으기: <a href="../teacher.html">교사용 집계</a> · 문항당 2점(정답+이유 2점, 정답만 1점, 오답이어도 핵심 이유 1점).</p></section>')
     # 아웃트로
     O = pg['outro']
     outro = (f'<section class="outro win guild"><span class="tag">퀘스트 {pid} 완료</span><div class="clear">QUEST {pid} CLEAR!</div>'
@@ -332,12 +346,18 @@ def page_html(ch, mod, pg, idx):
     if pg.get('boss_fight'):
         fin = {'name': FINISH[ch['n']][0], 'img': art('finish_ch%02d' % ch['n'])}
         datas += f'<script type="application/json" id="tm-finish">{json.dumps(fin, ensure_ascii=False)}</script>'
-    PAGEINFO.setdefault(ch['n'], []).append({'id': pid, 'slug': pg['slug'], 'title': pg['title'], 'q': qn[0], 'l': len(pg['labs'])})
+    PAGEINFO.setdefault(ch['n'], []).append({'id': pid, 'slug': pg['slug'], 'title': pg['title'], 'q': qn[0], 'l': len(pg['labs']), 'three': O['three'], 'moa': O['moa']})
     nav = (f'<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>테크노마기아</a><a class="crumb" href="../index.html#region-{part}">{P["region"]}</a><span class="crumb">{ch["n"]}장 · {pid}</span>'
            f'<div class="links"><a href="#brief">지령</a>' + ''.join(f'<a href="#lab{i}">실습{i}</a>' for i in range(1, len(pg['labs']) + 1)) +
            ('<a href="#boss">보스전</a>' if pg.get('boss_fight') else '') + '<a href="#code">A 공방</a><a href="#prompt">B AI</a><a href="#terms">C 용어</a><a href="#teach">F 교육자</a></div>'
            f'<div class="hud"><span>읽음 <b id="hudPct">0%</b></span><span class="bar"><i id="hudBar"></i></span><span>퀴즈 <b id="hudQuiz">0/0</b></span><span id="langSw"></span></div></div></nav>')
-    body = (nav + cover + f'<main class="wrap">{hero}{dungeon(ch, pid)}{brief}{labs}{limits}{bossfight}{skill}{secA}{secB}{secC}{secD}{secE}{secF}{outro}{secKG}{secEx}</main>' + footer)
+    spell = ''
+    if pid in SPB.LINKS:
+        stp, tail, why = SPB.LINKS[pid]
+        spell = (f'<aside class="spellbook"><div class="sb-ic" aria-hidden="true">📜</div><div><span class="px small">마법 주문서와 잇기 · {esc(stp)}</span>'
+                 f'<p>{esc(why)}</p><a class="btn gold" href="{SPB.BASE}{tail}" target="_blank" rel="noopener">「{SPB.TITLE}」 펼치기 ↗</a></div></aside>')
+    appx = '<p class="appx-head">더 알아보기 — 부록 (눌러서 펼치기)</p>' + ''.join(fold(x) for x in (secA, secB, secC, secD, secE, secF, secKG, secEx))
+    body = (nav + cover + f'<main class="wrap">{hero}{dungeon(ch, pid)}{brief}{labs}{spell}{limits}{bossfight}{skill}{outro}{appx}</main>' + footer)
     js = TMJS + '\n' + COVERJS + '\n' + open(os.path.join(SRC, 'js', C['js']), encoding='utf-8').read()
     title = f'{pg["title"]} — {pg["sub"]} · 테크노마기아 {pid}'
     return wrap_html(title, f'{SITE["title"]} {pid}: {plain(pg["lead"])[:140]}', url, body, datas, js, part, pg['slug'], ch['dir'], f'{ch["dir"]}/{pid}', extra_faces=DUEL_FACES if pg.get('duel') else None)
@@ -362,14 +382,15 @@ CHDATA = {}
 
 
 def build_index(built):
+    ART_PREFIX[0] = ''
     from index_content import index_body
     body, datas = index_body(SITE, CAST, CAST_ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf)
     js = TMJS + '\n' + COVERJS + '\n' + open(os.path.join(SRC, 'js', 'map.js'), encoding='utf-8').read()
     return wrap_html(f'{SITE["title"]} — 연구실 식구들의 이세계 인공지능 모험', SITE['tagline'], SITE['base'] + 'index.html', body, datas, js, 1, 'index', '', 'index', root='')
 
 
-def build_journal():
-    site = {'chapters': [], 'levels': [], 'titles': TITLES}
+def site_json():
+    site = {'chapters': [], 'titles': TITLES}
     for c in CHAPTERS:
         if c['n'] not in PAGEINFO:
             continue
@@ -377,8 +398,14 @@ def build_journal():
         site['chapters'].append({'n': c['n'], 'dir': c['dir'], 'title': c['title'], 'boss': c['boss'], 'bkey': c['bkey'], 'part': c['part'], 'spot': c['spot'],
                                  'pages': PAGEINFO[c['n']], 'skill': {'id': mod.CHAPTER['skill']['id'], 'name': mod.CHAPTER['skill']['name'], 'front': mod.CHAPTER['skill']['front']},
                                  'finish': FINISH[c['n']][0]})
+    return site
+
+
+def build_journal():
+    ART_PREFIX[0] = ''
+    site = site_json()
     nav = ('<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a><span class="crumb">모험 일지</span>'
-           '<div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div>'
+           '<div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#notes">핵심 노트</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div>'
            '<div class="hud"><span id="langSw"></span></div></div></nav>')
     body = (nav + '<main class="wrap">'
             '<header class="hero"><div class="kicker">ADVENTURE LOG</div><h1>모험 일지</h1><p class="lead">읽은 방, 해 본 실습, 맞힌 퀴즈, 쓰러뜨린 보스가 경험치가 된다. 레벨이 오를 때마다 하루의 칭호가 바뀐다.</p>'
@@ -390,6 +417,7 @@ def build_journal():
             '<p class="small">탐험=읽은 방 · 실습=해 본 실습 · 지식=맞힌 퀴즈 · 정확=처음 답한 퀴즈의 정답률 · 전투=쓰러뜨린 보스 · 수집=스킬 카드</p></div>'
             '<div class="tblwrap"><table class="qboard" id="jboard"></table></div></div></section>'
             '<section id="cards" class="win guild"><span class="tag">스킬 카드 수집</span><div class="cards" id="jcards"></div></section>'
+            '<section id="notes" class="win"><span class="tag">핵심 노트 — 장마다 5분 복습</span><p class="small">방마다 박사의 핵심 3줄과 모아의 한 줄을 모았다. 장을 눌러 펼친다.</p><div id="jnotes"></div></section>'
             '<section id="log" class="win"><span class="tag">최근 기록</span><ul class="jlog" id="jlog"></ul>'
             '<div class="ctrl" style="margin-top:12px"><button class="btn" type="button" id="jexp">기록 내보내기</button><label class="btn" style="cursor:pointer">불러오기<input type="file" id="jimp" accept=".json,application/json" hidden></label>'
             '<button class="btn" type="button" id="jreset">기록 지우기</button><span class="small" id="jmsg"></span></div></section></main>'
@@ -419,6 +447,13 @@ def main():
         for f in glob.glob(os.path.join(ROOT, 'code', name, '*.py')):
             open(f.replace('.py', '.ipynb'), 'w', encoding='utf-8').write(ipynb(open(f, encoding='utf-8').read()))
     open(os.path.join(ROOT, 'journal.html'), 'w', encoding='utf-8').write(build_journal())
+    import hub_pages as H
+    ART_PREFIX[0] = ''
+    for fn, html in (('epilogue.html', H.build_epilogue(SITE, [c for c in CHAPTERS if c['n'] in PAGEINFO], FINISH, say, art, wrap_html, TMJS)),
+                     ('answers.html', H.build_answers(SITE, CHAPTERS, load, PAGEINFO, wrap_html, TMJS, plain)),
+                     ('appendix_glossary.html', H.build_glossary(SITE, CHAPTERS, load, PAGEINFO, wrap_html, TMJS)),
+                     ('teacher.html', H.build_teacher(SITE, site_json(), wrap_html, TMJS, ROOT))):
+        open(os.path.join(ROOT, fn), 'w', encoding='utf-8').write(html); print(fn, len(html) // 1024, 'KB')
     idx = build_index(built)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx)
     print('index.html', len(idx) // 1024, 'KB')

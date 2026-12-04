@@ -58,7 +58,9 @@ function reduced(){ try{ return window.matchMedia('(prefers-reduced-motion: redu
 function toast(t, cls){
   var box = TM.$('#tm-toasts'); if(!box){ box = TM.el('div', {id:'tm-toasts', 'aria-live':'polite'}); document.body.appendChild(box); }
   var e = TM.el('div', {'class':'toast ' + (cls || ''), text:t}); box.appendChild(e);
-  setTimeout(function(){ e.classList.add('out'); }, 2200); setTimeout(function(){ e.remove(); }, 2700);
+  var life = cls === 'lv' ? 7000 : 2200;
+  setTimeout(function(){ e.classList.add('out'); }, life); setTimeout(function(){ e.remove(); }, life + 500);
+  return e;
 }
 TM.toast = toast;
 TM.gain = function(id, amt, label, edit){
@@ -67,7 +69,12 @@ TM.gain = function(id, amt, label, edit){
   s.log.unshift({t:Date.now(), a:amt, l:label, p:document.body.getAttribute('data-page') || ''}); s.log = s.log.slice(0, 40);
   if(edit) edit(s); TM.store.set('tm-xp', s);
   toast('+' + amt + ' XP · ' + label); hudLv(true);
-  var after = TM.level(s.xp); if(after > before) overlay(function(done){ levelUp(after, done); });
+  var after = TM.level(s.xp);
+  if(after > before){
+    /* 큰 레벨업 창은 보스전·스킬 카드·에필로그에서만. 실습·퀴즈·읽기 중에는 흐름을 끊지 않게 알림으로 */
+    if(/^(boss|skill|epi)/.test(id)) overlay(function(done){ levelUp(after, done); });
+    else { var t = toast('LEVEL UP! Lv.' + after + ' ' + TITLES[after - 1] + ' — 눌러서 보기', 'lv'); t.addEventListener('click', function(){ t.remove(); overlay(function(done){ levelUp(after, done); }); }); }
+  }
   return true;
 };
 function hudLv(pulse){
@@ -114,6 +121,60 @@ function initLabs(){
   });
 }
 
+
+/* ── 읽기 쉬운 캔버스 글자: 화면에서 줄어든 만큼 글자를 키운다(최대 1.45배), 최소 11px ── */
+(function(){
+  var P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype; if(!P) return;
+  var d = Object.getOwnPropertyDescriptor(P, 'font'); if(!d || !d.set) return;
+  Object.defineProperty(P, 'font', {configurable:true, get:function(){ return d.get.call(this); }, set:function(v){
+    try{
+      var c = this.canvas, cw = c && c.clientWidth, k = cw ? Math.min(1.6, Math.max(1, c.width / cw)) : 1;
+      v = String(v).replace(/(\d+(?:\.\d+)?)px/, function(_, n){ return Math.max(12, Math.round(n * k)) + "px"; });
+    }catch(e){}
+    d.set.call(this, v);
+  }});
+})();
+/* ── 캔버스를 눌러 고르는 실습을 키보드로도: 방향키로 표적을 옮기고 Enter ── */
+var kbCanvas = [];
+(function(){
+  var EP = window.HTMLCanvasElement && HTMLCanvasElement.prototype; if(!EP) return;
+  var orig = EP.addEventListener;
+  EP.addEventListener = function(type){
+    if(type === 'click' || type === 'mousedown'){ if(kbCanvas.indexOf(this) < 0) kbCanvas.push(this); }
+    if(type === 'keydown') this._ownKeys = true;
+    return orig.apply(this, arguments);
+  };
+})();
+function initKbCanvas(){
+  kbCanvas.forEach(function(c){
+    if(c._ownKeys) return;
+    c.tabIndex = 0; c.setAttribute('aria-label', (c.getAttribute('aria-label') || '실습 그림') + ' — 방향키로 표적을 옮기고 Enter로 고르기');
+    var fx = .5, fy = .5, cur = TM.el('div', {'class':'kbcur', 'aria-hidden':'true'});
+    document.body.appendChild(cur);
+    function place(){ var r = c.getBoundingClientRect(); cur.style.left = (r.left + window.scrollX + fx * r.width) + 'px'; cur.style.top = (r.top + window.scrollY + fy * r.height) + 'px'; }
+    c.addEventListener('focus', function(){ if(c.matches(':focus-visible')){ cur.style.display = 'block'; place(); } });
+    c.addEventListener('blur', function(){ cur.style.display = 'none'; });
+    c.addEventListener('keydown', function(e){
+      var st = e.shiftKey ? .01 : .04, m = {ArrowLeft:[-st, 0], ArrowRight:[st, 0], ArrowUp:[0, -st], ArrowDown:[0, st]}[e.key];
+      if(m){ e.preventDefault(); fx = Math.max(0, Math.min(1, fx + m[0])); fy = Math.max(0, Math.min(1, fy + m[1])); cur.style.display = 'block'; place(); return; }
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault(); var r = c.getBoundingClientRect(), o = {bubbles:true, clientX:r.left + fx * r.width, clientY:r.top + fy * r.height};
+        c.dispatchEvent(new MouseEvent('mousedown', o)); c.dispatchEvent(new MouseEvent('mouseup', o)); window.dispatchEvent(new MouseEvent('mouseup', o)); c.dispatchEvent(new MouseEvent('click', o));
+      }
+    });
+  });
+}
+/* ── 접힌 부록: 링크로 가면 펼친다 ── */
+function openTo(hash){
+  if(!hash || hash.length < 2) return; var t; try{ t = document.querySelector(hash); }catch(e){ return; } if(!t) return;
+  for(var n = t; n; n = n.parentElement) if(n.tagName === 'DETAILS') n.open = true;
+}
+function initFold(){
+  openTo(location.hash);
+  window.addEventListener('hashchange', function(){ openTo(location.hash); });
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openTo(a.getAttribute('href')); });
+}
+
 /* 용어 말풍선 */
 function initGlossary(){
   var GL = {};
@@ -151,6 +212,7 @@ function initQuiz(){
         b.classList.add(ok ? 'ok' : 'no');
         var mark = function(s){ if(ok || s.quiz[qk] == null) s.quiz[qk] = ok ? 1 : 0; };
         if(ok) TM.gain('quiz:' + qk, 20, '퀴즈 정답', mark); else { var s0 = TM.xp(); mark(s0); TM.store.set('tm-xp', s0); }
+        q.classList.add('done'); tryRead();
         if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
         var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','정답!') : TM.t('no','아쉬워요.')) + '</b> ');
       });
@@ -162,16 +224,25 @@ function updateHud(){
 }
 
 /* 읽기 진행 막대 */
+var readReach = false, readStart = Date.now();
+function tryRead(){
+  /* 읽기 경험치: 끝까지 내려오고, (이 방 퀴즈를 하나 이상 풀었거나 90초 넘게 머물렀을 때) */
+  var pid = document.body.getAttribute('data-page');
+  if(!readReach || !pid || /^(index|journal|epilogue|answers|glossary|teacher)$/.test(pid)) return;
+  if(TM.$$('.tm-q.done').length || Date.now() - readStart > 90000) TM.gain('read:' + pid, 10, '방 탐험');
+}
+TM.tryRead = tryRead;
 function initRead(){
   var rb = TM.$('#readbar'), bar = TM.$('#hudBar'), pct = TM.$('#hudPct'), marked = false;
   var pageId = document.body.getAttribute('data-page');
+  setTimeout(tryRead, 91000);
   function on(){
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
     var p = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
     if(rb) rb.style.width = (p*100) + '%';
     if(bar) bar.style.width = (p*100) + '%';
     if(pct) pct.textContent = Math.round(p*100) + '%';
-    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); if(pageId !== 'index' && pageId !== 'journal') TM.gain('read:' + pageId, 10, '방 탐험'); }
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); readReach = true; tryRead(); }
   }
   window.addEventListener('scroll', on, {passive:true}); on();
   /* 장 알약·던전 지도에 다 읽은 표시 */
@@ -299,7 +370,8 @@ TM.knn = function(data, x, y, k){
 };
 
 document.addEventListener('DOMContentLoaded', function(){
-  initLv(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
+  initLv(); initFold(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
   (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+  initKbCanvas();
 });
 })();

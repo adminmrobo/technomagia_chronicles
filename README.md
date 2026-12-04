@@ -58,3 +58,9 @@ The members of the *Fruit Fly Lab* — the Professor, Haru, the Fruit Fly resear
 
 - Site: https://adminmrobo.github.io/technomagia_chronicles/ · Theory sources: [ahnboat.xyz](https://www.ahnboat.xyz)
 - Text & code: CC BY-NC 4.0 · Characters: all rights reserved.
+
+## 허브 페이지
+- `index.html` 세계지도 · `journal.html` 모험 일지(레벨·경험치·핵심 노트) · `epilogue.html` 에필로그 「견습생에서 마법사로」
+- `answers.html` 교육자용 정답·보스전 해설·운영안 · `appendix_glossary.html` 용어 사전(검색) · `teacher.html` 교사용 집계(학생 기록 JSON 여러 개 → 반 전체 표, 브라우저 안에서만 처리)
+- 이어진 문서: [LLM의 마법 주문서 — Automate Anything](https://adminmrobo.github.io/Automate_prompt_lab/) (2-7·5-8·11-6·12-4·12-5·12-7·12-8과 에필로그에서 연결)
+- 책 판 기준: `docs/book_edition.md`

@@ -58,6 +58,13 @@ function render(){
       + '<b>' + (on ? esc(c.skill.name) : '??? (' + c.n + '장)') + '</b><p>' + (on ? esc(c.skill.front) : esc(c.boss) + '를 쓰러뜨리고 카드를 얻자') + '</p>'
       + (on ? '<p class="small" style="color:var(--gold)">필살기 「' + esc(c.finish) + '」</p>' : '') + '</div>';
   }).join('');
+  /* 핵심 노트 */
+  TM.$('#jnotes').innerHTML = SITE.chapters.map(function(c){
+    return '<details class="appx"><summary>' + c.n + '장 · ' + esc(c.title) + '</summary><div class="in">' + c.pages.map(function(p){
+      return '<h3 style="font-size:17px"><a href="' + c.dir + '/' + p.slug + '.html">' + p.id + ' ' + esc(p.title) + '</a></h3><ol>' + (p.three || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>'
+        + (p.moa ? '<p class="small">모아의 한 줄 — ' + esc(p.moa) + '</p>' : '');
+    }).join('') + '</div></details>';
+  }).join('');
   /* 최근 기록 */
   TM.$('#jlog').innerHTML = s.log.length ? s.log.slice(0, 15).map(function(e){ var d = new Date(e.t); return '<li><b>+' + e.a + ' XP</b> ' + esc(e.l) + ' <span class="small">· ' + esc(e.p) + ' · ' + d.toLocaleString('ko-KR', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) + '</span></li>'; }).join('') : '<li class="small">아직 기록이 없다. 세계지도에서 첫 퀘스트를 시작하자.</li>';
 }

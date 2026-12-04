@@ -142,7 +142,7 @@ KG_EDGES = [
     ('lab:limitation/sampling-bias', 'lab:addressedBy', 'lab:concept/data-quality'),
 ]
 
-PLOT = '<div class="stamp">설명용 모형 · 실제 데이터 아님</div>'
+PLOT = '<div class="stamp">설명용 모형 · 작은 합성 데이터 · 실제 데이터 아님</div>'
 def CANVAS(w=520, h=360, cls=''): return f'<canvas class="pixel {cls}" width="{w}" height="{h}" aria-label="과일 평면: 가로 붉은 정도, 세로 길쭉한 정도"></canvas>'
 
 PAGES = [

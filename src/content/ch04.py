@@ -124,7 +124,7 @@ KG_EDGES = [
     ('lab:concept/overfitting', 'lab:addressedBy', 'lab:method/data-augmentation'),
 ]
 
-PLOT = '<div class="stamp">설명용 모형 · 실제 데이터 아님</div>'
+PLOT = '<div class="stamp">설명용 모형 · 작은 합성 데이터 · 실제 데이터 아님</div>'
 def CV(w=520, h=300, label='실습 그림'): return f'<canvas class="pixel" width="{w}" height="{h}" aria-label="{label}"></canvas>'
 def REPORT(): return '<div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">주판봇 · 숫자 보고</span><p class="report">…</p></div></div>'
 OUT = '<div class="out insight"></div>'

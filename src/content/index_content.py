@@ -19,7 +19,7 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
     hero_img = (f'<img src="{cov}" alt="테크노마기아 연대기 표지">' if cov else
                 '<canvas class="pixel" width="320" height="180" data-cover="0" aria-label="표지(대체 그림)"></canvas><span class="ph">표지 그림 준비 중 · art/gen/cover_index.webp</span>')
     nav = ('<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a>'
-           '<div class="links"><a href="#prologue">프롤로그</a><a href="#party">파티</a><a href="#map">세계지도</a><a href="#quests">퀘스트 목록</a><a href="#how">읽는 법</a><a href="journal.html">모험 일지</a></div>'
+           '<div class="links"><a href="#prologue">프롤로그</a><a href="#party">파티</a><a href="#map">세계지도</a><a href="#quests">퀘스트 목록</a><a href="#how">읽는 법</a><a href="epilogue.html">에필로그</a><a href="journal.html">모험 일지</a><a href="answers.html">교육자</a></div>'
            '<div class="hud"><span>CLEAR <b id="clearCount">0</b>/12</span><span id="langSw"></span></div></div></nav>')
     cover = f'<header class="cover"><div class="art">{hero_img}</div></header>'
     first = next((c for c in CHAPTERS if c['n'] in built), None)

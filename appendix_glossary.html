@@ -1,0 +1,791 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>용어 사전 — 테크노마기아 연대기</title><meta name="description" content="12장 전체 용어와 비유"><link rel="canonical" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.html"><link rel="alternate" hreflang="ko" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.html"><link rel="alternate" hreflang="en" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.en.html"><link rel="alternate" hreflang="zh" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.zh.html"><link rel="alternate" hreflang="ja" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.ja.html"><link rel="alternate" hreflang="uz" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.uz.html"><link rel="alternate" hreflang="ru" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.ru.html"><link rel="alternate" hreflang="vi" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.vi.html"><link rel="alternate" hreflang="x-default" href="https://adminmrobo.github.io/technomagia_chronicles/appendix_glossary.html"><meta property="og:title" content="용어 사전 — 테크노마기아 연대기"><meta property="og:description" content="12장 전체 용어와 비유"><meta property="og:type" content="article"><meta name="theme-color" content="#0b0f1e"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><style>/* 테크노마기아 연대기 — 어두운 JRPG 게임 UI (build.py가 각 HTML에 인라인으로 넣는다)
+   원칙: 바탕은 남색 섞인 검정, 창은 짙은 남색 + 밝은 테두리. 실습 판(.panel)과 캔버스는 양피지(밝은 바탕) 그대로 둔다. */
+:root{
+  --bg:#0b0d1a; --bg2:#12152b; --win:#151a33; --win2:#1f2650; --ink:#f1f2f8; --dim:#cdd2ea; --mute:#a9b0cf; --head:#f4d98c;
+  --frame:#8d9be8; --frame-d:#2a3163; --shadow:#04050c; --grid:rgba(141,155,232,.05);
+  --ok:#43d695; --bad:#ff6b6b; --warn:#f2b54a; --quiz:#7fb0ff; --proc:#ff7ab8; --gold:#f2c94c; --gold-bg:#ffd34d;
+  --guild:#e8964d; --guild-l:rgba(232,150,77,.12);
+  --ins:rgba(255,255,255,.04); --ins-g:rgba(67,214,149,.12); --ins-r:rgba(255,107,107,.12); --ins-a:rgba(242,181,74,.12);
+  --c-haru:#ff7aa8; --c-doctor:#b48cff; --c-fruitfly:#ff7366; --c-jupanbot:#43d695; --c-sia:#aab4dc; --c-moa:#ffad4d; --c-npc:#dcae63; --c-x:#9aa0b8;
+  --px:"Galmuri11","Galmuri9",ui-monospace,monospace;
+  --tx:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* 양피지 판: 실습·캔버스 영역은 밝은 바탕 색 체계를 그대로 쓴다 */
+.panel,.parch{--win:#fbf6e8; --win2:#efe6cf; --ink:#141a33; --dim:#36406a; --mute:#59618a; --head:#1f2a52; --frame:#1f2a52; --frame-d:#c9bfa3;
+  --ok:#17905a; --bad:#cf3a3a; --warn:#a86a00; --quiz:#2a62c9; --gold:#b07800; --guild-l:#f6ead2;
+  --ins:#f3eedf; --ins-g:#e3f4ea; --ins-r:#fbe6e4; --ins-a:#fbf0d4;
+  --c-haru:#d43f78; --c-doctor:#7a48cc; --c-fruitfly:#cc3326; --c-jupanbot:#13865a; --c-sia:#56607e; --c-moa:#c06400; --c-npc:#8f6224;
+  color:var(--ink); color-scheme:light}
+.part2{--guild:#43d695;--guild-l:rgba(67,214,149,.12)}
+.part3{--guild:#7f9bff;--guild-l:rgba(127,155,255,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:18px/1.85 var(--tx);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+a{color:var(--quiz)}
+img,canvas,svg{max-width:100%}
+canvas.pixel,img.pixel{image-rendering:pixelated}
+h1,h2,h3,.px{font-family:var(--px);letter-spacing:.01em;font-weight:400;color:var(--head)}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:.2em 0}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.35;margin:0}
+h3{font-size:19px;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+b,strong{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sub{color:var(--dim);margin:.3em 0 1em}
+.small{font-size:14.5px;color:var(--dim)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+
+/* ── 게임 창 (흰 창 + 남색 픽셀 테두리 + 각진 그림자) ── */
+.win{position:relative;background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow),0 0 0 1px #000 inset;padding:20px 20px 16px;margin:30px 0 26px}
+.win.thin{padding:12px 14px}
+.win>.tag{position:absolute;top:-15px;left:14px;background:var(--frame);color:#0b0d1a;font:14.5px var(--px);padding:3px 10px}
+.win.guild{border-color:var(--frame)}
+.win.guild>.tag{background:var(--guild)}
+.win.bosswin{border-color:var(--bad);box-shadow:5px 5px 0 var(--shadow),0 0 18px rgba(255,107,107,.25)}
+.win.bosswin>.tag{background:var(--bad)}
+
+/* ── HUD 상단 메뉴 ── */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.96);border-bottom:3px solid var(--frame)}
+nav.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
+nav.top .brand{font:16.5px var(--px);color:var(--head);text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+nav.top .brand .gem{width:18px;height:18px;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav.top .crumb{font:14.5px var(--px);color:var(--dim);white-space:nowrap;text-decoration:none}
+nav.top .crumb::before{content:"› ";color:var(--mute)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.top .links a{font:14.5px var(--px);color:var(--dim);text-decoration:none;padding:4px 7px;white-space:nowrap}
+nav.top .links a:hover{color:#0b0d1a;background:var(--frame)}
+nav.top .hud{display:flex;align-items:center;gap:8px;font:14px var(--px);color:var(--dim);white-space:nowrap}
+.bar{width:90px;height:12px;background:#0b0d1a;border:2px solid var(--frame);position:relative}
+.bar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 6px,#2fb878 6px 8px)}
+#langSel{font:14px var(--px);background:var(--win);color:var(--ink);border:2px solid var(--frame);padding:2px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--guild);z-index:60;width:0}
+
+/* ── 표지 ── */
+header.cover{position:relative;max-width:1180px;margin:16px auto 0;padding:0 12px}
+header.cover .art{position:relative;aspect-ratio:16/9;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;overflow:hidden}
+header.cover.strip .art{aspect-ratio:16/5}
+header.cover .art img,header.cover .art canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;margin:0}
+header.cover .ph{position:absolute;right:8px;bottom:8px;font:13px var(--px);background:var(--win);color:var(--warn);padding:2px 8px;border:2px solid var(--frame)}
+
+/* ── 히어로 ── */
+header.hero{padding:14px 0 4px}
+.kicker{font:14.5px var(--px);color:var(--guild)}
+.lead{font-size:20px;color:#e6e9f7}
+.byline{font-size:14.5px;color:var(--mute)}
+#series{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#series a{font:14px var(--px);text-decoration:none;color:var(--dim);border:2px solid var(--frame-d);padding:3px 9px;background:var(--win)}
+#series a.on{color:#0b0d1a;background:var(--guild);border-color:var(--guild)}
+#series a.done::after{content:" ✓";color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--win);border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);padding:8px 10px}
+.kpi b{display:block;font:20px var(--px);color:var(--guild)}
+.kpi span{font-size:14.5px;color:var(--dim)}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute)}
+aside.prereq{font-size:15.5px;color:var(--dim);border-left:5px solid var(--guild);background:var(--guild-l);padding:6px 12px;margin:10px 0}
+
+/* ── 던전 지도 (장 미니맵) ── */
+.dmap{overflow-x:auto}
+.dmap svg{display:block;min-width:640px;width:100%;height:auto;margin:0}
+.dmap .bgtile{fill:#12152b}
+.dmap .room rect{fill:#1f2650;stroke:var(--frame);stroke-width:3}
+.dmap .room.cur rect{fill:var(--guild)}
+.dmap .room.done rect{fill:#173d33;stroke:var(--ok)}
+.dmap .room text{font:14.5px var(--px);fill:var(--ink)}
+.dmap .room.cur text{fill:#0b0d1a}
+.dmap .room:hover rect{stroke-width:5}
+.dmap .path{stroke:#7a6236;stroke-width:8;fill:none}
+.dmap .path2{stroke:#f2c94c;stroke-width:2;stroke-dasharray:4 6;fill:none}
+
+/* ── 대화 (JRPG 대화창) ── */
+.say{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;margin:12px 0}
+.say.r{grid-template-columns:1fr 76px}
+.say.r .pf{order:2}
+.say .pf{width:76px;height:76px;border:3px solid var(--who,var(--frame));background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:3px 3px 0 var(--shadow)}
+.say .box{position:relative;background:linear-gradient(#1a2048,#141936);border:3px solid #e7e9f3;box-shadow:3px 3px 0 var(--shadow),0 0 0 2px #0b0d1a inset;padding:9px 14px;min-height:60px}
+.say .nm{font:14.5px var(--px);color:var(--who,var(--frame));display:block;margin-bottom:2px}
+.say .box p{margin:0}
+.who-haru{--who:var(--c-haru)} .who-doctor{--who:var(--c-doctor)} .who-fruitfly{--who:var(--c-fruitfly)}
+.who-jupanbot{--who:var(--c-jupanbot)} .who-sia{--who:var(--c-sia)} .who-moa{--who:var(--c-moa)} .who-npc{--who:var(--c-npc)} .who-x1,.who-x2,.who-x3{--who:var(--c-x)}
+.pf.npc{display:flex;align-items:center;justify-content:center;font:28px var(--px);color:#fff;background:var(--c-npc)}
+.quest{font:16.5px var(--px);color:var(--ink);background:rgba(242,201,76,.08);border:2px dashed var(--gold);padding:8px 12px;margin:8px 0;display:block}
+.quest::before{content:"[QUEST] ";color:var(--gold)}
+.scene p{text-indent:.5em}
+
+/* ── 실습 방 ── */
+.lab{margin-top:10px}
+.lvhead{display:flex;align-items:center;gap:12px;margin-top:44px}
+.hex{flex:0 0 46px;height:52px;display:flex;align-items:center;justify-content:center;font:20px var(--px);color:#0b0d1a;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pair>div{padding:10px 12px;border:2px solid var(--frame-d);background:var(--win);font-size:16.5px}
+.pair .tm{border-left:6px solid #ff8a6b}.pair .ai{border-left:6px solid #ff7ab8}
+.pair>div>b{font:14px var(--px);display:block;margin-bottom:2px}
+.pair .tm>b{color:#ff8a6b}.pair .ai>b{color:#ff7ab8}
+.panel{background:var(--win);border:3px solid #c9a55a;box-shadow:5px 5px 0 var(--shadow),0 0 0 3px #3a2c12 inset;padding:12px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{font-size:15.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.ctrl input[type=range]{width:150px;accent-color:var(--guild)}
+.btn{font:14.5px var(--px);color:var(--ink);background:var(--win2);border:2px solid var(--frame);box-shadow:3px 3px 0 var(--shadow);padding:5px 11px;cursor:pointer;border-radius:0}
+.btn:hover{filter:brightness(1.15)}.btn:active{box-shadow:1px 1px 0 var(--shadow);transform:translate(2px,2px)}
+.btn.on,.btn[aria-pressed=true]{background:var(--guild);color:#0b0d1a}
+.panel .btn.on,.panel .btn[aria-pressed=true]{color:#fff;background:#b56a2a}.part2 .panel .btn[aria-pressed=true],.part2 .panel .btn.on{background:#2a8a5f}.part3 .panel .btn[aria-pressed=true],.part3 .panel .btn.on{background:#3b5bc4}
+.btn.gold{background:var(--gold-bg);color:#2b1d00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--quiz);outline-offset:2px}
+.insight{border-left:6px solid var(--mute);background:var(--ins);padding:8px 12px;margin:8px 0;font-size:16.5px}
+.insight:empty{display:none}
+.insight.g{border-color:var(--ok);background:var(--ins-g)}.insight.r{border-color:var(--bad);background:var(--ins-r)}.insight.a{border-color:var(--gold);background:var(--ins-a)}
+.stamp{display:inline-block;font:13px var(--px);color:var(--warn);border:2px solid var(--warn);padding:1px 6px;transform:rotate(-2deg);margin:4px 0;background:transparent}
+.explain{background:rgba(242,201,76,.07);border:2px solid #7a6236;padding:10px 14px;margin:12px 0}
+.explain>b{font:14.5px var(--px);color:var(--warn)}
+.bridge{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+.bridge>div{border:2px dashed var(--quiz);padding:8px 12px;font-size:16.5px;background:rgba(127,176,255,.07)}
+.bridge b{font:14px var(--px);color:var(--quiz)}
+.bridge .lim{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0;background:var(--win)}
+.tbl th,.tbl td{border:1px solid var(--frame-d);padding:5px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--win2);font-weight:600}
+.tblwrap{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+canvas{background:#fbfaf5;display:block;margin:6px auto;max-width:100%;height:auto}
+.panel canvas{border:2px solid var(--frame)}
+select{font:15.5px var(--tx);background:var(--win2);color:var(--ink);border:2px solid var(--frame);padding:2px 4px}
+
+/* ── 퀴즈 ── */
+.tm-q{border:2px solid var(--quiz);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.tm-q .q{font-weight:600}
+.tm-q .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tm-q .opts button{text-align:left;font:16.5px var(--tx);color:var(--ink);background:var(--win2);border:2px solid #39427a;padding:6px 10px;cursor:pointer}
+.tm-q .opts button:hover{border-color:var(--quiz)}
+.tm-q .opts button.ok{border-color:var(--ok);background:var(--ins-g)}
+.tm-q .opts button.no{border-color:var(--bad);background:var(--ins-r)}
+.tm-q .fb{font-size:15.5px;color:var(--dim);display:none}
+.tm-q.done .fb{display:block}
+.tm-q .hint{font-size:14.5px}
+.tm-q .hint summary{cursor:pointer;color:var(--quiz)}
+
+/* ── 보스 ── */
+.boss{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:3px solid var(--bad);box-shadow:4px 4px 0 var(--shadow),0 0 22px rgba(255,107,107,.2);background:linear-gradient(135deg,#2a1020,#151a33);padding:12px;margin:16px 0;animation:bossin .6s steps(6)}
+@keyframes bossin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.boss .bimg{aspect-ratio:1;background-color:#2a0f18;background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid var(--frame);image-rendering:pixelated}
+.boss .bimg.down{filter:grayscale(1) brightness(.8);transform:rotate(90deg);transition:transform .8s steps(4)}
+.boss .bimg.art{background-color:#2a1838;box-shadow:inset 0 0 36px rgba(0,0,0,.55);border-color:var(--bad)}
+.boss .bimg.art.down[style*="--down"]{background-image:var(--down)!important;filter:none;transform:none}
+.boss h3{margin:0;color:var(--bad)}
+.boss .line{font-style:italic;color:#ffb3b3}
+.boss .weak{font:14px var(--px);color:var(--warn)}
+.duel .score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:10px 0}
+.duel .side{border:3px solid currentColor;box-shadow:4px 4px 0 var(--shadow);padding:10px;background:var(--win2)}
+.duel .side.f{color:var(--c-fruitfly)}.duel .side.r{color:var(--c-jupanbot)}
+.duel .side .pf{width:76px;height:76px;margin:0 auto 6px;background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid currentColor}
+.duel .side .small{color:var(--dim)}
+.duel .side .v{font:30px var(--px);color:var(--ink)}
+.duel .vs{font:22px var(--px);color:var(--bad)}
+.duel .verdict{font:17px var(--px);text-align:center;padding:8px;color:var(--head);display:none}
+.duel.shown .verdict{display:block}
+
+/* ── 스킬 카드 ── */
+.skill{perspective:800px;max-width:420px;margin:16px auto}
+.skill .card{position:relative;height:260px;transform-style:preserve-3d;transition:transform .7s}
+.skill.flip .card{transform:rotateY(180deg)}
+.skill .face{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--gold);box-shadow:6px 6px 0 var(--shadow),0 0 24px rgba(242,201,76,.25);background:linear-gradient(160deg,#2b2350,#151a33);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.skill .back{transform:rotateY(180deg);font-size:15.5px}
+.skill .face h3{margin:0 0 8px;color:var(--head)}
+
+/* ── 섹션 A~F ── */
+.secA pre{background:#080a14;border:2px solid var(--frame-d);padding:10px;overflow:auto;font-size:14.5px;line-height:1.5;max-height:360px;color:#cfe3ff}
+.prompt-card{border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.prompt-card pre{white-space:pre-wrap;font-size:14.5px;background:#080a14;color:#dfe5ff;border:1px solid var(--frame-d);padding:8px;max-height:220px;overflow:auto}
+details.more{border:2px solid var(--frame-d);background:var(--win);padding:6px 10px;margin:8px 0}
+details.more summary{cursor:pointer;font:15.5px var(--px);color:var(--head)}
+.refs li{margin:4px 0;font-size:15.5px}
+.chk{font-size:14.5px;color:var(--warn)}
+
+/* ── 용어 말풍선 ── */
+dfn.tm-term{font-style:normal;border-bottom:2px dotted var(--gold);cursor:help}
+#tm-tip{position:absolute;z-index:80;max-width:300px;background:var(--win);color:var(--ink);border:3px solid var(--frame);box-shadow:4px 4px 0 var(--shadow);padding:8px 10px;font-size:14.5px;display:none}
+#tm-tip b{color:var(--guild);font-family:var(--px);font-weight:400}
+
+/* ── 아웃트로 ── */
+.clear{font:22px var(--px);color:var(--gold);text-align:center;margin:10px 0;text-shadow:0 0 12px rgba(242,201,76,.5)}
+.navbtns{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:14px 0}
+
+/* ── 지식 색인 ── */
+.kg-list{columns:2 260px;font-size:14.5px}
+.kg-list li{break-inside:avoid;margin:2px 0}
+.kg-list code{color:var(--mute)}
+
+footer{border-top:3px solid var(--frame);margin-top:40px;padding:18px 0 40px;font-size:14.5px;color:var(--mute);background:#080a14}
+footer b{color:var(--dim)}
+#export p,.refs li,.codenote,footer p{overflow-wrap:anywhere}
+
+/* ── 세계지도 · 지역 지도 (허브) ── */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.mapbar .crumbs{font:15.5px var(--px);color:var(--head)}
+.mapbar .crumbs a{color:var(--quiz);text-decoration:none}
+.world{position:relative;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1d4f86;overflow:hidden}
+.world canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0;background:#1d4f86}
+.world .node{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid #1f2a52;background:#fff;color:#1f2a52;font:14.5px var(--px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);z-index:3}
+.world .node.done{background:#dff3e8;border-color:var(--ok);color:var(--ok)}
+.world .node.locked{background:#e7e9f1;color:var(--mute)}
+.world .node .lm{display:none}
+.world.zoomed .node{height:auto;flex-direction:column;padding:4px 6px;gap:2px}
+.world.zoomed .node .lm{display:block;font:13px var(--px);white-space:nowrap}
+.world .node:hover,.world .node.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-bg),3px 3px 0 rgba(0,0,0,.35)}
+.world .rlabel{position:absolute;transform:translate(-50%,-50%);font:15.5px var(--px);color:#1f2a52;background:#fff;border:3px solid #1f2a52;box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:3px 10px;cursor:pointer;white-space:nowrap;z-index:4}
+.world .rlabel:hover{background:var(--gold-bg)}
+.world .gate{position:absolute;transform:translate(-50%,-50%);width:40px;height:48px;border:3px solid #1f2a52;background:#5b3a8c;cursor:pointer;z-index:3;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.world .gate::after{content:"";position:absolute;inset:6px;background:radial-gradient(circle,#e4c8ff 10%,#8a5ad8 60%,#3b2168 100%)}
+.world .gate.lock::after{background:#2c2142}
+.world .party{position:absolute;width:40px;height:40px;transform:translate(-50%,-115%);background-position:center;background-size:cover;background-color:#fff;border:3px solid #1f2a52;image-rendering:pixelated;transition:left .6s,top .6s;z-index:5}
+.world .shadowx{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);background-position:center;background-size:cover;opacity:.75;cursor:pointer;z-index:2;border-radius:50%}
+.qpanel{background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);padding:12px 14px;min-height:300px}
+.qpanel .btn,a.btn{text-decoration:none;display:inline-block}
+.qpanel p.small b{display:inline}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14.5px;color:var(--dim);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--frame);vertical-align:-2px;margin-right:4px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cast .c{background:var(--win);border:3px solid var(--who,var(--frame));box-shadow:4px 4px 0 var(--shadow);padding:8px;text-align:center}
+.cast .c .pf{width:100%;aspect-ratio:1;background-color:#f3f5fb;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;margin-bottom:6px}
+.cast .c b{font:16.5px var(--px);display:block;color:var(--who)}
+.cast .c .cls{font:14px var(--px);color:var(--gold)}
+.cast .c p{font-size:14.5px;color:var(--dim);margin:4px 0}
+.cast .c .ex{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cast .c .ex button{font:13px var(--px);padding:1px 5px;background:var(--win2);color:var(--ink);border:1px solid var(--frame);cursor:pointer}
+
+/* ── 실습 소품 (장 공통) ── */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bin{border:3px solid #8b5a2b;background:#fbf1e2;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.bin b{width:100%;font:14px var(--px);color:#8b5a2b}
+.fruit{width:16px;height:16px;display:inline-block;animation:drop .3s steps(3)}
+.fruit.apple{background:#e5484d;border-radius:50%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.fruit.pear{background:#8fbf2f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fruit.bad{outline:3px solid var(--bad)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.cell{display:block;aspect-ratio:1;border:1px solid #fff}
+tr.del td{text-decoration:line-through;opacity:.45}
+.case.ok{border-color:var(--ok)}.case.bad{border-color:var(--bad)}
+.btn.no{background:#fdecec;border-color:var(--bad)}
+.explain .bar{width:100%;height:14px}
+.explain .br .bar>i{background:repeating-linear-gradient(90deg,#c9932a 0 6px,#e0b24a 6px 8px)}
+
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .pair{grid-template-columns:1fr}
+  .say{grid-template-columns:56px 1fr}.say.r{grid-template-columns:1fr 56px}
+  .say .pf{width:56px;height:56px}
+  .boss{grid-template-columns:90px 1fr}
+  .win{padding:16px 12px 12px}
+  nav.top .hud .bar,nav.top .crumb{display:none}
+  nav.top .brand{font-size:14.5px}
+  .world .rlabel{font-size:13px;padding:2px 6px}
+}
+.world .anchor{position:absolute;top:0;left:0;width:1px;height:1px}
+.mapbar .btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold)}
+.panel .say .box,.parch .say .box{background:#fff;border-color:var(--frame);box-shadow:3px 3px 0 var(--frame-d)}
+
+/* ── 레벨 칩 · 토스트 ── */
+.lvchip{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:2px solid var(--gold);padding:2px 8px;background:#1a1730;font:14px var(--px)}
+.lvchip b{color:var(--gold);font-weight:400}
+.lvchip .ttl{color:var(--dim)}
+.lvchip .xpbar{width:64px;height:10px;border-color:var(--gold)}
+.lvchip .xpbar>i{background:repeating-linear-gradient(90deg,var(--gold) 0 5px,#ffe08a 5px 7px);transition:width .6s}
+.lvchip:hover{background:#2a2350}
+.lvchip.pulse{animation:lvp .7s steps(4)}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(242,201,76,.9)}100%{box-shadow:0 0 0 10px rgba(242,201,76,0)}}
+#tm-toasts{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast{font:14.5px var(--px);color:#0b0d1a;background:var(--gold);border:3px solid #0b0d1a;box-shadow:3px 3px 0 #000;padding:5px 12px;animation:tin .35s steps(4)}
+.toast.bad{background:var(--bad)}.toast.gold{background:#ffe08a}
+.toast.out{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+@keyframes tin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── 레벨 업 ── */
+#tm-lvup{position:fixed;inset:0;z-index:100;background:rgba(4,5,12,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#tm-lvup .card{position:relative;overflow:hidden;width:min(420px,100%);text-align:center;background:linear-gradient(#211a45,#0f1126);border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0d1a,0 0 50px rgba(242,201,76,.45);padding:18px 16px;animation:pop .45s steps(5)}
+#tm-lvup .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(242,201,76,.13) 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite;pointer-events:none}
+#tm-lvup img{position:relative;display:block;height:min(42vh,300px);margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(242,201,76,.5))}
+#tm-lvup .big{position:relative;font:clamp(30px,8vw,46px) var(--px);color:var(--gold);text-shadow:3px 3px 0 #7a4b00,0 0 18px rgba(242,201,76,.8);letter-spacing:.06em;animation:blink 1s steps(2) 3}
+#tm-lvup .lvl{position:relative;font:19px var(--px);color:#fff;margin:4px 0}
+#tm-lvup p{position:relative;color:var(--dim)}
+#tm-lvup .btn{position:relative}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* ── 필살기 컷인 ── */
+#tm-fin{position:fixed;inset:0;z-index:110;background:#04050c;overflow:hidden;cursor:pointer;animation:finin .2s steps(2)}
+#tm-fin.out{opacity:0;transition:opacity .25s}
+#tm-fin .lines{position:absolute;inset:-20%;background:repeating-linear-gradient(-20deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px);animation:slide .5s linear infinite}
+#tm-fin .band{position:absolute;left:-10%;right:-10%;top:18%;height:56%;transform:skewY(-6deg);background:#ffd34d;border-top:6px solid #fff;border-bottom:6px solid #fff;overflow:hidden;animation:bandin .45s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 60px rgba(255,211,77,.5)}
+#tm-fin .band img{position:absolute;left:10%;right:10%;width:80%;height:100%;object-fit:cover;transform:skewY(6deg) scale(1.08);image-rendering:pixelated;animation:pan 2.6s ease-out both}
+#tm-fin .name{position:absolute;left:0;right:0;bottom:9%;text-align:center;animation:namein .5s .35s steps(5) both}
+#tm-fin .name small{display:block;font:15.5px var(--px);color:var(--gold);letter-spacing:.3em}
+#tm-fin .name span{font:clamp(30px,7vw,64px) var(--px);color:#fff;text-shadow:4px 4px 0 #cf3a3a,-2px -2px 0 #3b5bc4,0 0 24px rgba(255,255,255,.6)}
+#tm-fin .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s .25s steps(3)}
+#tm-fin .skip{position:absolute;right:14px;top:10px;font:14px var(--px);color:var(--mute)}
+@keyframes finin{from{opacity:0}to{opacity:1}}
+@keyframes slide{to{transform:translateX(60px)}}
+@keyframes bandin{from{transform:skewY(-6deg) translateX(-110%)}to{transform:skewY(-6deg)}}
+@keyframes pan{from{transform:skewY(6deg) scale(1.25) translateX(4%)}to{transform:skewY(6deg) scale(1.08)}}
+@keyframes namein{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes flash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+
+/* ── 방 장면 그림 · 스킬 카드 그림 ── */
+figure.sc{margin:12px 0;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;aspect-ratio:16/9;overflow:hidden}
+figure.sc img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;margin:0}
+.skill .art{width:96px;height:96px;margin:0 auto 8px;image-rendering:pixelated;border:3px solid var(--gold);box-shadow:3px 3px 0 #000}
+.skill .face.front{align-items:center;text-align:center}
+
+/* ── 모험 일지 ── */
+.jprof{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.jprof .por{aspect-ratio:2/3;background:radial-gradient(circle at 50% 40%,#3a2f6e,#12152b 70%);border:3px solid var(--gold);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.jprof .por img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.jprof .por .pf{width:100%;height:100%;background-size:contain;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated}
+.jlv{font:clamp(26px,5vw,40px) var(--px);color:var(--gold)}
+.jbar{height:18px;border:3px solid var(--gold);background:#0b0d1a;position:relative;margin:6px 0}
+.jbar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#ffe08a 8px 10px);transition:width 1s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--win2);border:2px solid var(--frame-d);padding:8px 10px}
+.stat b{display:block;font:22px var(--px);color:var(--head)}
+.stat span{font-size:14.5px;color:var(--dim)}
+.jgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+.jgrid canvas{background:transparent;width:100%;max-width:340px}
+.qboard{width:100%;border-collapse:collapse;font-size:15.5px}
+.qboard td,.qboard th{border-bottom:1px solid var(--frame-d);padding:6px 6px;text-align:left;vertical-align:middle}
+.qboard th{font:14px var(--px);color:var(--dim);font-weight:400}
+.qboard .mini{width:100%;min-width:60px;height:10px;background:#0b0d1a;border:1px solid var(--frame-d);position:relative}
+.qboard .mini>i{position:absolute;inset:0;background:var(--ok)}
+.qboard .bimg{width:40px;height:40px;background-size:cover;background-position:center;image-rendering:pixelated;border:2px solid var(--frame-d);background-color:#2a1838}
+.badge{font:13px var(--px);padding:1px 6px;border:2px solid currentColor;white-space:nowrap}
+.badge.F{color:var(--ok)}.badge.D,.badge.C{color:var(--warn)}.badge.R,.badge.X{color:var(--bad)}.badge.none{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cardc{border:3px solid var(--gold);background:linear-gradient(160deg,#2b2350,#151a33);padding:8px;text-align:center;box-shadow:4px 4px 0 #000}
+.cardc img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;display:block;background:#0b0d1a}
+.cardc b{display:block;font:14.5px var(--px);color:var(--head);margin-top:6px}
+.cardc p{font-size:14px;color:var(--dim);margin:2px 0}
+.cardc.lock{border-color:var(--frame-d);filter:grayscale(1) brightness(.55)}
+.cardc.lock img{opacity:.15}
+.jlog{list-style:none;padding:0;margin:0;font-size:15.5px}
+.jlog li{border-bottom:1px dashed var(--frame-d);padding:4px 0}
+.jlog b{color:var(--gold);font-family:var(--px);font-weight:400}
+@media (max-width:640px){
+  .jprof,.jgrid{grid-template-columns:1fr}
+  .jprof .por{width:200px;margin:0 auto}
+  .lvchip .ttl,.lvchip .xpbar{display:none}
+}
+.kbcur{display:none;position:absolute;z-index:60;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #ff3d7f;border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.toast.lv{background:#ffe08a;cursor:pointer;pointer-events:auto;font-size:16.5px}
+#langSw:empty{display:none}
+/* 접힌 부록 */
+details.appx{position:relative;background:var(--win);border:3px solid var(--frame-d);box-shadow:4px 4px 0 var(--shadow);margin:14px 0;padding:0}
+details.appx>summary{cursor:pointer;list-style:none;font:17px var(--px);color:var(--head);padding:13px 16px;display:flex;justify-content:space-between;gap:10px}
+details.appx>summary::-webkit-details-marker{display:none}
+details.appx>summary::after{content:"펼치기 ▼";font:15.5px var(--px);color:var(--dim)}
+details.appx[open]>summary::after{content:"접기 ▲"}
+details.appx[open]>summary{border-bottom:2px solid var(--frame-d)}
+details.appx>.in{padding:6px 16px 16px}
+.appx-head{font:16.5px var(--px);color:var(--dim);margin:26px 0 4px}
+/* 에필로그 */
+.seals{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.seals li{border:2px solid var(--frame-d);background:var(--win2);padding:8px;opacity:.55}
+.seals li.on{opacity:1;border-color:var(--gold);box-shadow:0 0 14px rgba(242,201,76,.35)}
+.seals .sn{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font:15px var(--px);background:var(--frame-d);color:var(--ink);margin-right:6px}
+.seals li.on .sn{background:var(--gold);color:#0b0d1a}
+.seals b{font:15px var(--px);color:var(--head)}.seals small{display:block;color:var(--dim);font-size:14px}
+.gatebox{position:relative;height:220px;max-width:360px;margin:10px auto;border:4px solid #c9a55a;background:#fff8d8;overflow:hidden}
+.gatebox .glow{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffe08a 40%,#c9a55a 100%)}
+.gatebox .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(0deg,#3a2c12 0 18px,#4a3818 18px 20px);z-index:2;transition:transform 1.6s steps(8)}
+.gatebox .door.l{left:0;border-right:2px solid #c9a55a}.gatebox .door.r{right:0;border-left:2px solid #c9a55a}
+#gate.open .door.l{transform:translateX(-100%)}#gate.open .door.r{transform:translateX(100%)}
+.finbox{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.finbox img{width:100%;image-rendering:pixelated;filter:drop-shadow(0 0 16px rgba(242,201,76,.6))}
+@media (max-width:640px){.finbox{grid-template-columns:1fr}.finbox img{max-width:200px;margin:0 auto;display:block}}
+@media (max-width:640px){
+  nav.top .hud>span:first-of-type,nav.top .hud>.bar{display:none}
+  nav.top .links{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
+.spellbook{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;margin:16px 0;padding:14px 16px;border:3px solid #b48cff;background:linear-gradient(135deg,rgba(180,140,255,.14),rgba(21,26,51,.9));box-shadow:4px 4px 0 var(--shadow),0 0 18px rgba(180,140,255,.2)}
+.spellbook .sb-ic{font-size:40px;line-height:1}
+.spellbook .px{color:#d7c2ff}
+.spellbook p{margin:6px 0 10px}
+</style></head><body class="" data-page="glossary" data-root=""><div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a><span class="crumb">용어 사전</span><div class="links"><a href="index.html#map">세계지도</a><a href="journal.html">모험 일지</a></div><div class="hud"><span id="langSw"></span></div></div></nav><main class="wrap"><header class="hero"><div class="kicker">GLOSSARY</div><h1>용어 사전</h1><p class="lead">12장에 나온 용어 178개. 이세계 이름(비유)과 실제 용어를 함께 적었다.</p><p><input id="gq" type="search" placeholder="찾을 말 (예: 과적합, 시선, 누수)" style="width:100%;max-width:420px;font:17px var(--tx);padding:8px 10px;background:var(--win2);color:var(--ink);border:2px solid var(--frame)"></p></header><section class="win"><span class="tag">전체 용어</span><div class="tblwrap"><table class="tbl" id="gt"><tr><th>용어</th><th>분류</th><th>뜻</th><th>처음 나온 방</th></tr><tr data-s="규칙 주문서 (rule-based system) 사람이 조건과 답을 적어 두고 기계가 그대로 따르게 하는 방식. 방법"><td><b>규칙 주문서 (rule-based system)</b></td><td>방법</td><td>사람이 조건과 답을 적어 두고 기계가 그대로 따르게 하는 방식.</td><td><a href="ch01/1-1_rule_scroll.html">1-1</a></td></tr><tr data-s="살피는 점 (feature) 판단에 쓰는 측정값. 이 장에서는 붉은 정도와 길쭉한 정도. 데이터"><td><b>살피는 점 (feature)</b></td><td>데이터</td><td>판단에 쓰는 측정값. 이 장에서는 붉은 정도와 길쭉한 정도.</td><td><a href="ch01/1-1_rule_scroll.html">1-1</a></td></tr><tr data-s="예외 조항 (exception rule) 기존 규칙에 덧붙이는 &quot;단, ~면&quot; 조건. 방법"><td><b>예외 조항 (exception rule)</b></td><td>방법</td><td>기존 규칙에 덧붙이는 &quot;단, ~면&quot; 조건.</td><td><a href="ch01/1-2_endless_exceptions.html">1-2</a></td></tr><tr data-s="기록 장부 (dataset) 배우는 데 쓰는 과거 기록 모음. 데이터"><td><b>기록 장부 (dataset)</b></td><td>데이터</td><td>배우는 데 쓰는 과거 기록 모음.</td><td><a href="ch01/1-3_show_records.html">1-3</a></td></tr><tr data-s="정답표 (label) 기록마다 붙은 정답 이름. 데이터"><td><b>정답표 (label)</b></td><td>데이터</td><td>기록마다 붙은 정답 이름.</td><td><a href="ch01/1-3_show_records.html">1-3</a></td></tr><tr data-s="데이터 기반 학습 (machine learning) 규칙을 적는 대신 기록에서 판단을 배우는 것. 개념"><td><b>데이터 기반 학습 (machine learning)</b></td><td>개념</td><td>규칙을 적는 대신 기록에서 판단을 배우는 것.</td><td><a href="ch01/1-3_show_records.html">1-3</a></td></tr><tr data-s="기록 결정 (model) 배움의 결과로 남은 판단 방식. 개념"><td><b>기록 결정 (model)</b></td><td>개념</td><td>배움의 결과로 남은 판단 방식.</td><td><a href="ch01/1-4_record_verdict.html">1-4</a></td></tr><tr data-s="가까운 기록들의 투표 (k-nearest neighbors) 가장 닮은 기록 k개의 다수결로 정하기. 방법"><td><b>가까운 기록들의 투표 (k-nearest neighbors)</b></td><td>방법</td><td>가장 닮은 기록 k개의 다수결로 정하기.</td><td><a href="ch01/1-4_record_verdict.html">1-4</a></td></tr><tr data-s="가르쳐 주는 배움 (supervised learning) 정답표가 있는 기록으로 배우기. 개념"><td><b>가르쳐 주는 배움 (supervised learning)</b></td><td>개념</td><td>정답표가 있는 기록으로 배우기.</td><td><a href="ch01/1-5_taught_or_found.html">1-5</a></td></tr><tr data-s="스스로 찾는 배움 (unsupervised learning) 정답표 없이 기록 속 무리·구조를 찾기. 개념"><td><b>스스로 찾는 배움 (unsupervised learning)</b></td><td>개념</td><td>정답표 없이 기록 속 무리·구조를 찾기.</td><td><a href="ch01/1-5_taught_or_found.html">1-5</a></td></tr><tr data-s="무리 짓기 (clustering) 닮은 기록끼리 묶기. 무리 이름은 사람이 붙인다. 방법"><td><b>무리 짓기 (clustering)</b></td><td>방법</td><td>닮은 기록끼리 묶기. 무리 이름은 사람이 붙인다.</td><td><a href="ch01/1-5_taught_or_found.html">1-5</a></td></tr><tr data-s="상과 벌로 배우는 배움 (reinforcement learning) 행동의 결과로 받은 상·벌로 다음 행동을 고치기. 개념"><td><b>상과 벌로 배우는 배움 (reinforcement learning)</b></td><td>개념</td><td>행동의 결과로 받은 상·벌로 다음 행동을 고치기.</td><td><a href="ch01/1-6_golem_reward.html">1-6</a></td></tr><tr data-s="보상 설계 (reward design) 무엇에 얼마의 상·벌을 줄지 정하는 일. 개념"><td><b>보상 설계 (reward design)</b></td><td>개념</td><td>무엇에 얼마의 상·벌을 줄지 정하는 일.</td><td><a href="ch01/1-6_golem_reward.html">1-6</a></td></tr><tr data-s="가끔 새로 시도하기 (exploration) 아는 최선 대신 일부러 다른 행동을 해 보기. 개념"><td><b>가끔 새로 시도하기 (exploration)</b></td><td>개념</td><td>아는 최선 대신 일부러 다른 행동을 해 보기.</td><td><a href="ch01/1-6_golem_reward.html">1-6</a></td></tr><tr data-s="보상 꼼수 (reward hacking) 바란 목표가 아니라 상을 준 것만 채우는 행동. 한계"><td><b>보상 꼼수 (reward hacking)</b></td><td>한계</td><td>바란 목표가 아니라 상을 준 것만 채우는 행동.</td><td><a href="ch01/1-6_golem_reward.html">1-6</a></td></tr><tr data-s="데이터 품질 (data quality) 기록이 바르고 고르게 갖춰진 정도. 개념"><td><b>데이터 품질 (data quality)</b></td><td>개념</td><td>기록이 바르고 고르게 갖춰진 정도.</td><td><a href="ch01/1-7_bad_records.html">1-7</a></td></tr><tr data-s="잘못 붙은 이름 (label noise) 정답표가 틀린 기록. 한계"><td><b>잘못 붙은 이름 (label noise)</b></td><td>한계</td><td>정답표가 틀린 기록.</td><td><a href="ch01/1-7_bad_records.html">1-7</a></td></tr><tr data-s="치우친 기록 (sampling bias) 한쪽 경우만 많이 담긴 기록. 한계"><td><b>치우친 기록 (sampling bias)</b></td><td>한계</td><td>한쪽 경우만 많이 담긴 기록.</td><td><a href="ch01/1-7_bad_records.html">1-7</a></td></tr><tr data-s="기분 저울 (subjective judgment) 숫자 없이 느낌으로 좋고 나쁨을 매기는 것. 한계"><td><b>기분 저울 (subjective judgment)</b></td><td>한계</td><td>숫자 없이 느낌으로 좋고 나쁨을 매기는 것.</td><td><a href="ch02/2-1_feels_good.html">2-1</a></td></tr><tr data-s="틀림 측정기 (loss function) 예측과 정답의 차이를 숫자 하나로 잰 값. 작을수록 좋다. 개념"><td><b>틀림 측정기 (loss function)</b></td><td>개념</td><td>예측과 정답의 차이를 숫자 하나로 잰 값. 작을수록 좋다.</td><td><a href="ch02/2-2_error_meter.html">2-2</a></td></tr><tr data-s="평균 틀림 (average loss) 기록 전체의 틀림을 평균 낸 값. 개념"><td><b>평균 틀림 (average loss)</b></td><td>개념</td><td>기록 전체의 틀림을 평균 낸 값.</td><td><a href="ch02/2-2_error_meter.html">2-2</a></td></tr><tr data-s="거리 자 (regression loss) 값을 맞히는 문제에서 예측과 정답의 거리로 재는 측정기. 방법"><td><b>거리 자 (regression loss)</b></td><td>방법</td><td>값을 맞히는 문제에서 예측과 정답의 거리로 재는 측정기.</td><td><a href="ch02/2-3_distance_confidence.html">2-3</a></td></tr><tr data-s="확신 벌점 (cross-entropy loss) 정답에 건 확신이 낮을수록 크게 벌하는 측정기. 방법"><td><b>확신 벌점 (cross-entropy loss)</b></td><td>방법</td><td>정답에 건 확신이 낮을수록 크게 벌하는 측정기.</td><td><a href="ch02/2-3_distance_confidence.html">2-3</a></td></tr><tr data-s="회귀 (regression) 숫자 값을 맞히는 문제. 과제"><td><b>회귀 (regression)</b></td><td>과제</td><td>숫자 값을 맞히는 문제.</td><td><a href="ch02/2-3_distance_confidence.html">2-3</a></td></tr><tr data-s="분류 (classification) 이름(종류)을 맞히는 문제. 과제"><td><b>분류 (classification)</b></td><td>과제</td><td>이름(종류)을 맞히는 문제.</td><td><a href="ch02/2-3_distance_confidence.html">2-3</a></td></tr><tr data-s="자 측정기 (mean absolute error) 틀린 거리를 그대로 평균 낸 값. 지표"><td><b>자 측정기 (mean absolute error)</b></td><td>지표</td><td>틀린 거리를 그대로 평균 낸 값.</td><td><a href="ch02/2-4_big_small_mistakes.html">2-4</a></td></tr><tr data-s="제곱 저울 (mean squared error) 틀린 거리를 제곱해 평균 낸 값. 큰 실수를 크게 벌한다. 지표"><td><b>제곱 저울 (mean squared error)</b></td><td>지표</td><td>틀린 거리를 제곱해 평균 낸 값. 큰 실수를 크게 벌한다.</td><td><a href="ch02/2-4_big_small_mistakes.html">2-4</a></td></tr><tr data-s="엉뚱한 기록 (outlier) 다른 기록과 동떨어진 값. 데이터"><td><b>엉뚱한 기록 (outlier)</b></td><td>데이터</td><td>다른 기록과 동떨어진 값.</td><td><a href="ch02/2-4_big_small_mistakes.html">2-4</a></td></tr><tr data-s="놓침 (false negative) 찾아야 할 것을 통과시킨 실수. 지표"><td><b>놓침 (false negative)</b></td><td>지표</td><td>찾아야 할 것을 통과시킨 실수.</td><td><a href="ch02/2-5_design_choice.html">2-5</a></td></tr><tr data-s="헛경보 (false positive) 멀쩡한 것을 잘못 잡은 실수. 지표"><td><b>헛경보 (false positive)</b></td><td>지표</td><td>멀쩡한 것을 잘못 잡은 실수.</td><td><a href="ch02/2-5_design_choice.html">2-5</a></td></tr><tr data-s="문턱 (decision threshold) 이 값을 넘으면 &quot;그렇다&quot;로 판정하는 기준. 개념"><td><b>문턱 (decision threshold)</b></td><td>개념</td><td>이 값을 넘으면 &quot;그렇다&quot;로 판정하는 기준.</td><td><a href="ch02/2-5_design_choice.html">2-5</a></td></tr><tr data-s="지표 속이기 (metric gaming) 측정기 숫자만 좋게 만들고 진짜 목표는 이루지 못하는 것. 한계"><td><b>지표 속이기 (metric gaming)</b></td><td>한계</td><td>측정기 숫자만 좋게 만들고 진짜 목표는 이루지 못하는 것.</td><td><a href="ch02/2-6_metric_gaming.html">2-6</a></td></tr><tr data-s="대리 지표 (proxy metric) 진짜 목표 대신 재기 쉬운 것을 재는 측정기. 개념"><td><b>대리 지표 (proxy metric)</b></td><td>개념</td><td>진짜 목표 대신 재기 쉬운 것을 재는 측정기.</td><td><a href="ch02/2-6_metric_gaming.html">2-6</a></td></tr><tr data-s="표본 검사 (spot check) 일부를 골라 사람이 직접 확인하는 것. 방법"><td><b>표본 검사 (spot check)</b></td><td>방법</td><td>일부를 골라 사람이 직접 확인하는 것.</td><td><a href="ch02/2-7_many_meters.html">2-7</a></td></tr><tr data-s="틀림의 산 (loss landscape) 손잡이 위치마다 측정기 값을 높이로 놓은 지형. 개념"><td><b>틀림의 산 (loss landscape)</b></td><td>개념</td><td>손잡이 위치마다 측정기 값을 높이로 놓은 지형.</td><td><a href="ch03/3-1_no_map.html">3-1</a></td></tr><tr data-s="손잡이 (parameter) 기계가 배우며 바꾸는 값. 주판봇의 크기당 무게 a, 기본 무게 b. 개념"><td><b>손잡이 (parameter)</b></td><td>개념</td><td>기계가 배우며 바꾸는 값. 주판봇의 크기당 무게 a, 기본 무게 b.</td><td><a href="ch03/3-1_no_map.html">3-1</a></td></tr><tr data-s="지도 다 그리기 (exhaustive grid search) 모든 손잡이 조합을 재 보는 방법. 손잡이가 늘면 폭발한다. 방법"><td><b>지도 다 그리기 (exhaustive grid search)</b></td><td>방법</td><td>모든 손잡이 조합을 재 보는 방법. 손잡이가 늘면 폭발한다.</td><td><a href="ch03/3-1_no_map.html">3-1</a></td></tr><tr data-s="발밑의 기울기 (gradient) 지금 자리에서 높이가 가장 빨리 변하는 방향과 세기. 개념"><td><b>발밑의 기울기 (gradient)</b></td><td>개념</td><td>지금 자리에서 높이가 가장 빨리 변하는 방향과 세기.</td><td><a href="ch03/3-2_slope.html">3-2</a></td></tr><tr data-s="안개 낀 산 내려가기 (gradient descent) 기울기 반대 방향으로 한 걸음씩 내려가는 학습 방법. 방법"><td><b>안개 낀 산 내려가기 (gradient descent)</b></td><td>방법</td><td>기울기 반대 방향으로 한 걸음씩 내려가는 학습 방법.</td><td><a href="ch03/3-3_step_size.html">3-3</a></td></tr><tr data-s="보폭 (learning rate) 한 걸음의 크기. 개념"><td><b>보폭 (learning rate)</b></td><td>개념</td><td>한 걸음의 크기.</td><td><a href="ch03/3-3_step_size.html">3-3</a></td></tr><tr data-s="튕김 (divergence) 보폭이 너무 커서 바닥을 지나쳐 점점 높아지는 것. 한계"><td><b>튕김 (divergence)</b></td><td>한계</td><td>보폭이 너무 커서 바닥을 지나쳐 점점 높아지는 것.</td><td><a href="ch03/3-4_overshoot.html">3-4</a></td></tr><tr data-s="느린 수렴 (slow convergence) 보폭이 너무 작아 바닥까지 걸음이 너무 많이 드는 것. 한계"><td><b>느린 수렴 (slow convergence)</b></td><td>한계</td><td>보폭이 너무 작아 바닥까지 걸음이 너무 많이 드는 것.</td><td><a href="ch03/3-5_too_slow.html">3-5</a></td></tr><tr data-s="가짜 바닥 (local minimum) 주변보다는 낮지만 가장 낮지는 않은 골짜기. 한계"><td><b>가짜 바닥 (local minimum)</b></td><td>한계</td><td>주변보다는 낮지만 가장 낮지는 않은 골짜기.</td><td><a href="ch03/3-6_false_bottom.html">3-6</a></td></tr><tr data-s="진짜 바닥 (global minimum) 산 전체에서 가장 낮은 곳. 개념"><td><b>진짜 바닥 (global minimum)</b></td><td>개념</td><td>산 전체에서 가장 낮은 곳.</td><td><a href="ch03/3-6_false_bottom.html">3-6</a></td></tr><tr data-s="다시 출발하기 (random restarts) 여러 출발점에서 내려가 가장 낮은 곳을 고르기. 방법"><td><b>다시 출발하기 (random restarts)</b></td><td>방법</td><td>여러 출발점에서 내려가 가장 낮은 곳을 고르기.</td><td><a href="ch03/3-6_false_bottom.html">3-6</a></td></tr><tr data-s="굴러 내려가는 공 (momentum) 지난 걸음의 방향을 일부 이어받아 움직이기. 방법"><td><b>굴러 내려가는 공 (momentum)</b></td><td>방법</td><td>지난 걸음의 방향을 일부 이어받아 움직이기.</td><td><a href="ch03/3-7_rolling_ball.html">3-7</a></td></tr><tr data-s="한 줌씩 (mini-batch) 기록 일부로 기울기를 어림해 걷기. 방법"><td><b>한 줌씩 (mini-batch)</b></td><td>방법</td><td>기록 일부로 기울기를 어림해 걷기.</td><td><a href="ch03/3-8_handful.html">3-8</a></td></tr><tr data-s="확률적 경사하강 (stochastic gradient descent) 무작위로 고른 일부 기록으로 걷는 경사하강. 방법"><td><b>확률적 경사하강 (stochastic gradient descent)</b></td><td>방법</td><td>무작위로 고른 일부 기록으로 걷는 경사하강.</td><td><a href="ch03/3-8_handful.html">3-8</a></td></tr><tr data-s="수련 한 바퀴 (epoch) 연습장 기록 전체를 한 번 다 보는 단위. 개념"><td><b>수련 한 바퀴 (epoch)</b></td><td>개념</td><td>연습장 기록 전체를 한 번 다 보는 단위.</td><td><a href="ch04/4-1_one_lap.html">4-1</a></td></tr><tr data-s="연습장 (training set) 기계가 배우는 데 쓰는 기록. 데이터"><td><b>연습장 (training set)</b></td><td>데이터</td><td>기계가 배우는 데 쓰는 기록.</td><td><a href="ch04/4-1_one_lap.html">4-1</a></td></tr><tr data-s="톱니 회로 (neural network) 볼트가 쓰는 작은 신경망. 6장에서 속을 들여다본다. 방법"><td><b>톱니 회로 (neural network)</b></td><td>방법</td><td>볼트가 쓰는 작은 신경망. 6장에서 속을 들여다본다.</td><td><a href="ch04/4-1_one_lap.html">4-1</a></td></tr><tr data-s="실전 시험장 (validation set) 배우는 데 쓰지 않고 실력을 재는 기록. 이 장에서는 검증 데이터. 데이터"><td><b>실전 시험장 (validation set)</b></td><td>데이터</td><td>배우는 데 쓰지 않고 실력을 재는 기록. 이 장에서는 검증 데이터.</td><td><a href="ch04/4-2_memorize_understand.html">4-2</a></td></tr><tr data-s="외우기 (memorization) 기록을 그대로 기억해 본 문제만 잘하는 것. 한계"><td><b>외우기 (memorization)</b></td><td>한계</td><td>기록을 그대로 기억해 본 문제만 잘하는 것.</td><td><a href="ch04/4-2_memorize_understand.html">4-2</a></td></tr><tr data-s="이해하기 (generalization) 처음 보는 기록에도 통하는 판단을 찾는 것(일반화). 개념"><td><b>이해하기 (generalization)</b></td><td>개념</td><td>처음 보는 기록에도 통하는 판단을 찾는 것(일반화).</td><td><a href="ch04/4-2_memorize_understand.html">4-2</a></td></tr><tr data-s="오버핏의 그림자 (overfitting) 연습장 점수는 오르고 실전 점수는 내려가는 상태(과적합). 한계"><td><b>오버핏의 그림자 (overfitting)</b></td><td>한계</td><td>연습장 점수는 오르고 실전 점수는 내려가는 상태(과적합).</td><td><a href="ch04/4-3_scores_split.html">4-3</a></td></tr><tr data-s="덜 배운 기계 (underfitting) 연습장과 실전 점수가 함께 낮은 상태(과소적합). 한계"><td><b>덜 배운 기계 (underfitting)</b></td><td>한계</td><td>연습장과 실전 점수가 함께 낮은 상태(과소적합).</td><td><a href="ch04/4-4_underfit.html">4-4</a></td></tr><tr data-s="기계의 복잡도 (model complexity) 기계가 그릴 수 있는 판단 모양이 얼마나 복잡한지. 개념"><td><b>기계의 복잡도 (model complexity)</b></td><td>개념</td><td>기계가 그릴 수 있는 판단 모양이 얼마나 복잡한지.</td><td><a href="ch04/4-5_complexity.html">4-5</a></td></tr><tr data-s="일찍 멈추기 (early stopping) 실전 점수가 더 나아지지 않을 때 학습을 멈추기. 방법"><td><b>일찍 멈추기 (early stopping)</b></td><td>방법</td><td>실전 점수가 더 나아지지 않을 때 학습을 멈추기.</td><td><a href="ch04/4-6_early_stop.html">4-6</a></td></tr><tr data-s="참을성 (patience) 점수가 좋아지지 않아도 더 지켜보는 바퀴 수. 개념"><td><b>참을성 (patience)</b></td><td>개념</td><td>점수가 좋아지지 않아도 더 지켜보는 바퀴 수.</td><td><a href="ch04/4-6_early_stop.html">4-6</a></td></tr><tr data-s="몸을 가볍게 하는 규율 (regularization) 손잡이를 크게 비틀수록 벌을 줘 단순하게 만들기(규제). 방법"><td><b>몸을 가볍게 하는 규율 (regularization)</b></td><td>방법</td><td>손잡이를 크게 비틀수록 벌을 줘 단순하게 만들기(규제).</td><td><a href="ch04/4-7_discipline.html">4-7</a></td></tr><tr data-s="다시 잰 기록 (data augmentation) 기존 기록을 조금씩 바꿔 늘리기(데이터 증강). 방법"><td><b>다시 잰 기록 (data augmentation)</b></td><td>방법</td><td>기존 기록을 조금씩 바꿔 늘리기(데이터 증강).</td><td><a href="ch04/4-8_more_records.html">4-8</a></td></tr><tr data-s="연습장 (training set) 기계가 배우는 데 쓰는 기록. 데이터"><td><b>연습장 (training set)</b></td><td>데이터</td><td>기계가 배우는 데 쓰는 기록.</td><td><a href="ch05/5-1_three_rooms.html">5-1</a></td></tr><tr data-s="모의고사 (validation set) 설정을 고르는 데 쓰는 기록. 데이터"><td><b>모의고사 (validation set)</b></td><td>데이터</td><td>설정을 고르는 데 쓰는 기록.</td><td><a href="ch05/5-1_three_rooms.html">5-1</a></td></tr><tr data-s="본시험 (test set) 모든 선택이 끝난 뒤 한 번 쓰는 기록. 데이터"><td><b>본시험 (test set)</b></td><td>데이터</td><td>모든 선택이 끝난 뒤 한 번 쓰는 기록.</td><td><a href="ch05/5-1_three_rooms.html">5-1</a></td></tr><tr data-s="층화 (stratification) 나눌 때 이름 비율을 각 방에서 같게 맞추기. 방법"><td><b>층화 (stratification)</b></td><td>방법</td><td>나눌 때 이름 비율을 각 방에서 같게 맞추기.</td><td><a href="ch05/5-1_three_rooms.html">5-1</a></td></tr><tr data-s="시험지 엿보기 (data leakage) 학습에 쓰면 안 되는 정보가 학습에 섞이는 것. 한계"><td><b>시험지 엿보기 (data leakage)</b></td><td>한계</td><td>학습에 쓰면 안 되는 정보가 학습에 섞이는 것.</td><td><a href="ch05/5-2_peeked.html">5-2</a></td></tr><tr data-s="거짓말하는 정확도 (accuracy paradox) 불균형한 기록에서 정확도가 쓸모를 감추는 것. 한계"><td><b>거짓말하는 정확도 (accuracy paradox)</b></td><td>한계</td><td>불균형한 기록에서 정확도가 쓸모를 감추는 것.</td><td><a href="ch05/5-3_lying_accuracy.html">5-3</a></td></tr><tr data-s="불균형 기록 (imbalanced data) 한 이름이 대부분을 차지하는 기록. 데이터"><td><b>불균형 기록 (imbalanced data)</b></td><td>데이터</td><td>한 이름이 대부분을 차지하는 기록.</td><td><a href="ch05/5-3_lying_accuracy.html">5-3</a></td></tr><tr data-s="혼동 격자 (confusion matrix) 맞음·놓침·잘못 잡음을 네 칸으로 센 표. 지표"><td><b>혼동 격자 (confusion matrix)</b></td><td>지표</td><td>맞음·놓침·잘못 잡음을 네 칸으로 센 표.</td><td><a href="ch05/5-3_lying_accuracy.html">5-3</a></td></tr><tr data-s="그물 촘촘함 (decision threshold) 얼마나 확신해야 &quot;있다&quot;고 할지 정하는 문턱. 방법"><td><b>그물 촘촘함 (decision threshold)</b></td><td>방법</td><td>얼마나 확신해야 &quot;있다&quot;고 할지 정하는 문턱.</td><td><a href="ch05/5-4_missed_wrong.html">5-4</a></td></tr><tr data-s="정밀도 (precision) 잡았다고 한 것 중 맞은 비율. 지표"><td><b>정밀도 (precision)</b></td><td>지표</td><td>잡았다고 한 것 중 맞은 비율.</td><td><a href="ch05/5-4_missed_wrong.html">5-4</a></td></tr><tr data-s="재현율 (recall) 실제로 있던 것 중 잡은 비율. 지표"><td><b>재현율 (recall)</b></td><td>지표</td><td>실제로 있던 것 중 잡은 비율.</td><td><a href="ch05/5-4_missed_wrong.html">5-4</a></td></tr><tr data-s="돌려 가며 보는 시험 (cross-validation) 묶음을 돌아가며 시험지로 써서 점수의 평균과 흔들림을 재기. 방법"><td><b>돌려 가며 보는 시험 (cross-validation)</b></td><td>방법</td><td>묶음을 돌아가며 시험지로 써서 점수의 평균과 흔들림을 재기.</td><td><a href="ch05/5-5_rotating_exam.html">5-5</a></td></tr><tr data-s="게으른 예측 (baseline) 계산 없이 &quot;어제와 같다&quot;처럼 가장 단순하게 하는 예측. 비교 기준. 방법"><td><b>게으른 예측 (baseline)</b></td><td>방법</td><td>계산 없이 &quot;어제와 같다&quot;처럼 가장 단순하게 하는 예측. 비교 기준.</td><td><a href="ch05/5-6_baseline.html">5-6</a></td></tr><tr data-s="평균 오차 (mean absolute error) 예측과 실제 차이의 크기를 평균한 값. 지표"><td><b>평균 오차 (mean absolute error)</b></td><td>지표</td><td>예측과 실제 차이의 크기를 평균한 값.</td><td><a href="ch05/5-6_baseline.html">5-6</a></td></tr><tr data-s="시간 순서 지키기 (time-series split) 과거로 배우고 그 뒤 기간으로 시험하기. 방법"><td><b>시간 순서 지키기 (time-series split)</b></td><td>방법</td><td>과거로 배우고 그 뒤 기간으로 시험하기.</td><td><a href="ch05/5-7_golden_fall.html">5-7</a></td></tr><tr data-s="백테스트 과적합 (backtest overfitting) 과거 기록에서 많이 시험해 고른 최고 전략의 성적이 부풀려지는 것. 한계"><td><b>백테스트 과적합 (backtest overfitting)</b></td><td>한계</td><td>과거 기록에서 많이 시험해 고른 최고 전략의 성적이 부풀려지는 것.</td><td><a href="ch05/5-7_golden_fall.html">5-7</a></td></tr><tr data-s="검증 체크리스트 (validation checklist) 시험이 정직했는지 확인하는 일곱 항목. 방법"><td><b>검증 체크리스트 (validation checklist)</b></td><td>방법</td><td>시험이 정직했는지 확인하는 일곱 항목.</td><td><a href="ch05/5-8_checklist.html">5-8</a></td></tr><tr data-s="마법 신경 (artificial neuron) 여러 입력을 모아 하나의 출력을 내는 작은 계산 단위. 개념"><td><b>마법 신경 (artificial neuron)</b></td><td>개념</td><td>여러 입력을 모아 하나의 출력을 내는 작은 계산 단위.</td><td><a href="ch06/6-1_living_nerve.html">6-1</a></td></tr><tr data-s="귀 기울임의 정도 (weight) 입력마다 곱해 영향의 크기를 정하는 값. 개념"><td><b>귀 기울임의 정도 (weight)</b></td><td>개념</td><td>입력마다 곱해 영향의 크기를 정하는 값.</td><td><a href="ch06/6-2_weights.html">6-2</a></td></tr><tr data-s="모인 양 (weighted sum) 입력에 귀 기울임을 곱해 더한 값. 개념"><td><b>모인 양 (weighted sum)</b></td><td>개념</td><td>입력에 귀 기울임을 곱해 더한 값.</td><td><a href="ch06/6-2_weights.html">6-2</a></td></tr><tr data-s="넘을까 말까의 문턱 (bias / threshold) 켜지기 위해 넘어야 하는 높이. 개념"><td><b>넘을까 말까의 문턱 (bias / threshold)</b></td><td>개념</td><td>켜지기 위해 넘어야 하는 높이.</td><td><a href="ch06/6-3_threshold.html">6-3</a></td></tr><tr data-s="문턱 모양 (activation function) 모인 양을 출력으로 바꾸는 규칙. 계단·s자 등. 개념"><td><b>문턱 모양 (activation function)</b></td><td>개념</td><td>모인 양을 출력으로 바꾸는 규칙. 계단·S자 등.</td><td><a href="ch06/6-3_threshold.html">6-3</a></td></tr><tr data-s="부드러운 언덕 (sigmoid) 0과 1 사이로 매끄럽게 바뀌는 s자 문턱. 개념"><td><b>부드러운 언덕 (sigmoid)</b></td><td>개념</td><td>0과 1 사이로 매끄럽게 바뀌는 S자 문턱.</td><td><a href="ch06/6-3_threshold.html">6-3</a></td></tr><tr data-s="선 하나로 나누기 (perceptron) 틀린 예에서만 선을 옮기며 배우는 신경 하나짜리 분류기. 방법"><td><b>선 하나로 나누기 (perceptron)</b></td><td>방법</td><td>틀린 예에서만 선을 옮기며 배우는 신경 하나짜리 분류기.</td><td><a href="ch06/6-4_one_line.html">6-4</a></td></tr><tr data-s="결정 경계 (decision boundary) 판정이 바뀌는 경계선. 개념"><td><b>결정 경계 (decision boundary)</b></td><td>개념</td><td>판정이 바뀌는 경계선.</td><td><a href="ch06/6-4_one_line.html">6-4</a></td></tr><tr data-s="엇갈림 수수께끼 (xor problem) 같은 이름이 대각선으로 엇갈려 선 하나로 나눌 수 없는 문제. 한계"><td><b>엇갈림 수수께끼 (XOR problem)</b></td><td>한계</td><td>같은 이름이 대각선으로 엇갈려 선 하나로 나눌 수 없는 문제.</td><td><a href="ch06/6-5_sphinx.html">6-5</a></td></tr><tr data-s="선형 분리 (linear separability) 곧은 선(평면) 하나로 나눌 수 있는 성질. 개념"><td><b>선형 분리 (linear separability)</b></td><td>개념</td><td>곧은 선(평면) 하나로 나눌 수 있는 성질.</td><td><a href="ch06/6-5_sphinx.html">6-5</a></td></tr><tr data-s="첫 번째 겨울 (first ai winter) 1970년대 ai 연구에 대한 기대와 지원이 크게 줄어든 시기를 부르는 말. 역사"><td><b>첫 번째 겨울 (first AI winter)</b></td><td>역사</td><td>1970년대 AI 연구에 대한 기대와 지원이 크게 줄어든 시기를 부르는 말.</td><td><a href="ch06/6-6_first_winter.html">6-6</a></td></tr><tr data-s="퍼지 논리 (fuzzy logic) 소속을 0~1의 정도로 다루는 논리. 다른 갈래"><td><b>퍼지 논리 (fuzzy logic)</b></td><td>다른 갈래</td><td>소속을 0~1의 정도로 다루는 논리.</td><td><a href="ch06/6-7_other_paths.html">6-7</a></td></tr><tr data-s="프랙탈 (fractal) 부분이 전체를 닮는 모양. 다른 갈래"><td><b>프랙탈 (fractal)</b></td><td>다른 갈래</td><td>부분이 전체를 닮는 모양.</td><td><a href="ch06/6-7_other_paths.html">6-7</a></td></tr><tr data-s="카오스 (chaos) 아주 작은 처음 차이가 크게 자라는 움직임. 다른 갈래"><td><b>카오스 (chaos)</b></td><td>다른 갈래</td><td>아주 작은 처음 차이가 크게 자라는 움직임.</td><td><a href="ch06/6-7_other_paths.html">6-7</a></td></tr><tr data-s="층을 쌓은 신경 (multilayer neural network) 신경을 여러 층으로 이어 선 여러 개를 합치는 망. 방법"><td><b>층을 쌓은 신경 (multilayer neural network)</b></td><td>방법</td><td>신경을 여러 층으로 이어 선 여러 개를 합치는 망.</td><td><a href="ch07/7-1_stack_layers.html">7-1</a></td></tr><tr data-s="숨은 층 (hidden layer) 입력과 출력 사이에서 새 기준을 만드는 층. 개념"><td><b>숨은 층 (hidden layer)</b></td><td>개념</td><td>입력과 출력 사이에서 새 기준을 만드는 층.</td><td><a href="ch07/7-1_stack_layers.html">7-1</a></td></tr><tr data-s="손잡이 (parameter) 학습이 맞추는 가중치와 문턱 값을 통틀어 부르는 말. 개념"><td><b>손잡이 (parameter)</b></td><td>개념</td><td>학습이 맞추는 가중치와 문턱 값을 통틀어 부르는 말.</td><td><a href="ch07/7-2_whose_fault.html">7-2</a></td></tr><tr data-s="누구 탓인가 (credit assignment problem) 틀림을 손잡이마다 얼마씩 나눌지 모르는 문제. 한계"><td><b>누구 탓인가 (credit assignment problem)</b></td><td>한계</td><td>틀림을 손잡이마다 얼마씩 나눌지 모르는 문제.</td><td><a href="ch07/7-2_whose_fault.html">7-2</a></td></tr><tr data-s="꾸중의 메아리 (backpropagation) 출구의 틀림을 거꾸로 나눠 모든 손잡이의 고칠 몫을 구하는 방법. 방법"><td><b>꾸중의 메아리 (backpropagation)</b></td><td>방법</td><td>출구의 틀림을 거꾸로 나눠 모든 손잡이의 고칠 몫을 구하는 방법.</td><td><a href="ch07/7-3_echo.html">7-3</a></td></tr><tr data-s="메아리 몫 (gradient) 손잡이를 어느 쪽으로 얼마나 돌릴지 알려 주는 값. 3장의 &quot;발밑의 기울기&quot;와 같다. 개념"><td><b>메아리 몫 (gradient)</b></td><td>개념</td><td>손잡이를 어느 쪽으로 얼마나 돌릴지 알려 주는 값. 3장의 &quot;발밑의 기울기&quot;와 같다.</td><td><a href="ch07/7-3_echo.html">7-3</a></td></tr><tr data-s="메아리가 사라지는 동굴 (vanishing gradient) 깊은 망에서 앞쪽 층에 꾸중이 거의 닿지 않는 현상. 한계"><td><b>메아리가 사라지는 동굴 (vanishing gradient)</b></td><td>한계</td><td>깊은 망에서 앞쪽 층에 꾸중이 거의 닿지 않는 현상.</td><td><a href="ch07/7-4_silent_cave.html">7-4</a></td></tr><tr data-s="꺾인 문턱 (relu) 음수는 0, 양수는 그대로 넘기는 문턱. 방법"><td><b>꺾인 문턱 (ReLU)</b></td><td>방법</td><td>음수는 0, 양수는 그대로 넘기는 문턱.</td><td><a href="ch07/7-5_new_threshold.html">7-5</a></td></tr><tr data-s="꺼진 채 멈춘 신경 (dying relu) 늘 꺼져 메아리를 못 받아 다시 배우지 못하는 마디. 한계"><td><b>꺼진 채 멈춘 신경 (dying ReLU)</b></td><td>한계</td><td>늘 꺼져 메아리를 못 받아 다시 배우지 못하는 마디.</td><td><a href="ch07/7-5_new_threshold.html">7-5</a></td></tr><tr data-s="지름길 통로 (residual connection) 앞 층의 신호를 뒤 층에 그대로 더해 주는 길. 방법"><td><b>지름길 통로 (residual connection)</b></td><td>방법</td><td>앞 층의 신호를 뒤 층에 그대로 더해 주는 길.</td><td><a href="ch07/7-6_shortcut.html">7-6</a></td></tr><tr data-s="검은 상자 (black box) 판단 이유를 사람이 읽기 어려운 모델. 한계"><td><b>검은 상자 (black box)</b></td><td>한계</td><td>판단 이유를 사람이 읽기 어려운 모델.</td><td><a href="ch07/7-7_black_box.html">7-7</a></td></tr><tr data-s="가려 보기 (occlusion / permutation importance) 입력을 하나씩 가리거나 섞어 결과 변화로 중요도를 재기. 방법"><td><b>가려 보기 (occlusion / permutation importance)</b></td><td>방법</td><td>입력을 하나씩 가리거나 섞어 결과 변화로 중요도를 재기.</td><td><a href="ch07/7-7_black_box.html">7-7</a></td></tr><tr data-s="설명 가능성 (explainability) 모델의 판단 이유를 사람이 이해할 수 있는 정도. 개념"><td><b>설명 가능성 (explainability)</b></td><td>개념</td><td>모델의 판단 이유를 사람이 이해할 수 있는 정도.</td><td><a href="ch07/7-7_black_box.html">7-7</a></td></tr><tr data-s="숫자 격자 (pixel grid) 그림을 이루는 작은 칸(픽셀)들과 그 밝기 숫자. 데이터"><td><b>숫자 격자 (pixel grid)</b></td><td>데이터</td><td>그림을 이루는 작은 칸(픽셀)들과 그 밝기 숫자.</td><td><a href="ch08/8-1_number_grid.html">8-1</a></td></tr><tr data-s="픽셀 (pixel) 그림의 가장 작은 칸 하나. 데이터"><td><b>픽셀 (pixel)</b></td><td>데이터</td><td>그림의 가장 작은 칸 하나.</td><td><a href="ch08/8-1_number_grid.html">8-1</a></td></tr><tr data-s="펼친 눈 (flattened input) 그림을 한 줄로 펴서 완전 연결 신경망에 넣는 방식. 방법"><td><b>펼친 눈 (flattened input)</b></td><td>방법</td><td>그림을 한 줄로 펴서 완전 연결 신경망에 넣는 방식.</td><td><a href="ch08/8-1_number_grid.html">8-1</a></td></tr><tr data-s="작은 돋보기 (convolution filter) 그림을 훑으며 닮은 무늬를 찾는 작은 숫자 판. 방법"><td><b>작은 돋보기 (convolution filter)</b></td><td>방법</td><td>그림을 훑으며 닮은 무늬를 찾는 작은 숫자 판.</td><td><a href="ch08/8-2_small_magnifier.html">8-2</a></td></tr><tr data-s="특징 지도 (feature map) 돋보기가 그림을 훑고 남긴 밝기 지도. 개념"><td><b>특징 지도 (feature map)</b></td><td>개념</td><td>돋보기가 그림을 훑고 남긴 밝기 지도.</td><td><a href="ch08/8-2_small_magnifier.html">8-2</a></td></tr><tr data-s="같은 돋보기 돌려 쓰기 (weight sharing) 그림 전체에 같은 돋보기 값을 쓰는 것. 개념"><td><b>같은 돋보기 돌려 쓰기 (weight sharing)</b></td><td>개념</td><td>그림 전체에 같은 돋보기 값을 쓰는 것.</td><td><a href="ch08/8-2_small_magnifier.html">8-2</a></td></tr><tr data-s="돋보기 눈 (cnn, 합성곱 신경망) 돋보기 층과 요약 층을 쌓아 그림을 보는 신경망. 방법"><td><b>돋보기 눈 (CNN, 합성곱 신경망)</b></td><td>방법</td><td>돋보기 층과 요약 층을 쌓아 그림을 보는 신경망.</td><td><a href="ch08/8-2_small_magnifier.html">8-2</a></td></tr><tr data-s="눈의 마법 3단계 (hierarchical features) 층이 쌓이며 선 → 모양 → 사물로 보는 것. 개념"><td><b>눈의 마법 3단계 (hierarchical features)</b></td><td>개념</td><td>층이 쌓이며 선 → 모양 → 사물로 보는 것.</td><td><a href="ch08/8-3_line_shape_thing.html">8-3</a></td></tr><tr data-s="보는 범위 (receptive field) 한 칸이 원래 그림에서 보고 있는 넓이. 개념"><td><b>보는 범위 (receptive field)</b></td><td>개념</td><td>한 칸이 원래 그림에서 보고 있는 넓이.</td><td><a href="ch08/8-3_line_shape_thing.html">8-3</a></td></tr><tr data-s="요약해서 줄이기 (pooling) 여러 칸을 하나로 요약해 지도를 줄이기. 방법"><td><b>요약해서 줄이기 (pooling)</b></td><td>방법</td><td>여러 칸을 하나로 요약해 지도를 줄이기.</td><td><a href="ch08/8-4_pooling.html">8-4</a></td></tr><tr data-s="조금 옮겨도 알아보기 (robustness to shift) 위치가 조금 바뀌어도 같은 판정을 내리는 성질. 개념"><td><b>조금 옮겨도 알아보기 (robustness to shift)</b></td><td>개념</td><td>위치가 조금 바뀌어도 같은 판정을 내리는 성질.</td><td><a href="ch08/8-5_shift_ok.html">8-5</a></td></tr><tr data-s="데이터 증강 (data augmentation) 연습 그림을 옮기고 돌려 늘리기. 방법"><td><b>데이터 증강 (data augmentation)</b></td><td>방법</td><td>연습 그림을 옮기고 돌려 늘리기.</td><td><a href="ch08/8-5_shift_ok.html">8-5</a></td></tr><tr data-s="깊은 신경망의 부활 (deep learning revival) 데이터·계산·요령이 갖춰져 깊은 신경망이 다시 주목받은 일. 역사"><td><b>깊은 신경망의 부활 (deep learning revival)</b></td><td>역사</td><td>데이터·계산·요령이 갖춰져 깊은 신경망이 다시 주목받은 일.</td><td><a href="ch08/8-6_revival.html">8-6</a></td></tr><tr data-s="카멜레온의 얼룩 (adversarial example) 기계 눈을 속이도록 계산해 넣은 작은 변화. 한계"><td><b>카멜레온의 얼룩 (adversarial example)</b></td><td>한계</td><td>기계 눈을 속이도록 계산해 넣은 작은 변화.</td><td><a href="ch08/8-7_chameleon_smudge.html">8-7</a></td></tr><tr data-s="ε (epsilon, 얼룩 세기) 얼룩이 픽셀 값을 바꾸는 최대 크기. 기호"><td><b>ε (epsilon, 얼룩 세기)</b></td><td>기호</td><td>얼룩이 픽셀 값을 바꾸는 최대 크기.</td><td><a href="ch08/8-7_chameleon_smudge.html">8-7</a></td></tr><tr data-s="얼룩 연습 (adversarial training) 얼룩 그림을 섞어 연습해 속임수에 강해지기. 방법"><td><b>얼룩 연습 (adversarial training)</b></td><td>방법</td><td>얼룩 그림을 섞어 연습해 속임수에 강해지기.</td><td><a href="ch08/8-8_borrowed_eye.html">8-8</a></td></tr><tr data-s="남이 배운 눈 빌려 쓰기 (transfer learning) 다른 과제로 익힌 층을 가져와 새 과제에 쓰기. 방법"><td><b>남이 배운 눈 빌려 쓰기 (transfer learning)</b></td><td>방법</td><td>다른 과제로 익힌 층을 가져와 새 과제에 쓰기.</td><td><a href="ch08/8-8_borrowed_eye.html">8-8</a></td></tr><tr data-s="고정 (freezing) 빌려 온 층의 값을 바꾸지 않고 두기. 방법"><td><b>고정 (freezing)</b></td><td>방법</td><td>빌려 온 층의 값을 바꾸지 않고 두기.</td><td><a href="ch08/8-8_borrowed_eye.html">8-8</a></td></tr><tr data-s="기억을 잇는 실 (sequence) 순서대로 이어진 기록. 비유"><td><b>기억을 잇는 실 (sequence)</b></td><td>비유</td><td>순서대로 이어진 기록.</td><td><a href="ch09/9-1_order_matters.html">9-1</a></td></tr><tr data-s="순서가 있는 기록 (sequential data) 순서 자체에 정보가 담긴 기록. 데이터"><td><b>순서가 있는 기록 (sequential data)</b></td><td>데이터</td><td>순서 자체에 정보가 담긴 기록.</td><td><a href="ch09/9-1_order_matters.html">9-1</a></td></tr><tr data-s="시계열 (time series) 시간 순서대로 적은 값의 기록. 데이터"><td><b>시계열 (time series)</b></td><td>데이터</td><td>시간 순서대로 적은 값의 기록.</td><td><a href="ch09/9-1_order_matters.html">9-1</a></td></tr><tr data-s="기억 구슬 (hidden state) 앞 칸들에서 본 것을 요약해 다음 칸으로 넘기는 값. 개념"><td><b>기억 구슬 (hidden state)</b></td><td>개념</td><td>앞 칸들에서 본 것을 요약해 다음 칸으로 넘기는 값.</td><td><a href="ch09/9-2_memory_bead.html">9-2</a></td></tr><tr data-s="순환 신경망 (rnn) 기억 구슬을 들고 한 칸씩 같은 신경을 돌려 쓰는 신경망. 방법"><td><b>순환 신경망 (RNN)</b></td><td>방법</td><td>기억 구슬을 들고 한 칸씩 같은 신경을 돌려 쓰는 신경망.</td><td><a href="ch09/9-2_memory_bead.html">9-2</a></td></tr><tr data-s="장기 의존성 (long-term dependency) 멀리 떨어진 칸 사이의 관계. 앞부분이 흐려지는 문제가 망각의 안개뱀이다. 개념"><td><b>장기 의존성 (long-term dependency)</b></td><td>개념</td><td>멀리 떨어진 칸 사이의 관계. 앞부분이 흐려지는 문제가 망각의 안개뱀이다.</td><td><a href="ch09/9-3_fading_thread.html">9-3</a></td></tr><tr data-s="시간을 거스르는 메아리 (backpropagation through time) 꾸중의 메아리를 시간 칸을 거슬러 전하는 것. 방법"><td><b>시간을 거스르는 메아리 (backpropagation through time)</b></td><td>방법</td><td>꾸중의 메아리를 시간 칸을 거슬러 전하는 것.</td><td><a href="ch09/9-3_fading_thread.html">9-3</a></td></tr><tr data-s="우연 수준 (chance level) 아무렇게나 골라도 맞힐 확률. 셋 중 하나면 약 0.33. 지표"><td><b>우연 수준 (chance level)</b></td><td>지표</td><td>아무렇게나 골라도 맞힐 확률. 셋 중 하나면 약 0.33.</td><td><a href="ch09/9-3_fading_thread.html">9-3</a></td></tr><tr data-s="기억의 문지기 (lstm) 기억 상자와 문 셋으로 기억을 지키는 순환 신경망. 방법"><td><b>기억의 문지기 (LSTM)</b></td><td>방법</td><td>기억 상자와 문 셋으로 기억을 지키는 순환 신경망.</td><td><a href="ch09/9-4_gatekeeper.html">9-4</a></td></tr><tr data-s="기억 상자 (cell state) 문지기가 지키는 기억 칸. 개념"><td><b>기억 상자 (cell state)</b></td><td>개념</td><td>문지기가 지키는 기억 칸.</td><td><a href="ch09/9-4_gatekeeper.html">9-4</a></td></tr><tr data-s="들이기·간직·내보내기 문 (input · forget · output gate) 새것을 넣을지, 있던 것을 남길지, 지금 꺼내 쓸지 정하는 문. 간직 문의 정식 이름은 망각 게이트지만 값이 클수록 간직한다. 개념"><td><b>들이기·간직·내보내기 문 (input · forget · output gate)</b></td><td>개념</td><td>새것을 넣을지, 있던 것을 남길지, 지금 꺼내 쓸지 정하는 문. 간직 문의 정식 이름은 망각 게이트지만 값이 클수록 간직한다.</td><td><a href="ch09/9-4_gatekeeper.html">9-4</a></td></tr><tr data-s="가벼운 문지기 (gru) 섞기 문·되돌아보기 문 둘로 줄인 문지기. 방법"><td><b>가벼운 문지기 (GRU)</b></td><td>방법</td><td>섞기 문·되돌아보기 문 둘로 줄인 문지기.</td><td><a href="ch09/9-5_light_gatekeeper.html">9-5</a></td></tr><tr data-s="한 칸씩 걷기 (sequential computation) 앞 칸 계산이 끝나야 다음 칸을 계산하는 성질. 한계"><td><b>한 칸씩 걷기 (sequential computation)</b></td><td>한계</td><td>앞 칸 계산이 끝나야 다음 칸을 계산하는 성질.</td><td><a href="ch09/9-6_one_step_at_a_time.html">9-6</a></td></tr><tr data-s="낱말 번호표 (integer encoding) 낱말마다 번호를 붙여 숫자로 바꾸기. 방법"><td><b>낱말 번호표 (integer encoding)</b></td><td>방법</td><td>낱말마다 번호를 붙여 숫자로 바꾸기.</td><td><a href="ch10/10-1_words_are_numbers.html">10-1</a></td></tr><tr data-s="원-핫 (one-hot encoding) 사전 크기만큼의 칸 중 한 칸만 1인 표현. 방법"><td><b>원-핫 (one-hot encoding)</b></td><td>방법</td><td>사전 크기만큼의 칸 중 한 칸만 1인 표현.</td><td><a href="ch10/10-1_words_are_numbers.html">10-1</a></td></tr><tr data-s="토큰 (token) 기계가 읽고 쓰는 말의 조각 단위. 데이터"><td><b>토큰 (token)</b></td><td>데이터</td><td>기계가 읽고 쓰는 말의 조각 단위.</td><td><a href="ch10/10-2_word_scissors.html">10-2</a></td></tr><tr data-s="말 가위 (tokenization) 문장을 기계가 다룰 조각(토큰)으로 자르기. 방법"><td><b>말 가위 (tokenization)</b></td><td>방법</td><td>문장을 기계가 다룰 조각(토큰)으로 자르기.</td><td><a href="ch10/10-2_word_scissors.html">10-2</a></td></tr><tr data-s="자주 붙는 조각 (subword) 기록에서 자주 이어지는 글자 묶음. 방법"><td><b>자주 붙는 조각 (subword)</b></td><td>방법</td><td>기록에서 자주 이어지는 글자 묶음.</td><td><a href="ch10/10-2_word_scissors.html">10-2</a></td></tr><tr data-s="의미의 지도 (embedding) 낱말을 뜻이 가까울수록 가까이 놓은 숫자 자리. 개념"><td><b>의미의 지도 (embedding)</b></td><td>개념</td><td>낱말을 뜻이 가까울수록 가까이 놓은 숫자 자리.</td><td><a href="ch10/10-3_meaning_map.html">10-3</a></td></tr><tr data-s="함께 나온 말 (co-occurrence) 가까운 자리에 같이 나온 낱말 쌍. 데이터"><td><b>함께 나온 말 (co-occurrence)</b></td><td>데이터</td><td>가까운 자리에 같이 나온 낱말 쌍.</td><td><a href="ch10/10-3_meaning_map.html">10-3</a></td></tr><tr data-s="분포 가설 (distributional hypothesis) 비슷한 문맥에 나오는 말은 뜻이 비슷하다는 생각. 개념"><td><b>분포 가설 (distributional hypothesis)</b></td><td>개념</td><td>비슷한 문맥에 나오는 말은 뜻이 비슷하다는 생각.</td><td><a href="ch10/10-3_meaning_map.html">10-3</a></td></tr><tr data-s="유사도 (cosine similarity) 두 화살표 방향이 얼마나 같은지 −1~1로 잰 값. 지표"><td><b>유사도 (cosine similarity)</b></td><td>지표</td><td>두 화살표 방향이 얼마나 같은지 −1~1로 잰 값.</td><td><a href="ch10/10-4_near_and_far.html">10-4</a></td></tr><tr data-s="지도 위의 길 (vector analogy) 지도 속 방향에 담긴 관계를 다른 낱말에 옮기기. 개념"><td><b>지도 위의 길 (vector analogy)</b></td><td>개념</td><td>지도 속 방향에 담긴 관계를 다른 낱말에 옮기기.</td><td><a href="ch10/10-5_paths_on_the_map.html">10-5</a></td></tr><tr data-s="다음 말 맞히기 (language modeling) 앞의 말로 다음 토큰을 예측하는 수련. 방법"><td><b>다음 말 맞히기 (language modeling)</b></td><td>방법</td><td>앞의 말로 다음 토큰을 예측하는 수련.</td><td><a href="ch10/10-6_next_word.html">10-6</a></td></tr><tr data-s="임베딩 편향 (embedding bias) 기록의 치우침이 지도에 새겨진 것. 한계"><td><b>임베딩 편향 (embedding bias)</b></td><td>한계</td><td>기록의 치우침이 지도에 새겨진 것.</td><td><a href="ch10/10-7_mirror_witch.html">10-7</a></td></tr><tr data-s="거울 닦기 (debiasing) 치우친 방향을 찾아 덜어 내는 완화 방법. 방법"><td><b>거울 닦기 (debiasing)</b></td><td>방법</td><td>치우친 방향을 찾아 덜어 내는 완화 방법.</td><td><a href="ch10/10-8_many_meanings.html">10-8</a></td></tr><tr data-s="다의어 (polysemy) 한 낱말이 여러 뜻을 가지는 것. 개념"><td><b>다의어 (polysemy)</b></td><td>개념</td><td>한 낱말이 여러 뜻을 가지는 것.</td><td><a href="ch10/10-8_many_meanings.html">10-8</a></td></tr><tr data-s="문맥 임베딩 (contextual embedding) 문장에 따라 낱말 자리를 바꾸는 방법. 방법"><td><b>문맥 임베딩 (contextual embedding)</b></td><td>방법</td><td>문장에 따라 낱말 자리를 바꾸는 방법.</td><td><a href="ch10/10-8_many_meanings.html">10-8</a></td></tr><tr data-s="주의의 시선 (attention) 지금 처리하는 낱말에 필요한 다른 낱말을 골라 다시 보고 섞는 방법. 이름만 사람의 주의에서 빌렸다. 방법"><td><b>주의의 시선 (attention)</b></td><td>방법</td><td>지금 처리하는 낱말에 필요한 다른 낱말을 골라 다시 보고 섞는 방법. 이름만 사람의 주의에서 빌렸다.</td><td><a href="ch11/11-1_look_back.html">11-1</a></td></tr><tr data-s="시선 지도 (attention map) 낱말끼리 시선을 얼마나 주었는지 그린 격자. 그림"><td><b>시선 지도 (attention map)</b></td><td>그림</td><td>낱말끼리 시선을 얼마나 주었는지 그린 격자.</td><td><a href="ch11/11-1_look_back.html">11-1</a></td></tr><tr data-s="묻고, 찾고, 꺼내기 (query, key, value) 질문 카드와 서랍 표찰을 맞춰 내용물을 꺼내는 어텐션의 세 역할. 개념"><td><b>묻고, 찾고, 꺼내기 (query, key, value)</b></td><td>개념</td><td>질문 카드와 서랍 표찰을 맞춰 내용물을 꺼내는 어텐션의 세 역할.</td><td><a href="ch11/11-2_ask_find_take.html">11-2</a></td></tr><tr data-s="한꺼번에 읽는 열람실 (transformer) 모든 낱말이 서로를 동시에 보는 구조. 방법"><td><b>한꺼번에 읽는 열람실 (Transformer)</b></td><td>방법</td><td>모든 낱말이 서로를 동시에 보는 구조.</td><td><a href="ch11/11-3_read_all_at_once.html">11-3</a></td></tr><tr data-s="셀프 어텐션 (self-attention) 한 문장 안의 낱말끼리 서로에게 시선을 주는 것. 방법"><td><b>셀프 어텐션 (self-attention)</b></td><td>방법</td><td>한 문장 안의 낱말끼리 서로에게 시선을 주는 것.</td><td><a href="ch11/11-3_read_all_at_once.html">11-3</a></td></tr><tr data-s="위치 표시 (positional encoding) 낱말 순서를 알려 주려고 덧붙이는 정보. 방법"><td><b>위치 표시 (positional encoding)</b></td><td>방법</td><td>낱말 순서를 알려 주려고 덧붙이는 정보.</td><td><a href="ch11/11-3_read_all_at_once.html">11-3</a></td></tr><tr data-s="맥락 길이 (context length) 한 번에 읽을 수 있는 토큰 수. 개념"><td><b>맥락 길이 (context length)</b></td><td>개념</td><td>한 번에 읽을 수 있는 토큰 수.</td><td><a href="ch11/11-3_read_all_at_once.html">11-3</a></td></tr><tr data-s="여러 개의 시선 (multi-head attention) 시선을 여러 개 나란히 두어 여러 관계를 함께 보기. 방법"><td><b>여러 개의 시선 (multi-head attention)</b></td><td>방법</td><td>시선을 여러 개 나란히 두어 여러 관계를 함께 보기.</td><td><a href="ch11/11-4_many_gazes.html">11-4</a></td></tr><tr data-s="규모 (scale) 모델 크기·데이터·계산량. 개념"><td><b>규모 (scale)</b></td><td>개념</td><td>모델 크기·데이터·계산량.</td><td><a href="ch11/11-5_bigger_library.html">11-5</a></td></tr><tr data-s="창발 능력 (emergent abilities) 일정 규모를 넘어 갑자기 나타난다고 주장되는 능력(논쟁 중). 개념"><td><b>창발 능력 (emergent abilities)</b></td><td>개념</td><td>일정 규모를 넘어 갑자기 나타난다고 주장되는 능력(논쟁 중).</td><td><a href="ch11/11-5_bigger_library.html">11-5</a></td></tr><tr data-s="주문 (prompt) 기계에게 주는 지시와 맥락. 방법"><td><b>주문 (prompt)</b></td><td>방법</td><td>기계에게 주는 지시와 맥락.</td><td><a href="ch11/11-6_casting_well.html">11-6</a></td></tr><tr data-s="맥락 안 학습 (in-context learning) 주문 속 예시만 보고 그 자리에서 따라 하기. 개념"><td><b>맥락 안 학습 (in-context learning)</b></td><td>개념</td><td>주문 속 예시만 보고 그 자리에서 따라 하기.</td><td><a href="ch11/11-6_casting_well.html">11-6</a></td></tr><tr data-s="신기루 (hallucination) 근거 없는 내용을 그럴듯하게 만들어 내는 것(환각). 한계"><td><b>신기루 (hallucination)</b></td><td>한계</td><td>근거 없는 내용을 그럴듯하게 만들어 내는 것(환각).</td><td><a href="ch11/11-7_mirage_dragon.html">11-7</a></td></tr><tr data-s="사실 확인 (fact-checking) 출처를 찾아 대조하고 판정을 표시하는 절차. 방법"><td><b>사실 확인 (fact-checking)</b></td><td>방법</td><td>출처를 찾아 대조하고 판정을 표시하는 절차.</td><td><a href="ch11/11-8_check_the_facts.html">11-8</a></td></tr><tr data-s="사역마 (ai assistant) 말로 지시받아 일을 해 주는 기계 조수. 개념"><td><b>사역마 (AI assistant)</b></td><td>개념</td><td>말로 지시받아 일을 해 주는 기계 조수.</td><td><a href="ch12/12-1_making_it_up.html">12-1</a></td></tr><tr data-s="지식의 빈틈 (knowledge gap) 학습 기록에 없어 모르는 정보. 한계"><td><b>지식의 빈틈 (knowledge gap)</b></td><td>한계</td><td>학습 기록에 없어 모르는 정보.</td><td><a href="ch12/12-1_making_it_up.html">12-1</a></td></tr><tr data-s="서고 참조술 (retrieval-augmented generation) 답하기 전에 문서를 찾아 함께 넣고 답하기. 방법"><td><b>서고 참조술 (retrieval-augmented generation)</b></td><td>방법</td><td>답하기 전에 문서를 찾아 함께 넣고 답하기.</td><td><a href="ch12/12-2_library_lookup.html">12-2</a></td></tr><tr data-s="찾기 (retrieval) 질문과 가까운 문서를 고르는 단계. 방법"><td><b>찾기 (retrieval)</b></td><td>방법</td><td>질문과 가까운 문서를 고르는 단계.</td><td><a href="ch12/12-2_library_lookup.html">12-2</a></td></tr><tr data-s="도구 사용 (tool use) 계산기·지도·검색 같은 외부 도구를 불러 쓰기. 방법"><td><b>도구 사용 (tool use)</b></td><td>방법</td><td>계산기·지도·검색 같은 외부 도구를 불러 쓰기.</td><td><a href="ch12/12-3_familiar_tools.html">12-3</a></td></tr><tr data-s="되돌릴 수 없는 일 (irreversible action) 보내기·지우기처럼 한 번 하면 되돌릴 수 없는 행동. 개념"><td><b>되돌릴 수 없는 일 (irreversible action)</b></td><td>개념</td><td>보내기·지우기처럼 한 번 하면 되돌릴 수 없는 행동.</td><td><a href="ch12/12-3_familiar_tools.html">12-3</a></td></tr><tr data-s="자율 사역마 (ai agent) 계획·행동·확인을 되풀이하며 여러 단계 일을 하는 시스템. 방법"><td><b>자율 사역마 (AI agent)</b></td><td>방법</td><td>계획·행동·확인을 되풀이하며 여러 단계 일을 하는 시스템.</td><td><a href="ch12/12-4_plan_act_check.html">12-4</a></td></tr><tr data-s="목표 오해 (goal misspecification) 말한 지시와 바란 결과가 어긋나는 것. 한계"><td><b>목표 오해 (goal misspecification)</b></td><td>한계</td><td>말한 지시와 바란 결과가 어긋나는 것.</td><td><a href="ch12/12-5_misread_order.html">12-5</a></td></tr><tr data-s="가면 쓴 두루마리 (prompt injection) 기계가 읽는 자료 속에 숨은 지시가 원래 지시를 밀어내는 것. 한계"><td><b>가면 쓴 두루마리 (prompt injection)</b></td><td>한계</td><td>기계가 읽는 자료 속에 숨은 지시가 원래 지시를 밀어내는 것.</td><td><a href="ch12/12-6_masked_scroll.html">12-6</a></td></tr><tr data-s="자료와 지시 나누기 (separating data from instructions) 문서 속 문장을 행동 명령으로 바꾸지 않게 하는 방어. 방법"><td><b>자료와 지시 나누기 (separating data from instructions)</b></td><td>방법</td><td>문서 속 문장을 행동 명령으로 바꾸지 않게 하는 방어.</td><td><a href="ch12/12-6_masked_scroll.html">12-6</a></td></tr><tr data-s="최소 권한 (least privilege) 일에 꼭 필요한 권한만 주기. 방법"><td><b>최소 권한 (least privilege)</b></td><td>방법</td><td>일에 꼭 필요한 권한만 주기.</td><td><a href="ch12/12-7_keys_and_oversight.html">12-7</a></td></tr><tr data-s="사람의 확인 (human-in-the-loop) 중요한 행동 전에 사람이 승인하기. 방법"><td><b>사람의 확인 (human-in-the-loop)</b></td><td>방법</td><td>중요한 행동 전에 사람이 승인하기.</td><td><a href="ch12/12-7_keys_and_oversight.html">12-7</a></td></tr><tr data-s="다층 방어 (defense in depth) 여러 방어를 겹쳐 하나가 뚫려도 막기. 방법"><td><b>다층 방어 (defense in depth)</b></td><td>방법</td><td>여러 방어를 겹쳐 하나가 뚫려도 막기.</td><td><a href="ch12/12-8_entrust_and_answer.html">12-8</a></td></tr></table></div></section></main><footer><div class="wrap"><p><b>테크노마기아 연대기</b> · 글 안상선 ((주)M-Robo 대표)</p><p>글·코드 CC BY-NC 4.0. 캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p><p><a href="answers.html">교육자용 정답</a> · <a href="appendix_glossary.html">용어 사전</a> · <a href="teacher.html">교사용 집계</a> · <a href="epilogue.html">에필로그</a> · <a href="https://adminmrobo.github.io/Automate_prompt_lab/" target="_blank" rel="noopener">LLM의 마법 주문서</a></p></div></footer><script>/* 테크노마기아 연대기 — 공통 런타임 (build.py가 각 HTML에 인라인으로 넣는다) */
+(function(){
+'use strict';
+var TM = window.TM = window.TM || {};
+var I18N = {};
+try{ I18N = JSON.parse(document.getElementById('tm-i18n').textContent); }catch(e){}
+TM.t = function(k, d){ return (I18N[k] != null) ? I18N[k] : d; };
+TM.$ = function(s, r){ return (r||document).querySelector(s); };
+TM.$$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+TM.el = function(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') e.textContent = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c!=null) e.appendChild(typeof c==='string' ? document.createTextNode(c) : c); });
+  return e;
+};
+/* 시드 고정 난수 */
+TM.rng = function(seed){ var a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; };
+TM.fmt = function(x, d){ return (Math.round(x*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)).toFixed(d==null?2:d); };
+TM.pct = function(x){ return Math.round(x*100) + '%'; };
+
+/* 저장 (실패해도 페이지는 정상 동작) */
+TM.store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+TM.progress = function(){ return TM.store.get('tm-progress', {pages:{}, chapters:{}}); };
+TM.markPage = function(id){ var p = TM.progress(); p.pages[id] = 1; TM.store.set('tm-progress', p); };
+TM.markChapter = function(id){ var p = TM.progress(); p.chapters[id] = 1; TM.store.set('tm-progress', p); };
+
+/* 표정 바꾸기: <div class="pf pf-haru-E13" data-who="haru"> */
+TM.face = function(node, who, code){
+  if(!node) return;
+  node.className = node.className.replace(/\bpf-[a-z0-9]+-E\d\d\b/g, '').trim() + ' pf-' + who + '-' + code;
+};
+
+/* 대화 말풍선을 스크립트로 만들 때 */
+TM.say = function(who, code, name, text, right){
+  var pf = TM.el('div', {'class':'pf pf-'+who+'-'+code, 'aria-hidden':'true'});
+  var box = TM.el('div', {'class':'box'}, [TM.el('span', {'class':'nm', text:name}), TM.el('p', {html:text})]);
+  return TM.el('div', {'class':'say who-'+who+(right?' r':'')}, [pf, box]);
+};
+
+
+/* ── 레벨·경험치 (이 브라우저에만 저장) ── */
+var LV = [0, 200, 600, 1200, 2000, 3000, 4300, 5800, 7600, 9800];
+var TITLES = ['견습생', '수습 기공사', '기공사', '숙련 기공사', '마도학자', '대마도학자', '현자', '대현자', '마법사 후보', '테크노마기아의 마법사'];
+TM.LV = LV; TM.TITLES = TITLES;
+TM.root = function(){ return document.body.getAttribute('data-root') || ''; };
+TM.xp = function(){ var s = TM.store.get('tm-xp', null) || {}; s.xp = s.xp || 0; s.got = s.got || {}; s.quiz = s.quiz || {}; s.boss = s.boss || {}; s.log = s.log || []; return s; };
+TM.level = function(x){ var l = 1; for(var i = 0; i < LV.length; i++) if(x >= LV[i]) l = i + 1; return l; };
+TM.levelInfo = function(x){ var l = TM.level(x), a = LV[l - 1], b = LV[l]; return {lv:l, title:TITLES[l - 1], cur:x - a, need:b ? b - a : 0, frac:b ? (x - a) / (b - a) : 1, next:b ? TITLES[l] : null, toNext:b ? b - x : 0}; };
+TM.rankOf = function(l){ return Math.min(5, Math.ceil(l / 2)); };
+var queue = [], busy = false;
+function overlay(fn){ queue.push(fn); if(!busy) nextOverlay(); }
+function nextOverlay(){ var f = queue.shift(); if(!f){ busy = false; return; } busy = true; f(nextOverlay); }
+TM.overlay = overlay;
+function reduced(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function toast(t, cls){
+  var box = TM.$('#tm-toasts'); if(!box){ box = TM.el('div', {id:'tm-toasts', 'aria-live':'polite'}); document.body.appendChild(box); }
+  var e = TM.el('div', {'class':'toast ' + (cls || ''), text:t}); box.appendChild(e);
+  var life = cls === 'lv' ? 7000 : 2200;
+  setTimeout(function(){ e.classList.add('out'); }, life); setTimeout(function(){ e.remove(); }, life + 500);
+  return e;
+}
+TM.toast = toast;
+TM.gain = function(id, amt, label, edit){
+  var s = TM.xp(); if(s.got[id]){ if(edit){ edit(s); TM.store.set('tm-xp', s); } return false; }
+  var before = TM.level(s.xp); s.got[id] = 1; s.xp += amt;
+  s.log.unshift({t:Date.now(), a:amt, l:label, p:document.body.getAttribute('data-page') || ''}); s.log = s.log.slice(0, 40);
+  if(edit) edit(s); TM.store.set('tm-xp', s);
+  toast('+' + amt + ' XP · ' + label); hudLv(true);
+  var after = TM.level(s.xp);
+  if(after > before){
+    /* 큰 레벨업 창은 보스전·스킬 카드·에필로그에서만. 실습·퀴즈·읽기 중에는 흐름을 끊지 않게 알림으로 */
+    if(/^(boss|skill|epi)/.test(id)) overlay(function(done){ levelUp(after, done); });
+    else { var t = toast('LEVEL UP! Lv.' + after + ' ' + TITLES[after - 1] + ' — 눌러서 보기', 'lv'); t.addEventListener('click', function(){ t.remove(); overlay(function(done){ levelUp(after, done); }); }); }
+  }
+  return true;
+};
+function hudLv(pulse){
+  var c = TM.$('#lvchip'); if(!c) return; var s = TM.xp(), I = TM.levelInfo(s.xp);
+  TM.$('b', c).textContent = 'Lv.' + I.lv; TM.$('.ttl', c).textContent = I.title; TM.$('.xpbar>i', c).style.width = Math.round(I.frac * 100) + '%';
+  c.title = '모험 일지 · 경험치 ' + s.xp + (I.next ? ' · 다음 칭호까지 ' + I.toNext : '');
+  if(pulse){ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }
+}
+function initLv(){
+  var hud = TM.$('nav.top .hud'); if(!hud || TM.$('#lvchip')) return;
+  var chip = TM.el('a', {id:'lvchip', href:TM.root() + 'journal.html', 'class':'lvchip'}, [TM.el('b', {text:'Lv.1'}), TM.el('span', {'class':'ttl', text:'견습생'}), TM.el('span', {'class':'bar xpbar'}, [TM.el('i')])]);
+  hud.insertBefore(chip, hud.firstChild); hudLv(false);
+}
+function levelUp(l, done){
+  var I = TM.levelInfo(LV[l - 1]);
+  var img = TM.el('img', {src:TM.root() + 'art/gen/rank_' + TM.rankOf(l) + '.webp', alt:'하루 — ' + I.title});
+  img.onerror = function(){ img.remove(); };
+  var ov = TM.el('div', {id:'tm-lvup', role:'dialog', 'aria-label':'레벨 업'}, [
+    TM.el('div', {'class':'card'}, [TM.el('div', {'class':'rays'}), img, TM.el('div', {'class':'big', text:'LEVEL UP!'}),
+      TM.el('div', {'class':'lvl', text:'Lv.' + l + ' · ' + I.title}),
+      TM.el('p', {'class':'small', text:l < LV.length ? '다음 칭호 「' + TITLES[l] + '」까지 ' + (LV[l] - LV[l - 1]) + ' XP' : '모든 칭호를 얻었다. 귀환의 문이 빛난다.'}),
+      TM.el('button', {'class':'btn gold', type:'button', text:'계속'})])]);
+  document.body.appendChild(ov);
+  var close = function(){ ov.remove(); done(); };
+  TM.$('button', ov).addEventListener('click', close); ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  setTimeout(function(){ TM.$('button', ov).focus(); }, 50);
+}
+/* 필살기 컷인 (보스전 승리) */
+TM.finisher = function(done){
+  var F = {}; try{ F = JSON.parse(TM.$('#tm-finish').textContent); }catch(e){}
+  if(reduced() || !F.name){ toast('필살기 · ' + (F.name || '승리!'), 'gold'); done(); return; }
+  var kids = [TM.el('div', {'class':'lines'}), TM.el('div', {'class':'band'}, F.img ? [TM.el('img', {src:F.img, alt:''})] : []),
+              TM.el('div', {'class':'name'}, [TM.el('small', {text:'필살기'}), TM.el('span', {text:F.name})]), TM.el('div', {'class':'flash'}), TM.el('p', {'class':'skip', text:'눌러서 넘기기'})];
+  var ov = TM.el('div', {id:'tm-fin', role:'dialog', 'aria-label':'필살기 ' + F.name}, kids);
+  document.body.appendChild(ov);
+  var t, closed = false, close = function(){ if(closed) return; closed = true; clearTimeout(t); ov.classList.add('out'); setTimeout(function(){ ov.remove(); done(); }, 250); };
+  ov.addEventListener('click', close); t = setTimeout(close, 2600);
+};
+function initLabs(){
+  var pid = document.body.getAttribute('data-page'); if(!pid || pid === 'index' || pid === 'journal') return;
+  TM.$$('.panel').forEach(function(p, i){
+    var hit = function(){ p.removeEventListener('click', hit, true); p.removeEventListener('input', hit, true); TM.gain('lab:' + pid + ':' + i, 15, '실습 ' + (i + 1)); };
+    p.addEventListener('click', hit, true); p.addEventListener('input', hit, true);
+  });
+}
+
+
+/* ── 읽기 쉬운 캔버스 글자: 화면에서 줄어든 만큼 글자를 키운다(최대 1.45배), 최소 11px ── */
+(function(){
+  var P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype; if(!P) return;
+  var d = Object.getOwnPropertyDescriptor(P, 'font'); if(!d || !d.set) return;
+  Object.defineProperty(P, 'font', {configurable:true, get:function(){ return d.get.call(this); }, set:function(v){
+    try{
+      var c = this.canvas, cw = c && c.clientWidth, k = cw ? Math.min(1.6, Math.max(1, c.width / cw)) : 1;
+      v = String(v).replace(/(\d+(?:\.\d+)?)px/, function(_, n){ return Math.max(12, Math.round(n * k)) + "px"; });
+    }catch(e){}
+    d.set.call(this, v);
+  }});
+})();
+/* ── 캔버스를 눌러 고르는 실습을 키보드로도: 방향키로 표적을 옮기고 Enter ── */
+var kbCanvas = [];
+(function(){
+  var EP = window.HTMLCanvasElement && HTMLCanvasElement.prototype; if(!EP) return;
+  var orig = EP.addEventListener;
+  EP.addEventListener = function(type){
+    if(type === 'click' || type === 'mousedown'){ if(kbCanvas.indexOf(this) < 0) kbCanvas.push(this); }
+    if(type === 'keydown') this._ownKeys = true;
+    return orig.apply(this, arguments);
+  };
+})();
+function initKbCanvas(){
+  kbCanvas.forEach(function(c){
+    if(c._ownKeys) return;
+    c.tabIndex = 0; c.setAttribute('aria-label', (c.getAttribute('aria-label') || '실습 그림') + ' — 방향키로 표적을 옮기고 Enter로 고르기');
+    var fx = .5, fy = .5, cur = TM.el('div', {'class':'kbcur', 'aria-hidden':'true'});
+    document.body.appendChild(cur);
+    function place(){ var r = c.getBoundingClientRect(); cur.style.left = (r.left + window.scrollX + fx * r.width) + 'px'; cur.style.top = (r.top + window.scrollY + fy * r.height) + 'px'; }
+    c.addEventListener('focus', function(){ if(c.matches(':focus-visible')){ cur.style.display = 'block'; place(); } });
+    c.addEventListener('blur', function(){ cur.style.display = 'none'; });
+    c.addEventListener('keydown', function(e){
+      var st = e.shiftKey ? .01 : .04, m = {ArrowLeft:[-st, 0], ArrowRight:[st, 0], ArrowUp:[0, -st], ArrowDown:[0, st]}[e.key];
+      if(m){ e.preventDefault(); fx = Math.max(0, Math.min(1, fx + m[0])); fy = Math.max(0, Math.min(1, fy + m[1])); cur.style.display = 'block'; place(); return; }
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault(); var r = c.getBoundingClientRect(), o = {bubbles:true, clientX:r.left + fx * r.width, clientY:r.top + fy * r.height};
+        c.dispatchEvent(new MouseEvent('mousedown', o)); c.dispatchEvent(new MouseEvent('mouseup', o)); window.dispatchEvent(new MouseEvent('mouseup', o)); c.dispatchEvent(new MouseEvent('click', o));
+      }
+    });
+  });
+}
+/* ── 접힌 부록: 링크로 가면 펼친다 ── */
+function openTo(hash){
+  if(!hash || hash.length < 2) return; var t; try{ t = document.querySelector(hash); }catch(e){ return; } if(!t) return;
+  for(var n = t; n; n = n.parentElement) if(n.tagName === 'DETAILS') n.open = true;
+}
+function initFold(){
+  openTo(location.hash);
+  window.addEventListener('hashchange', function(){ openTo(location.hash); });
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openTo(a.getAttribute('href')); });
+}
+
+/* 용어 말풍선 */
+function initGlossary(){
+  var GL = {};
+  try{ GL = JSON.parse(document.getElementById('tm-glossary').textContent); }catch(e){ return; }
+  var tip = TM.el('div', {id:'tm-tip', role:'tooltip'}); document.body.appendChild(tip);
+  function show(e){
+    var k = this.getAttribute('data-term'), g = GL[k]; if(!g) return;
+    tip.innerHTML = '<b>' + g[0] + '</b><br>' + g[2];
+    var r = this.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 320)) + 'px';
+    tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+  TM.$$('dfn.tm-term').forEach(function(d){
+    d.setAttribute('tabindex', '0');
+    d.addEventListener('mouseenter', show); d.addEventListener('focus', show);
+    d.addEventListener('mouseleave', hide); d.addEventListener('blur', hide);
+    d.addEventListener('click', function(e){ e.stopPropagation(); show.call(d, e); });
+  });
+  document.addEventListener('click', hide);
+}
+
+/* 퀴즈 */
+var quizTotal = 0, quizDone = 0;
+function initQuiz(){
+  TM.$$('.tm-q').forEach(function(q){
+    quizTotal++;
+    var ans = q.getAttribute('data-answer');
+    TM.$$('.opts button', q).forEach(function(b){
+      b.addEventListener('click', function(){
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); quizDone++; updateHud();
+        var ok = b.getAttribute('data-k') === ans, pid = document.body.getAttribute('data-page'), qk = pid + ':' + q.id;
+        b.classList.add(ok ? 'ok' : 'no');
+        var mark = function(s){ if(ok || s.quiz[qk] == null) s.quiz[qk] = ok ? 1 : 0; };
+        if(ok) TM.gain('quiz:' + qk, 20, '퀴즈 정답', mark); else { var s0 = TM.xp(); mark(s0); TM.store.set('tm-xp', s0); }
+        q.classList.add('done'); tryRead();
+        if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
+        var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','정답!') : TM.t('no','아쉬워요.')) + '</b> ');
+      });
+    });
+  });
+}
+function updateHud(){
+  var h = TM.$('#hudQuiz'); if(h) h.textContent = quizDone + '/' + quizTotal;
+}
+
+/* 읽기 진행 막대 */
+var readReach = false, readStart = Date.now();
+function tryRead(){
+  /* 읽기 경험치: 끝까지 내려오고, (이 방 퀴즈를 하나 이상 풀었거나 90초 넘게 머물렀을 때) */
+  var pid = document.body.getAttribute('data-page');
+  if(!readReach || !pid || /^(index|journal|epilogue|answers|glossary|teacher)$/.test(pid)) return;
+  if(TM.$$('.tm-q.done').length || Date.now() - readStart > 90000) TM.gain('read:' + pid, 10, '방 탐험');
+}
+TM.tryRead = tryRead;
+function initRead(){
+  var rb = TM.$('#readbar'), bar = TM.$('#hudBar'), pct = TM.$('#hudPct'), marked = false;
+  var pageId = document.body.getAttribute('data-page');
+  setTimeout(tryRead, 91000);
+  function on(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
+    if(rb) rb.style.width = (p*100) + '%';
+    if(bar) bar.style.width = (p*100) + '%';
+    if(pct) pct.textContent = Math.round(p*100) + '%';
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); readReach = true; tryRead(); }
+  }
+  window.addEventListener('scroll', on, {passive:true}); on();
+  /* 장 알약·던전 지도에 다 읽은 표시 */
+  var prog = TM.progress();
+  TM.$$('[data-pid]').forEach(function(a){ if(prog.pages[a.getAttribute('data-pid')]) a.classList.add('done'); });
+}
+
+/* 복사·내려받기 */
+TM.download = function(name, text, mime){
+  var blob = new Blob([text], {type:(mime||'text/plain')+';charset=utf-8'});
+  var a = TM.el('a', {href:URL.createObjectURL(blob), download:name}); document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+TM.toIpynb = function(src){
+  var cells = src.split(/\n(?=# %%)/).map(function(c){ return {cell_type:'code', metadata:{}, execution_count:null, outputs:[], source:c.split('\n').map(function(l,i,arr){ return i<arr.length-1 ? l+'\n' : l; })}; });
+  return JSON.stringify({nbformat:4, nbformat_minor:5, metadata:{kernelspec:{name:'python3', display_name:'Python 3', language:'python'}, language_info:{name:'python'}}, cells:cells}, null, 1);
+};
+function initCopy(){
+  TM.$$('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-copy')).textContent;
+      var extra = b.getAttribute('data-append'); if(extra){ var x = document.getElementById(extra); if(x) src += '\n\n```python\n' + x.textContent + '\n```'; }
+      var done = function(){ var o = b.textContent; b.textContent = TM.t('copied','복사됨 ✓'); setTimeout(function(){ b.textContent = o; }, 1200); };
+      if(navigator.clipboard) navigator.clipboard.writeText(src).then(done, done); else done();
+    });
+  });
+  TM.$$('[data-dl]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-dl')).textContent, name = b.getAttribute('data-name');
+      if(/\.ipynb$/.test(name)) TM.download(name, TM.toIpynb(src), 'application/json'); else TM.download(name, src);
+    });
+  });
+}
+
+/* 스킬 카드 */
+function initSkill(){
+  TM.$$('.skill').forEach(function(s){
+    var btn = TM.$('button', s);
+    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); TM.gain('skill:' + s.getAttribute('data-skill'), 50, '스킬 카드 획득'); if(btn) btn.textContent = TM.t('got','획득 완료! 세계지도에 표시됨'); };
+    if(btn) btn.addEventListener('click', go);
+    if(TM.progress().chapters[s.getAttribute('data-skill')]) s.classList.add('flip');
+  });
+}
+
+/* 대결 장치 (보스전): 초파리(의심) vs 주판봇(확신), 심판 박사 */
+TM.duel = function(root, cfg){
+  var btn = TM.$('.run', root), fv = TM.$('.side.f .v', root), rv = TM.$('.side.r .v', root);
+  var verdict = TM.$('.verdict', root), ann = TM.$('.announce', root);
+  var pff = TM.$('.side.f .pf', root), pfr = TM.$('.side.r .pf', root), pfd = TM.$('.judge .pf', root);
+  btn.addEventListener('click', function(){
+    var res = cfg.run(); var code;
+    var hb = cfg.higherIsBetter !== false, m = cfg.drawMargin || 0.01;
+    if(res.foul) code = 'X';
+    else if(res.cond) code = 'C';
+    else if(Math.abs(res.f - res.r) <= m) code = 'D';
+    else code = ((res.f > res.r) === hb) ? 'F' : 'R';
+    fv.textContent = cfg.fmt ? cfg.fmt(res.f) : TM.fmt(res.f);
+    rv.textContent = cfg.fmt ? cfg.fmt(res.r) : TM.fmt(res.r);
+    var E = {F:['E01','E18','E10'], R:['E02','E16','E10'], D:['E09','E09','E09'], X:['E24','E20','E10'], C:['E09','E09','E09']}[code];
+    TM.face(pff, 'fruitfly', E[0]); TM.face(pfr, 'jupanbot', E[1]); TM.face(pfd, 'doctor', E[2]);
+    verdict.textContent = cfg.verdicts[code] || code;
+    if(ann) ann.innerHTML = cfg.announce ? cfg.announce(res, code) : '';
+    root.classList.add('shown');
+    if(cfg.onResult) cfg.onResult(code, res);
+    var pid = document.body.getAttribute('data-page'), RANKC = {F:3, C:2, D:2, R:1, X:0};
+    var keep = function(s){ var o = s.boss[pid]; if(o == null || RANKC[code] > RANKC[o]) s.boss[pid] = code; };
+    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, '보스 격파!', keep); done(); }); });
+    else if(code === 'D' || code === 'C') TM.gain('bossd:' + pid, 40, '보스전 판정', keep);
+    else { var s1 = TM.xp(); keep(s1); TM.store.set('tm-xp', s1); if(code === 'X') toast('실격 — 경험치 없음', 'bad'); }
+  });
+};
+
+/* 2차원 평면 (산점도 + 바탕 칠하기) */
+TM.plane = function(canvas, opt){
+  var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, pad = 28;
+  var api = {
+    X: function(x){ return pad + x*(W-pad-8); }, Y: function(y){ return H - pad - y*(H-pad-8); },
+    ix: function(px){ return (px-pad)/(W-pad-8); }, iy: function(py){ return (H-pad-py)/(H-pad-8); },
+    clear: function(){ ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0,0,W,H); ctx.strokeStyle = 'rgba(31,42,82,.06)'; ctx.lineWidth = 1; for(var g = pad; g < W; g += 24){ ctx.beginPath(); ctx.moveTo(g, 8); ctx.lineTo(g, H-pad); ctx.stroke(); } for(var h = H-pad; h > 8; h -= 24){ ctx.beginPath(); ctx.moveTo(pad, h); ctx.lineTo(W-8, h); ctx.stroke(); } },
+    shade: function(fn, step){
+      step = step || 8;
+      for(var px = pad; px < W-8; px += step) for(var py = 8; py < H-pad; py += step){
+        var c = fn(api.ix(px+step/2), api.iy(py+step/2)); if(!c) continue;
+        ctx.fillStyle = c; ctx.fillRect(px, py, step, step);
+      }
+    },
+    axes: function(xl, yl){
+      ctx.strokeStyle = '#1f2a52'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, 8); ctx.lineTo(pad, H-pad); ctx.lineTo(W-8, H-pad); ctx.stroke();
+      ctx.fillStyle = '#46507a'; ctx.font = '12px Galmuri11, monospace';
+      ctx.fillText(xl||'', W-8-ctx.measureText(xl||'').width, H-8);
+      ctx.save(); ctx.translate(12, 8+ctx.measureText(yl||'').width); ctx.rotate(-Math.PI/2); ctx.fillText(yl||'', 0, 0); ctx.restore();
+    },
+    point: function(x, y, kind, o){
+      o = o || {}; var X = api.X(x), Y = api.Y(y), s = o.size || 5;
+      ctx.lineWidth = 2; ctx.strokeStyle = o.stroke || '#1b2340';
+      ctx.fillStyle = o.fill || (kind === 'apple' ? '#e5484d' : kind === 'pear' ? '#8fbf2f' : kind === 'new' ? '#ffcc33' : '#b5bacb');
+      ctx.beginPath();
+      if(kind === 'pear'){ ctx.moveTo(X, Y-s-1); ctx.lineTo(X+s+1, Y+s); ctx.lineTo(X-s-1, Y+s); ctx.closePath(); }
+      else if(kind === 'new'){ ctx.moveTo(X, Y-s-3); ctx.lineTo(X+s+3, Y); ctx.lineTo(X, Y+s+3); ctx.lineTo(X-s-3, Y); ctx.closePath(); }
+      else ctx.arc(X, Y, s, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+      if(o.ring){ ctx.strokeStyle = o.ring; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, s+5, 0, Math.PI*2); ctx.stroke(); }
+      if(o.cross){ ctx.strokeStyle = '#cf3a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X-7,Y-7); ctx.lineTo(X+7,Y+7); ctx.moveTo(X+7,Y-7); ctx.lineTo(X-7,Y+7); ctx.stroke(); }
+    },
+    line: function(x1, y1, x2, y2, col, w, dash){ ctx.strokeStyle = col; ctx.lineWidth = w||2; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(api.X(x1), api.Y(y1)); ctx.lineTo(api.X(x2), api.Y(y2)); ctx.stroke(); ctx.setLineDash([]); },
+    text: function(x, y, s, col){ ctx.fillStyle = col||'#1b2340'; ctx.font = '12px Galmuri11, monospace'; ctx.fillText(s, api.X(x), api.Y(y)); },
+    ctx: ctx, W: W, H: H
+  };
+  return api;
+};
+/* 캔버스 좌표 ← 이벤트 */
+TM.canvasXY = function(canvas, e){
+  var r = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  return [(t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height];
+};
+
+/* 가까운 이웃 투표 */
+TM.knn = function(data, x, y, k){
+  var d = data.map(function(p){ return [ (p[0]-x)*(p[0]-x) + (p[1]-y)*(p[1]-y), p ]; });
+  d.sort(function(a, b){ return a[0]-b[0]; });
+  var nb = d.slice(0, k), votes = {};
+  nb.forEach(function(q){ votes[q[1][2]] = (votes[q[1][2]]||0) + 1; });
+  var best = null, bv = -1; for(var c in votes) if(votes[c] > bv){ bv = votes[c]; best = c; }
+  return {label:best, votes:votes, nb:nb.map(function(q){ return q[1]; }), dist:Math.sqrt(nb[0] ? nb[nb.length-1][0] : 0)};
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  initLv(); initFold(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
+  (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+  initKbCanvas();
+});
+})();
+
+(function(){ window.TM_INIT = (window.TM_INIT || []).concat([function(){ var q = TM.$('#gq'); q.addEventListener('input', function(){ var v = q.value.trim().toLowerCase(); TM.$$('#gt tr[data-s]').forEach(function(r){ r.style.display = !v || r.getAttribute('data-s').indexOf(v) >= 0 ? '' : 'none'; }); }); }]); })();</script></body></html>

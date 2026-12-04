@@ -109,7 +109,7 @@ KG_EDGES = [
     ('lab:concept/polysemy', 'lab:addressedBy', 'lab:method/contextual-embedding'),
 ]
 
-PLOT = '<div class="stamp">설명용 모형 · 실제 데이터 아님</div>'
+PLOT = '<div class="stamp">설명용 모형 · 작은 합성 데이터 · 실제 데이터 아님</div>'
 XY = '<div class="stamp" style="color:var(--quiz);border-color:var(--quiz)">예시 좌표</div>'
 def CV(w=520, h=300, label='실습 그림'): return f'<canvas class="pixel" width="{w}" height="{h}" aria-label="{label}"></canvas>'
 def REPORT(): return '<div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">주판봇 · 숫자 보고</span><p class="report">…</p></div></div>'
@@ -361,7 +361,7 @@ PAGES = [
   {'title': '기록이 지도를 만든다', 'sub': '치우친 문장 비율을 바꿔 지도를 다시 만들어 보세요.',
    'tm': '연대기 필사자의 버릇이 셀수록 거울이 더 기운다.', 'ai': '학습 기록의 치우침과 임베딩 편향의 관계.',
    'panel': '<div id="lab-rebuild"><div class="ctrl"><span>치우친 문장</span>' + BTNS('p', [('0', '0%'), ('60', '10%'), ('120', '20%'), ('240', '40%')], 2) + '</div>' + CV(520, 220, '치우친 문장 비율별 편향 점수') + REPORT() + OUT + '</div>',
-   'explain': '치우친 문장 0개 · 60개 · 120개 · 240개(600문장 중 0 · 10 · 20 · 40%)일 때 편향 점수는 0.04 · 0.12 · 0.21 · 0.25다(코드 1). 0%에서도 0.04가 나온 것은 작은 장부의 우연한 쏠림이다. 1장의 "기록이 나쁘면 결정도 나쁘다"와 같은 이야기다.',
+   'explain': '치우친 문장 0개 · 60개 · 120개 · 240개(600문장 중 0 · 10 · 20 · 40%)일 때 편향 점수는 0.04 · 0.12 · 0.21 · 0.25다(코드 1). 0%에서도 0.04가 나온 것은 작은 장부의 우연한 쏠림이다. 1장의 "기록이 나쁘면 결정도 나쁘다"와 같은 이야기다. ※ 합성 연대기 600문장, 시드 하나의 결과다. 숫자의 크기보다 "치우친 문장이 늘수록 편향도 커진다"는 방향을 보자.',
    'bridge': [('현장에 옮기면', '검색·추천·채용 보조처럼 낱말 지도를 쓰는 시스템은 쓰기 전에 치우침을 검사한다.', '비유의 한계: 실제 편향은 두 마을처럼 깔끔한 한 방향이 아니다.')],
    'say': S('jupanbot', 'E16', '기록대로니까 제 지도가 정확한 거예요.'),
    'quiz': [Q('치우친 문장 비율을 0%로 하면 편향 점수는?', ['0에 가깝다', '1이 된다', '변화 없다'], 0, '0.04, 작은 우연만 남는다.')]},

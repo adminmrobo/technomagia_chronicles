@@ -124,7 +124,7 @@ KG_EDGES = [
     ('lab:concept/frozen-weights', 'lab:partOf', 'lab:method/transfer-learning'),
 ]
 
-PLOT = '<div class="stamp">설명용 모형 · 실제 데이터 아님</div>'
+PLOT = '<div class="stamp">설명용 모형 · 작은 합성 데이터 · 실제 데이터 아님</div>'
 SCHEM = '<div class="stamp" style="color:var(--quiz);border-color:var(--quiz)">도식 · 결과의 방향만 표현</div>'
 def CV(w=520, h=300, label='실습 그림'): return f'<canvas class="pixel" width="{w}" height="{h}" aria-label="{label}"></canvas>'
 def REPORT(): return '<div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">주판봇 · 숫자 보고</span><p class="report">…</p></div></div>'
@@ -415,7 +415,7 @@ PAGES = [
   {'title': '빌린 눈', 'sub': '공구 연습 장수를 바꾸며 두 방법을 비교해 보세요.',
    'tm': '대서고 눈의 돋보기 층을 그대로 빌리고(자물쇠), 마지막 판정 층만 공구 그림으로 다시 익힌다.', 'ai': '{{transfer|남이 배운 눈 빌려 쓰기}}(전이 학습). 사전 학습한 앞쪽 층을 {{freeze|고정}}하고 마지막 층만 학습한다 [R11].',
    'panel': '<div id="lab-borrow">' + PLOT + '<div class="ctrl"><span>공구 연습</span>' + BTNS('n', [('0', '3장'), ('1', '9장'), ('2', '30장')], 1) + '</div>' + CV(520, 280, '공구 그림 예시와 두 방법의 공구 시험 정답률 막대') + REPORT() + OUT + '</div>',
-   'explain': '공구 시험 90장에서, 공구 9장(이름마다 3장)으로 처음부터 배운 눈은 0.81, 대서고 눈을 빌려 마지막 층만 배운 눈은 0.96이다. 3장이면 0.72 대 0.76, 30장이면 0.99 대 1.00으로 둘 다 높아진다(코드 1). 기록이 적을수록 빌린 눈의 덕이 크다. 빌린 눈이 공구와 전혀 다른 그림(예: 글자)으로만 배웠다면 덜 도움이 될 수 있다.',
+   'explain': '공구 시험 90장에서, 공구 9장(이름마다 3장)으로 처음부터 배운 눈은 0.81, 대서고 눈을 빌려 마지막 층만 배운 눈은 0.96이다. 3장이면 0.72 대 0.76, 30장이면 0.99 대 1.00으로 둘 다 높아진다(코드 1). 기록이 적을수록 빌린 눈의 덕이 크다. 빌린 눈이 공구와 전혀 다른 그림(예: 글자)으로만 배웠다면 덜 도움이 될 수 있다. ※ 시드 하나, 12×12 합성 그림의 결과다. 실제 사진에서는 빌린 눈의 이득이 이보다 크거나 작을 수 있다.',
    'bridge': [('생성 AI로 치면', '큰 언어모델을 내 일에 맞게 조금 더 가르치는 미세 조정도 같은 생각이다.', '비유의 한계: 빌린 눈의 치우침도 함께 빌려 온다(10장 거울 마녀).')],
    'say': None,
    'quiz': [Q('전이 학습에서 그대로 두고(고정) 빌려 쓰는 것은 주로?', ['앞쪽 돋보기 층', '공구 그림', '마지막 판정 층'], 0, '앞쪽 층을 빌린다.'),
