@@ -459,7 +459,7 @@ for k in range(2, 17):
     miss = int(((~caught) & (L.rotten == 1)).sum()); fa = int((caught & (L.rotten == 0)).sum())
     rows.append((t, miss, fa, miss * 10 + fa))
 print(pd.DataFrame(rows, columns=["문턱", "놓침", "헛경보", "손해(10:1)"]).to_string(index=False))
-</script><pre class="mono"># 테크노마기아 2-5 두 실수의 저울 · 코드 1: 문턱별 놓침·헛경보·손해
+</script><pre class="mono" data-i18n-skip># 테크노마기아 2-5 두 실수의 저울 · 코드 1: 문턱별 놓침·헛경보·손해
 # 하는 일: 얼룩 정도가 문턱 이상이면 &quot;썩음&quot;으로 거른다. 장부 200개(썩은 과일 20)에서 문턱마다 놓침·헛경보와 손해 합계(놓침 10, 헛경보 1)를 센다.
 # %%
 import pandas as pd, numpy as np
@@ -493,7 +493,7 @@ def best(miss_cost, fa_cost=1):
     return min(out)
 for r in [1, 5, 10]:
     cost, t = best(r); print(f"놓침:헛경보 = {r}:1 → 가장 좋은 문턱 {t:.2f}, 손해 {cost}")
-</script><pre class="mono"># 테크노마기아 2-5 두 실수의 저울 · 코드 2: 손해 비율에 따라 가장 좋은 문턱이 움직인다
+</script><pre class="mono" data-i18n-skip># 테크노마기아 2-5 두 실수의 저울 · 코드 2: 손해 비율에 따라 가장 좋은 문턱이 움직인다
 # %%
 import pandas as pd, numpy as np
 URL = &quot;https://raw.githubusercontent.com/adminmrobo/technomagia_chronicles/main/data/ch02_fruit.csv&quot;

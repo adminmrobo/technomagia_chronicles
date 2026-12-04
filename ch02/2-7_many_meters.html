@@ -470,7 +470,7 @@ for k, (D, Y, nn, w, thr, c) in SPEC.items():
     mae = np.abs(c * M.size_cm ** 3 - M.weight_g).mean()
     rows.append((k, round(board, 3), round(acc, 3), miss, round(mae, 1)))
 print(pd.DataFrame(rows, columns=["기계", "점수판", "정답률(장날 80)", "썩은 과일 놓침/8", "무게 틀림 g"]).to_string(index=False))
-</script><pre class="mono"># 테크노마기아 2-7 측정기 셋 · 코드 1: 후보 기계 4대의 계기판
+</script><pre class="mono" data-i18n-skip># 테크노마기아 2-7 측정기 셋 · 코드 1: 후보 기계 4대의 계기판
 # 하는 일: 기계 A·M·B·C를 장부에 없던 장날 과일 80개로 잰다 — 정답률, 썩은 과일 놓침(8개 중), 무게 평균 틀림. 점수판(자기 장부 채점)도 함께.
 # %%
 import pandas as pd, numpy as np
@@ -524,7 +524,7 @@ for _ in range(200):
     s = M.iloc[g.choice(len(M), 20, replace=False)]
     fa.append((A.predict(X(s)) == s.name.values).mean()); ra.append((Mi.predict(X(s)) == s.name.values).mean())
 print("A 표본 정답률 범위", min(fa), "~", max(fa), " M 범위", min(ra), "~", max(ra))
-</script><pre class="mono"># 테크노마기아 2-7 보스전 · 코드 2: 실물 표본 검사 20개와 표본의 흔들림
+</script><pre class="mono" data-i18n-skip># 테크노마기아 2-7 보스전 · 코드 2: 실물 표본 검사 20개와 표본의 흔들림
 # 하는 일: 장날 과일에서 20개를 뽑아 기계 A(초파리)와 미믹 M(주판봇)의 정답률을 잰다. 표본을 여러 번 다시 뽑아 흔들림도 본다.
 # %%
 import pandas as pd, numpy as np

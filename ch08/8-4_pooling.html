@@ -635,7 +635,7 @@ for s in (1, 2):
     a = maxpool(fmap(img)); b = maxpool(fmap(shift_img(img, s, 0)))
     same = (np.abs(np.roll(a, s // 2, axis=1) - b) < .15).mean() if s % 2 == 0 else (np.abs(a - b) < .15).mean()
     print(f'{s}칸 옮김: 요약 지도에서 거의 같은 칸 비율 {same:.2f}' + (' (2칸이면 요약 지도가 통째로 1칸 옮겨진다)' if s == 2 else ''))
-</script><pre class="mono"># 테크노마기아 8장 공방 부록 8-4 — 요약해서 줄이기 · 한 칸 옮겨도 같은 요약
+</script><pre class="mono" data-i18n-skip># 테크노마기아 8장 공방 부록 8-4 — 요약해서 줄이기 · 한 칸 옮겨도 같은 요약
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 8장 공용 코드(eye.py)와 같다.
 
 # 테크노마기아 8장 공방 부록 공용: 12×12 도형 그림 만들기 + numpy로 짠 펼친 눈·돋보기 눈

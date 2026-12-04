@@ -465,7 +465,7 @@ def run(col='ore', leak=False, shuffled=False):
     p = DecisionTreeRegressor(max_depth=8, random_state=105).fit(Xf[a], y[a]).predict(Xf[b])        # 내일 변화 예측
     return dict(mae=round(np.abs(p - y[b]).mean(), 3), dir=round((np.sign(p) == np.sign(y[b])).mean(), 3), naive=round(np.abs(y[b]).mean(), 3))
 r = run(); print("뒤 60일 평균 오차 — 게으른 예측", r['naive'], " 나무 모델", r['mae'], " (오르내림 맞힘", r['dir'], ")")
-</script><pre class="mono"># 테크노마기아 5-6 게으른 예측 · 코드 1: &quot;내일도 오늘과 같다&quot; 대 나무 모델 (시간 순서 시험 60일)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 5-6 게으른 예측 · 코드 1: &quot;내일도 오늘과 같다&quot; 대 나무 모델 (시간 순서 시험 60일)
 # 이 코드는 교육용이며 투자 자문이 아닙니다.
 # %%
 import numpy as np, pandas as pd

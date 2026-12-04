@@ -471,7 +471,7 @@ res = [walk(a, b, 0.1, 0.0, 200) for a, b in STARTS]
 trap = sum(h > 0.5 for _, _, h in res)
 print("진짜 바닥", 20 - trap, "· 가짜 바닥", trap)
 print("바닥 높이: 진짜", round(H(0.555, -0.272), 2), "· 가짜", round(min(h for _, _, h in res if h > .5), 2))
-</script><pre class="mono"># 테크노마기아 3-6 가짜 바닥 · 코드 1: 출발점 20개, 관성 없이 경사하강
+</script><pre class="mono" data-i18n-skip># 테크노마기아 3-6 가짜 바닥 · 코드 1: 출발점 20개, 관성 없이 경사하강
 # %%
 import numpy as np
 import math

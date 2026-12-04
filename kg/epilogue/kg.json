@@ -1,0 +1,1068 @@
+{
+ "version": "1.0",
+ "page": "epilogue",
+ "nodes": [
+  {
+   "id": "lab:concept/learning-based",
+   "type": "Concept",
+   "label": {
+    "ko": "학습 기반",
+    "en": "machine learning"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "규칙을 적는 대신 기록에서 판단을 배우는 것."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/loss-function",
+   "type": "Concept",
+   "label": {
+    "ko": "손실 함수",
+    "en": "loss function"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "예측과 정답의 차이를 숫자 하나로 잰 값. 작을수록 좋다."
+   },
+   "family": "nn-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/gradient-descent",
+   "type": "Method",
+   "label": {
+    "ko": "경사하강법",
+    "en": "gradient descent"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기울기 반대 방향으로 한 걸음씩 내려가는 학습 방법."
+   },
+   "family": "optimization",
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/generalization",
+   "type": "Concept",
+   "label": {
+    "ko": "일반화",
+    "en": "generalization"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "처음 보는 기록에도 통하는 판단을 찾는 것."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/test-set",
+   "type": "Concept",
+   "label": {
+    "ko": "테스트 세트",
+    "en": "test set"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "모든 선택이 끝난 뒤 한 번 쓰는 기록(본시험)."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/artificial-neuron",
+   "type": "Concept",
+   "label": {
+    "ko": "인공 뉴런",
+    "en": "artificial neuron"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "여러 입력을 모아 하나의 출력을 내는 작은 계산 단위."
+   },
+   "family": "nn-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/backpropagation",
+   "type": "Method",
+   "label": {
+    "ko": "역전파",
+    "en": "backpropagation"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "출구의 틀림을 거꾸로 나눠 모든 손잡이의 고칠 몫을 구하는 방법."
+   },
+   "family": "nn-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/cnn",
+   "type": "Method",
+   "label": {
+    "ko": "합성곱 신경망",
+    "en": "convolutional neural network"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "돋보기 층과 요약 층을 쌓아 그림을 보는 신경망."
+   },
+   "family": "vision",
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/rnn",
+   "type": "Method",
+   "label": {
+    "ko": "순환 신경망",
+    "en": "recurrent neural network"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "앞에서 본 것을 기억 구슬에 담아 순서대로 하나씩 같은 신경을 돌려 쓰는 신경망."
+   },
+   "family": "sequence",
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/embedding",
+   "type": "Concept",
+   "label": {
+    "ko": "임베딩",
+    "en": "embedding"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "낱말을 뜻이 가까울수록 가까이 놓은 숫자 자리."
+   },
+   "family": "language",
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:concept/attention",
+   "type": "Concept",
+   "label": {
+    "ko": "어텐션",
+    "en": "attention"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "지금 처리하는 낱말에 필요한 다른 낱말을 골라 다시 보고 섞는 방법."
+   },
+   "family": "attention",
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:concept/accountability",
+   "type": "Concept",
+   "label": {
+    "ko": "책임",
+    "en": "accountability"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기계에 일을 맡기되 결과에 대한 책임은 사람이 놓지 않는 것."
+   },
+   "family": "responsible",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/data-quality",
+   "type": "Concept",
+   "label": {
+    "ko": "데이터 품질",
+    "en": "data quality"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기록이 바르고 고르게 갖춰진 정도."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "깨끗한 장부!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/multiple-metrics",
+   "type": "Method",
+   "label": {
+    "ko": "다중 지표 평가",
+    "en": "multiple metrics"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "측정기 하나 대신 여러 측정기로 함께 재는 평가."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "세 바늘과 한 손!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/momentum",
+   "type": "Method",
+   "label": {
+    "ko": "모멘텀",
+    "en": "momentum"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "지난 걸음의 방향을 일부 이어받아 움직이기."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "관성 한 줌 걸음!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/minibatch-sgd",
+   "type": "Method",
+   "label": {
+    "ko": "미니배치 확률적 경사하강",
+    "en": "mini-batch stochastic gradient descent"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기록 일부로 기울기를 어림해 걷는 경사하강."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "관성 한 줌 걸음!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/early-stopping",
+   "type": "Method",
+   "label": {
+    "ko": "조기 종료",
+    "en": "early stopping"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "실전 점수가 더 나아지지 않을 때 학습을 멈추기."
+   },
+   "family": "regularization",
+   "altLabel": {
+    "ko": [
+     "일찍 멈추기!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/baseline",
+   "type": "Concept",
+   "label": {
+    "ko": "기준선",
+    "en": "baseline"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "계산 없이 \"어제와 같다\"처럼 가장 단순하게 하는 예측으로, 비교 기준이 된다."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "게으른 예측!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:limitation/single-linear-boundary",
+   "type": "Limitation",
+   "label": {
+    "ko": "곧은 경계 하나뿐",
+    "en": "single linear boundary"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "신경 하나는 곧은 선 하나만 그을 수 있어 엇갈린 문제를 풀지 못한다."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "한계 간파!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/residual-connection",
+   "type": "Concept",
+   "label": {
+    "ko": "잔차 연결",
+    "en": "residual connection"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "앞 층의 신호를 뒤 층에 그대로 더해 주는 길."
+   },
+   "family": "vision",
+   "altLabel": {
+    "ko": [
+     "지름길 메아리!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/adversarial-training",
+   "type": "Method",
+   "label": {
+    "ko": "적대적 훈련",
+    "en": "adversarial training"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "얼룩 그림을 섞어 연습해 속임수에 강해지기."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "얼룩 연습!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/lstm",
+   "type": "Method",
+   "label": {
+    "ko": "LSTM",
+    "en": "LSTM"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "기억 상자와 문 셋으로 기억을 지키는 순환 신경망."
+   },
+   "family": "sequence",
+   "altLabel": {
+    "ko": [
+     "기억 문지기!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/debiasing-projection",
+   "type": "Method",
+   "label": {
+    "ko": "편향 방향 빼기",
+    "en": "debiasing"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "치우친 방향을 찾아 덜어 내는 완화 방법."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "거울 닦기!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:method/fact-checking",
+   "type": "Method",
+   "label": {
+    "ko": "사실 확인(출처 대조)",
+    "en": "fact-checking"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "출처를 찾아 대조하고 판정을 표시하는 절차."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "출처 대조!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:concept/defense-in-depth",
+   "type": "Concept",
+   "label": {
+    "ko": "다층 방어",
+    "en": "defense in depth"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "여러 방어를 겹쳐 하나가 뚫려도 막기."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "여러 겹 방패!"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:question/does-machine-think",
+   "type": "Question",
+   "label": {
+    "ko": "기계는 생각하는 걸까?",
+    "en": "Does the machine think?"
+   },
+   "page": "epilogue",
+   "anchor": "#seals",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "definition": {
+    "ko": "모아가 귀환의 문 앞에서 던진 마지막 질문으로, 박사는 그 안에서 무슨 일이 일어나는지와 그것을 생각이라 부를지는 학자들도 아직 의견이 갈린다고 답한다."
+   },
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/testing-the-machine",
+   "type": "Concept",
+   "label": {
+    "ko": "기계를 시험할 줄 아는 자",
+    "en": "one who can test the machine"
+   },
+   "page": "epilogue",
+   "anchor": "#final",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기계를 믿는 자가 아니라, 숫자로 재 보고 정직하게 시험하고 모르면 모른다고 하는 자를 마법사로 부르는 이 연대기의 마지막 칭호."
+   },
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/learning-based",
+   "p": "lab:broader",
+   "o": "lab:topic/rule-vs-learning",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/gradient-descent",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/generalization",
+   "p": "lab:broader",
+   "o": "lab:topic/generalization",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set",
+   "p": "lab:broader",
+   "o": "lab:topic/data-splitting",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/artificial-neuron",
+   "p": "lab:broader",
+   "o": "lab:topic/perceptron",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/backpropagation",
+   "p": "lab:broader",
+   "o": "lab:topic/backpropagation",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cnn",
+   "p": "lab:broader",
+   "o": "lab:topic/convolution",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rnn",
+   "p": "lab:broader",
+   "o": "lab:topic/rnn",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/attention",
+   "p": "lab:broader",
+   "o": "lab:topic/attention-mechanism",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/accountability",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-based",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/loss-function",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/gradient-descent",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/generalization",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/generalization",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/test-set",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/test-set",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/artificial-neuron",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/artificial-neuron",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/backpropagation",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/backpropagation",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/cnn",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/cnn",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/rnn",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/rnn",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/embedding",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/attention",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/attention",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/accountability",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/data-quality",
+   "p": "lab:broader",
+   "o": "lab:topic/generalization",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/data-quality",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/learning-based",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/multiple-metrics",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/multiple-metrics",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/loss-function",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/momentum",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/momentum",
+   "p": "lab:partOf",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/minibatch-sgd",
+   "p": "lab:broader",
+   "o": "lab:topic/sgd-minibatch",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/minibatch-sgd",
+   "p": "lab:partOf",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/early-stopping",
+   "p": "lab:broader",
+   "o": "lab:topic/early-stopping",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/early-stopping",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/generalization",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/baseline",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/baseline",
+   "p": "lab:partOf",
+   "o": "lab:concept/test-set",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:limitation/single-linear-boundary",
+   "p": "lab:broader",
+   "o": "lab:topic/perceptron",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/artificial-neuron",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/single-linear-boundary",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/residual-connection",
+   "p": "lab:broader",
+   "o": "lab:topic/residual-connections",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/residual-connection",
+   "p": "lab:relatedTo",
+   "o": "lab:method/backpropagation",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/adversarial-training",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adversarial-training",
+   "p": "lab:broader",
+   "o": "lab:topic/data-augmentation",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/adversarial-training",
+   "p": "lab:relatedTo",
+   "o": "lab:method/cnn",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/lstm",
+   "p": "lab:broader",
+   "o": "lab:topic/lstm-gru",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lstm",
+   "p": "lab:partOf",
+   "o": "lab:method/rnn",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/debiasing-projection",
+   "p": "lab:broader",
+   "o": "lab:topic/fairness",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/debiasing-projection",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/embedding",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/fact-checking",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/fact-checking",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/attention",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/defense-in-depth",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/defense-in-depth",
+   "p": "lab:partOf",
+   "o": "lab:concept/accountability",
+   "anchor": "#seals",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/learning-based",
+   "p": "lab:raises",
+   "o": "lab:question/does-machine-think",
+   "anchor": "#seals",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/testing-the-machine",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#final",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/does-machine-think",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/testing-the-machine",
+   "anchor": "#final",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/testing-the-machine",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/test-set",
+   "anchor": "#final",
+   "confidence": "medium"
+  }
+ ]
+}

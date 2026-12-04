@@ -289,7 +289,7 @@ def page_html(ch, mod, pg, idx):
         src = open(os.path.join(ROOT, 'code', ch['dir'], fn), encoding='utf-8').read()
         colab = f'https://colab.research.google.com/github/adminmrobo/technomagia_chronicles/blob/main/code/{ch["dir"]}/{fn.replace(".py", ".ipynb")}'
         codes += (f'<h3>코드 {j} · {esc(title)}</h3><p class="codenote">{esc(desc)}</p>'
-                  f'<script type="text/plain" id="src-code{j}">{src.replace("</", "<\\/")}</script><pre class="mono">{esc(src)}</pre>'
+                  f'<script type="text/plain" id="src-code{j}">{src.replace("</", "<\\/")}</script><pre class="mono" data-i18n-skip>{esc(src)}</pre>'
                   f'<div class="ctrl"><button class="btn" type="button" data-copy="src-code{j}">복사</button><button class="btn" type="button" data-dl="src-code{j}" data-name="{fn}">.py 내려받기</button>'
                   f'<button class="btn" type="button" data-dl="src-code{j}" data-name="{fn.replace(".py", ".ipynb")}">노트북(.ipynb)</button><a class="btn" href="{colab}" target="_blank" rel="noopener">Colab에서 열기</a></div>'
                   f'<figure class="runshot explain"><b>실행 결과 (시드 {C["seed"]})</b><p class="mono">{esc(result)}</p><figcaption class="small">Python 3 · numpy · pandas · scikit-learn. 브라우저 실습은 같은 데이터로 계산하며, 소수 셋째 자리에서 조금 다를 수 있다.</figcaption></figure>')

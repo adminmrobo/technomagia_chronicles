@@ -537,7 +537,7 @@ def clue_acc(kind, H, L, seeds=SEEDS):
 
 for L in (5, 10, 20, 50, 100, 200):
     m, a = clue_acc('rnn', 16, L); print(f'거리 {L:3d}: 평균 {m:.3f}  시드별 {[round(v, 3) for v in a]}  (우연 0.333)')
-</script><pre class="mono"># 테크노마기아 9장 공방 부록 9-3 — 첫 단서 거리 늘리기 (기억 구슬)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 9장 공방 부록 9-3 — 첫 단서 거리 늘리기 (기억 구슬)
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 9장 공용 코드(seq.py)와 같다.
 
 # 테크노마기아 9장 공방 부록 공용: numpy로 짠 기억 구슬(RNN) · 기억의 문지기(LSTM) · 가벼운 문지기(GRU)
@@ -730,7 +730,7 @@ for kind in ('rnn', 'lstm'):
     P = init(kind, 12, 16, 3, 1091); h, o, c = forward(kind, P, X); d = softmax(o); d[np.arange(len(y)), y] -= 1; d /= len(y)
     e = backward(kind, P, X, c, h, d)[1]; e = e / e[-1]
     print(kind, '마지막 칸 = 1 기준, 10칸 앞', '%.3g' % e[-11], ' 20칸 앞', '%.3g' % e[-21], ' 첫 칸', '%.3g' % e[0])
-</script><pre class="mono"># 테크노마기아 9장 공방 부록 9-3 — 시간을 거스르는 메아리 세기
+</script><pre class="mono" data-i18n-skip># 테크노마기아 9장 공방 부록 9-3 — 시간을 거스르는 메아리 세기
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 9장 공용 코드(seq.py)와 같다.
 
 # 테크노마기아 9장 공방 부록 공용: numpy로 짠 기억 구슬(RNN) · 기억의 문지기(LSTM) · 가벼운 문지기(GRU)

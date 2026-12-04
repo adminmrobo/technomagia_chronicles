@@ -464,7 +464,7 @@ for lr in [0.02, 0.2, 0.4]:
         ga, gb = slope(a, b); a -= lr * 100 * ga; b -= lr * 100 * gb; hist.append(height(a, b))
     mae = np.abs(a * x + b - w).mean()
     print(f"보폭 {lr}: 높이 {hist[0]:.1f} → {hist[-1]:.1f}, 평균 거리 틀림 {mae:.1f} g, 손잡이 a={a:.1f} b={b:.1f}")
-</script><pre class="mono"># 테크노마기아 3-3 보폭 · 코드 1: 그릇 산에서 경사하강 30걸음
+</script><pre class="mono" data-i18n-skip># 테크노마기아 3-3 보폭 · 코드 1: 그릇 산에서 경사하강 30걸음
 # 하는 일: (a, b) = (0, 100)에서 출발해 &quot;기울기 읽기 → 보폭만큼 내리막으로&quot; 30번 걷는다. 보폭 0.02 / 0.2 / 0.4 비교.
 # %%
 import pandas as pd, numpy as np

@@ -507,7 +507,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 one = LogisticRegression().fit(X[tr], y[tr]); mlp = MLPClassifier((4,), max_iter=3000, random_state=107).fit(X[tr], y[tr])
 print("흔들리는 엇갈림 모의고사: 신경 하나", round(one.score(X[va], y[va]), 3), " 숨은 층(마디 4)", round(mlp.score(X[va], y[va]), 3))
-</script><pre class="mono"># 테크노마기아 7-1 층을 쌓은 신경 · 코드 1: 손으로 놓은 2-2-1 망으로 엇갈림 4/4, 흔들리는 엇갈림에서 신경 하나 대 숨은 층
+</script><pre class="mono" data-i18n-skip># 테크노마기아 7-1 층을 쌓은 신경 · 코드 1: 손으로 놓은 2-2-1 망으로 엇갈림 4/4, 흔들리는 엇갈림에서 신경 하나 대 숨은 층
 # %%
 import warnings; warnings.filterwarnings(&quot;ignore&quot;)
 # 테크노마기아 7장 공방 부록 공용: numpy로 짠 깊은 망 (앞으로 한 번 · 꾸중의 메아리 뒤로 한 번)

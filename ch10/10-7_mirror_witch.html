@@ -551,7 +551,7 @@ S = chronicle(); E = embed(S); I = IDX
 print('성품 낱말의 기울기(강마을과 닮은 정도 − 산마을과 닮은 정도):')
 for t in TRAITS: print(f'  {t:5s} {lean(E, t):+.3f}')
 for p in (0, 60, 120, 240): print(f'치우친 문장 {p}개({p / 6:.0f}%): 편향 점수 {bias_score(embed(chronicle(biased=p))):.3f}')
-</script><pre class="mono"># 테크노마기아 10장 공방 부록 10-7 — 거울 마녀의 지도 (임베딩 편향)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 10장 공방 부록 10-7 — 거울 마녀의 지도 (임베딩 편향)
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 10장 공용 코드(words.py)와 같다.
 
 # 테크노마기아 10장 공방 부록 공용: 합성 연대기 장부 만들기 → 함께 나온 횟수 → PPMI → SVD(의미의 지도)

@@ -556,7 +556,7 @@ for a, b, c, d in TESTS:
     raw = max(range(N_CORE), key=lambda j: cos(q, E[j]))       # 출발 낱말을 빼지 않으면?
     ok += CORE[got] == d; print(f'{c} − {a} + {b} → {CORE[got]} (기대 {d}) / 빼지 않으면 {CORE[raw]}')
 print('맞은 길', ok, '/ 6')
-</script><pre class="mono"># 테크노마기아 10장 공방 부록 10-5 — 지도 위의 길 (유추)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 10장 공방 부록 10-5 — 지도 위의 길 (유추)
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 10장 공용 코드(words.py)와 같다.
 
 # 테크노마기아 10장 공방 부록 공용: 합성 연대기 장부 만들기 → 함께 나온 횟수 → PPMI → SVD(의미의 지도)

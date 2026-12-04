@@ -460,7 +460,7 @@ print("주판봇의 상수 0.50 → 평균 거리 틀림", round(err.mean(), 1),
 # %% 상수 훑기
 for c in np.arange(0.40, 0.565, 0.02):
     print(f"상수 {c:.2f} → 평균 틀림 {np.abs(predict(c, W.size_cm) - W.weight_g).mean():.1f} g")
-</script><pre class="mono"># 테크노마기아 2-2 틀림 측정기 · 코드 1: 크기로 무게 맞히기와 평균 거리 틀림
+</script><pre class="mono" data-i18n-skip># 테크노마기아 2-2 틀림 측정기 · 코드 1: 크기로 무게 맞히기와 평균 거리 틀림
 # 하는 일: 주판봇은 &quot;무게 = 비례 상수 × 지름³&quot;으로 무게를 맞힌다. 과일 10개의 평균 거리 틀림을 재고, 상수를 훑어 가장 작아지는 값을 찾는다.
 # %%
 import pandas as pd, numpy as np

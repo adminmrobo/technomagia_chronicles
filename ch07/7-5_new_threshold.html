@@ -503,7 +503,7 @@ for lr in (.1, 1.0):
     W = train(init(10, act="relu"), Xc[tr], y[tr], "relu", False, 300, lr); hs, zs, out = forward(W, Xc[tr], "relu", False)
     dead = np.mean([(z <= 0).all(0).mean() for z in zs[1:]])
     print(f"걸음 {lr}: 꺼진 채 멈춘 마디 {dead:.1%}, 모의고사 {acc(W, Xc[va], y[va], 'relu', False)}")
-</script><pre class="mono"># 테크노마기아 7-5 꺾인 문턱 · 코드 1: 꺾인 문턱(ReLU) 10층의 메아리, 걸음 크기와 꺼진 채 멈춘 신경
+</script><pre class="mono" data-i18n-skip># 테크노마기아 7-5 꺾인 문턱 · 코드 1: 꺾인 문턱(ReLU) 10층의 메아리, 걸음 크기와 꺼진 채 멈춘 신경
 # %%
 import warnings; warnings.filterwarnings(&quot;ignore&quot;)
 # 테크노마기아 7장 공방 부록 공용: numpy로 짠 깊은 망 (앞으로 한 번 · 꾸중의 메아리 뒤로 한 번)

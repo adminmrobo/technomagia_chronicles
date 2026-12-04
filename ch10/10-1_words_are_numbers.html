@@ -555,7 +555,7 @@ for name, o in orders.items():
         nb = min((x for x in CORE if x != w), key=lambda x: (abs(nums[x] - nums[w]), nums[x])); hit += GROUP[CORE.index(nb)] == GROUP[CORE.index(w)]
     print(f'{name}: 번호가 가장 가까운 낱말이 같은 무리인 비율 {hit}/24 = {hit / 24:.3f} (우연 약 0.22~0.25)')
 O = np.eye(24); print('원-핫 두 줄의 내적(사과·복숭아):', O[6] @ O[8], ' — 어떤 두 낱말이든 0이다')
-</script><pre class="mono"># 테크노마기아 10장 공방 부록 10-1 — 낱말 번호표
+</script><pre class="mono" data-i18n-skip># 테크노마기아 10장 공방 부록 10-1 — 낱말 번호표
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 10장 공용 코드(words.py)와 같다.
 
 # 테크노마기아 10장 공방 부록 공용: 합성 연대기 장부 만들기 → 함께 나온 횟수 → PPMI → SVD(의미의 지도)

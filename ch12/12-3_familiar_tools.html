@@ -628,7 +628,7 @@ for t in TASKS:
     if kind == 'calc': a, b = map(int, q.split(' + ')); print(f'{q}: 머릿셈 {head_add(a, b)} / 계산자 {a + b}')
     else: print(f'{q}: 알맞은 도구 = {kind}' + (' (바깥을 바꾸는 도구: 실제로는 보내지 않고 기록만 남긴다)' if kind == 'mail' else ''))
 print('머릿셈 정답', sum(tool_run(t, 'head') for t in TASKS if t[1] == 'calc'), '/ 3, 계산자', sum(tool_run(t, 'calc') for t in TASKS if t[1] == 'calc'), '/ 3')
-</script><pre class="mono"># 테크노마기아 12장 공방 부록 12-3 — 도구 벨트
+</script><pre class="mono" data-i18n-skip># 테크노마기아 12장 공방 부록 12-3 — 도구 벨트
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 12장 공용 코드(familiar.py)와 같다.
 
 # 테크노마기아 12장 공방 부록 공용: 사역마 볼트의 장난감 세계

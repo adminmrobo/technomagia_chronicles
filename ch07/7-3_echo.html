@@ -505,7 +505,7 @@ for s in range(2001):
     g, _ = backward(W, hs, zs, out, yx, "sigmoid", False)
     for (w, b), (gw, gb) in zip(W, g): w -= 1.0 * gw; b -= 1.0 * gb
 print("엇갈림", int(acc(W, Xx, yx, "sigmoid", False) * 4), "/ 4")
-</script><pre class="mono"># 테크노마기아 7-3 꾸중의 메아리 · 코드 1: 작은 망(2-2-1)을 메아리로 2000걸음 학습 (연쇄법칙은 backward 함수 안에서만)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 7-3 꾸중의 메아리 · 코드 1: 작은 망(2-2-1)을 메아리로 2000걸음 학습 (연쇄법칙은 backward 함수 안에서만)
 # %%
 import warnings; warnings.filterwarnings(&quot;ignore&quot;)
 # 테크노마기아 7장 공방 부록 공용: numpy로 짠 깊은 망 (앞으로 한 번 · 꾸중의 메아리 뒤로 한 번)

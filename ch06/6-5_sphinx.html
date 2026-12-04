@@ -475,7 +475,7 @@ r = np.random.default_rng(106); P = r.integers(0, 4, 200); pts = np.array(X4)[P]
 Xn = pts.round(3).tolist(); yn = lab.tolist(); order = list(range(150))
 w, moves, h = perceptron(Xn, yn, order, 20, val=(Xn[150:], yn[150:]), stop=False)
 print("흔들리는 엇갈림: 20바퀴 모의고사", round(h[-1][1], 3), " 지나온 최고", round(max(v for _, v in h), 3))
-</script><pre class="mono"># 테크노마기아 6-5 엇갈림 수수께끼(XOR) · 코드 1: 선 하나의 최대, 퍼셉트론 100바퀴, 흔들리는 엇갈림 200점
+</script><pre class="mono" data-i18n-skip># 테크노마기아 6-5 엇갈림 수수께끼(XOR) · 코드 1: 선 하나의 최대, 퍼셉트론 100바퀴, 흔들리는 엇갈림 200점
 # %%
 import numpy as np, math
 def perceptron(X, y, order, epochs, lr=0.1, val=None, stop=True):

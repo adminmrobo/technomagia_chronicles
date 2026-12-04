@@ -467,7 +467,7 @@ for name, part in [("첫 장바구니", B), ("장날 과일", M)]:
 for t in np.arange(0.1, 1.0, 0.1):
     pred = [rule(r, e, t) for r, e in X(B)]
     print(f"기준값 {t:.1f} → 첫 장바구니", int((np.array(pred) == B.name.values).sum()), "/ 12")
-</script><pre class="mono"># 테크노마기아 1-1 규칙 주문서 · 코드 1: 규칙 한 줄로 과일 나누기
+</script><pre class="mono" data-i18n-skip># 테크노마기아 1-1 규칙 주문서 · 코드 1: 규칙 한 줄로 과일 나누기
 # 하는 일: &quot;붉은 정도 ≥ 기준값이면 사과, 아니면 배&quot; 규칙으로 첫 장바구니 12개와 장날 과일 80개를 판정한다
 # 데이터: 합성 과일(시드 101) · 실행: Colab 또는 저장소 루트에서 python code/ch01/1-1_code1.py
 # %%

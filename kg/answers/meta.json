@@ -1,0 +1,37 @@
+{
+ "title": "교육자용 정답 — 테크노마기아 연대기",
+ "number": "answers",
+ "series": "테크노마기아 연대기",
+ "about": [
+  "lab:concept/learning-based",
+  "lab:concept/loss-function",
+  "lab:method/backpropagation",
+  "lab:concept/attention",
+  "lab:limitation/prompt-injection"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-05",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "url": "https://adminmrobo.github.io/technomagia_chronicles/answers.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 교육자용 정답 — 테크노마기아 연대기. 테크노마기아 연대기 answers, v1.1."
+}

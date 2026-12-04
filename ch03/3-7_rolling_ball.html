@@ -470,7 +470,7 @@ STARTS = [(round(a, 3), round(b, 3)) for a, b in np.random.default_rng(103).unif
 for mu in [0, 0.5, 0.9, 0.99]:
     res = [walk(a, b, 0.1, mu, 200) for a, b in STARTS]
     print(f"관성 {mu}: 가짜 바닥 {sum(h > 0.5 for _, _, h in res)} / 20")
-</script><pre class="mono"># 테크노마기아 3-7 굴러 내려가는 공 · 코드 1: 관성 세기별 갇힌 수
+</script><pre class="mono" data-i18n-skip># 테크노마기아 3-7 굴러 내려가는 공 · 코드 1: 관성 세기별 갇힌 수
 # %%
 import numpy as np
 import math

@@ -1,0 +1,36 @@
+{
+ "title": "에필로그 견습생에서 마법사로 — 테크노마기아 연대기",
+ "number": "epilogue",
+ "series": "테크노마기아 연대기",
+ "about": [
+  "lab:concept/learning-based",
+  "lab:question/does-machine-think",
+  "lab:concept/testing-the-machine",
+  "lab:concept/accountability"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-05",
+ "version": "1.1",
+ "language": [
+  "ko"
+ ],
+ "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "url": "https://adminmrobo.github.io/technomagia_chronicles/epilogue.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "interactive explainer",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 에필로그 견습생에서 마법사로 — 테크노마기아 연대기. 테크노마기아 연대기 epilogue, v1.1."
+}

@@ -539,7 +539,7 @@ for H in (8, 16, 32): print(f'기억 {H}: 구슬 {count("rnn", 12, H):,} / 가�
 print('PyTorch는 문턱 값을 두 벌(b_ih, b_hh) 두어 구슬 한 벌마다 H개가 더 많다: 기억 16 → 구슬 480, GRU 1,440, LSTM 1,920')
 for L in (20, 50, 100):
     print(f'거리 {L:3d}: 구슬 {clue_acc("rnn", 16, L)[0]:.3f}  가벼운 문지기 {clue_acc("gru", 16, L)[0]:.3f}  문지기 {clue_acc("lstm", 16, L)[0]:.3f}')
-</script><pre class="mono"># 테크노마기아 9장 공방 부록 9-5 — 가벼운 문지기 · 값 개수
+</script><pre class="mono" data-i18n-skip># 테크노마기아 9장 공방 부록 9-5 — 가벼운 문지기 · 값 개수
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 9장 공용 코드(seq.py)와 같다.
 
 # 테크노마기아 9장 공방 부록 공용: numpy로 짠 기억 구슬(RNN) · 기억의 문지기(LSTM) · 가벼운 문지기(GRU)

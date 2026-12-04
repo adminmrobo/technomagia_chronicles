@@ -477,7 +477,7 @@ for k in [1, 20, 200]:
         e = np.array([a * x[i] + b - w[i] for i in idx]); xs = np.array([x[i] for i in idx])
         a -= lr * 2 * (e * xs).mean(); b -= lr * 2 * e.mean()
     print(f"한 줌 {k:3d}: {2000 // k:4d}걸음 → 높이 {height(a, b):.2f}")
-</script><pre class="mono"># 테크노마기아 3-8 한 줌씩 · 코드 1: 같은 예산(기록 보기 2,000번), 다른 한 줌
+</script><pre class="mono" data-i18n-skip># 테크노마기아 3-8 한 줌씩 · 코드 1: 같은 예산(기록 보기 2,000번), 다른 한 줌
 # 하는 일: 그릇 산에서 한 줌 1 / 20 / 200(전체)으로 걷는다. 한 줌은 장부에서 무작위로 고른다(브라우저와 같은 난수).
 # %%
 import math
@@ -557,7 +557,7 @@ print("주판봇", round(bot, 2))
 import itertools
 for c in itertools.product([0, 1], repeat=4):
     print("초파리 장비(보폭·관성·한 줌·다시 출발)", c, "→", round(fly(*c), 2))
-</script><pre class="mono"># 테크노마기아 3-8 보스전 · 코드 2: 두 골짜기 산, 측정기 사용 200번 예산
+</script><pre class="mono" data-i18n-skip># 테크노마기아 3-8 보스전 · 코드 2: 두 골짜기 산, 측정기 사용 200번 예산
 # 초파리: 알맞은 보폭(0.1)·관성 0.9·한 줌(걸음 10배, 흔들림 0.3)·다시 출발(4곳) 중 고른 장비 / 주판봇: 보폭 1.5·관성 0.99, 출발 한 번
 # %%
 import numpy as np

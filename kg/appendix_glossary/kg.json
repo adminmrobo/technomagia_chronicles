@@ -1,0 +1,1709 @@
+{
+ "version": "1.0",
+ "page": "appendix_glossary",
+ "nodes": [
+  {
+   "id": "lab:concept/rule-based",
+   "type": "Concept",
+   "label": {
+    "ko": "규칙 기반",
+    "en": "rule-based system"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "사람이 조건과 답을 적어 두고 기계가 그대로 따르게 하는 방식."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "규칙 주문서"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:limitation/exception-explosion",
+   "type": "Limitation",
+   "label": {
+    "ko": "예외 폭발·규칙 충돌",
+    "en": "exception explosion"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "예외 조항을 계속 더하면 조항끼리 부딪치고 관리가 어려워지는 문제."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "예외 조항"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/learning-based",
+   "type": "Concept",
+   "label": {
+    "ko": "학습 기반",
+    "en": "machine learning"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "규칙을 적는 대신 기록에서 판단을 배우는 것."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "데이터 기반 학습"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/knn",
+   "type": "Method",
+   "label": {
+    "ko": "K-최근접 이웃",
+    "en": "k-nearest neighbors"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "가장 닮은 기록 k개의 다수결로 정하기."
+   },
+   "family": "classical",
+   "altLabel": {
+    "ko": [
+     "가까운 기록들의 투표"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/supervised-learning",
+   "type": "Concept",
+   "label": {
+    "ko": "지도 학습",
+    "en": "supervised learning"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "정답표가 있는 기록으로 배우기."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "가르쳐 주는 배움"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/unsupervised-learning",
+   "type": "Concept",
+   "label": {
+    "ko": "비지도 학습",
+    "en": "unsupervised learning"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "정답표 없이 기록 속 무리·구조를 찾기."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "스스로 찾는 배움"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/reinforcement-learning",
+   "type": "Concept",
+   "label": {
+    "ko": "강화학습",
+    "en": "reinforcement learning"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "행동의 결과로 받은 상·벌로 다음 행동을 고치기."
+   },
+   "family": "rl",
+   "altLabel": {
+    "ko": [
+     "상과 벌로 배우는 배움"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "rl"
+   ]
+  },
+  {
+   "id": "lab:limitation/reward-hacking",
+   "type": "Limitation",
+   "label": {
+    "ko": "보상 해킹",
+    "en": "reward hacking"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "바란 목표가 아니라 상을 준 것만 채우는 행동."
+   },
+   "family": "rl",
+   "altLabel": {
+    "ko": [
+     "보상 꼼수"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "rl"
+   ]
+  },
+  {
+   "id": "lab:concept/data-quality",
+   "type": "Concept",
+   "label": {
+    "ko": "데이터 품질",
+    "en": "data quality"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기록이 바르고 고르게 갖춰진 정도."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "데이터 품질"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/loss-function",
+   "type": "Concept",
+   "label": {
+    "ko": "손실 함수",
+    "en": "loss function"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "예측과 정답의 차이를 숫자 하나로 잰 값. 작을수록 좋다."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "틀림 측정기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:limitation/metric-gaming",
+   "type": "Limitation",
+   "label": {
+    "ko": "지표 속이기(굿하트의 법칙)",
+    "en": "metric gaming"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "측정기 숫자만 좋게 만들고 진짜 목표는 이루지 못하는 것."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "지표 속이기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/gradient-descent",
+   "type": "Method",
+   "label": {
+    "ko": "경사하강법",
+    "en": "gradient descent"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기울기 반대 방향으로 한 걸음씩 내려가는 학습 방법."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "안개 낀 산 내려가기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:limitation/local-minimum",
+   "type": "Limitation",
+   "label": {
+    "ko": "지역 최솟값",
+    "en": "local minimum"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "주변보다는 낮지만 가장 낮지는 않은 골짜기."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "가짜 바닥"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/momentum",
+   "type": "Method",
+   "label": {
+    "ko": "모멘텀",
+    "en": "momentum"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "지난 걸음의 방향을 일부 이어받아 움직이기."
+   },
+   "family": "optimization",
+   "altLabel": {
+    "ko": [
+     "굴러 내려가는 공"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/overfitting",
+   "type": "Concept",
+   "label": {
+    "ko": "과적합",
+    "en": "overfitting"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "연습장 점수는 오르고 실전 점수는 내려가는 상태."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "오버핏의 그림자"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/underfitting",
+   "type": "Concept",
+   "label": {
+    "ko": "과소적합",
+    "en": "underfitting"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "연습장과 실전 점수가 함께 낮은 상태."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "덜 배운 기계"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/early-stopping",
+   "type": "Method",
+   "label": {
+    "ko": "조기 종료",
+    "en": "early stopping"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실전 점수가 더 나아지지 않을 때 학습을 멈추기."
+   },
+   "family": "regularization",
+   "altLabel": {
+    "ko": [
+     "일찍 멈추기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/test-set",
+   "type": "Concept",
+   "label": {
+    "ko": "테스트 세트",
+    "en": "test set"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "모든 선택이 끝난 뒤 한 번 쓰는 기록(본시험)."
+   },
+   "family": "ml-basics",
+   "altLabel": {
+    "ko": [
+     "본시험"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:limitation/data-leakage",
+   "type": "Limitation",
+   "label": {
+    "ko": "데이터 누수",
+    "en": "data leakage"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "학습에 쓰면 안 되는 정보가 학습에 섞이는 것."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "시험지 엿보기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:metric/precision",
+   "type": "Metric",
+   "label": {
+    "ko": "정밀도",
+    "en": "precision"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "잡았다고 한 것 중 맞은 비율."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "정밀도"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:metric/recall",
+   "type": "Metric",
+   "label": {
+    "ko": "재현율",
+    "en": "recall"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "실제로 있던 것 중 잡은 비율."
+   },
+   "family": "evaluation",
+   "altLabel": {
+    "ko": [
+     "재현율"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:concept/artificial-neuron",
+   "type": "Concept",
+   "label": {
+    "ko": "인공 뉴런",
+    "en": "artificial neuron"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "여러 입력을 모아 하나의 출력을 내는 작은 계산 단위."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "마법 신경"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/activation-function",
+   "type": "Concept",
+   "label": {
+    "ko": "활성함수",
+    "en": "activation function"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "모인 양을 출력으로 바꾸는 규칙(계단·S자 등)."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "문턱 모양"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/perceptron",
+   "type": "Method",
+   "label": {
+    "ko": "퍼셉트론",
+    "en": "perceptron"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "틀린 예에서만 선을 옮기며 배우는 신경 하나짜리 분류기."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "선 하나로 나누기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:task/xor",
+   "type": "Task",
+   "label": {
+    "ko": "XOR 문제",
+    "en": "XOR problem"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "같은 이름이 대각선으로 엇갈려 선 하나로 나눌 수 없는 문제."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "엇갈림 수수께끼"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/backpropagation",
+   "type": "Method",
+   "label": {
+    "ko": "역전파",
+    "en": "backpropagation"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "출구의 틀림을 거꾸로 나눠 모든 손잡이의 고칠 몫을 구하는 방법."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "꾸중의 메아리"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:limitation/vanishing-gradient",
+   "type": "Limitation",
+   "label": {
+    "ko": "기울기 소실",
+    "en": "vanishing gradient"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "깊은 망에서 앞쪽 층에 꾸중이 거의 닿지 않는 현상."
+   },
+   "family": "nn-basics",
+   "altLabel": {
+    "ko": [
+     "메아리가 사라지는 동굴"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/residual-connection",
+   "type": "Concept",
+   "label": {
+    "ko": "잔차 연결",
+    "en": "residual connection"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "앞 층의 신호를 뒤 층에 그대로 더해 주는 길."
+   },
+   "family": "vision",
+   "altLabel": {
+    "ko": [
+     "지름길 통로"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/cnn",
+   "type": "Method",
+   "label": {
+    "ko": "합성곱 신경망",
+    "en": "convolutional neural network"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "돋보기 층과 요약 층을 쌓아 그림을 보는 신경망."
+   },
+   "family": "vision",
+   "altLabel": {
+    "ko": [
+     "돋보기 눈"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:limitation/adversarial-example",
+   "type": "Limitation",
+   "label": {
+    "ko": "적대적 예제",
+    "en": "adversarial example"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기계 눈을 속이도록 계산해 넣은 작은 변화."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "카멜레온의 얼룩"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/rnn",
+   "type": "Method",
+   "label": {
+    "ko": "순환 신경망",
+    "en": "recurrent neural network"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "앞에서 본 것을 기억 구슬에 담아 순서대로 하나씩 같은 신경을 돌려 쓰는 신경망."
+   },
+   "family": "sequence",
+   "altLabel": {
+    "ko": [
+     "순환 신경망"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:method/lstm",
+   "type": "Method",
+   "label": {
+    "ko": "LSTM",
+    "en": "LSTM"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기억 상자와 문 셋으로 기억을 지키는 순환 신경망."
+   },
+   "family": "sequence",
+   "altLabel": {
+    "ko": [
+     "기억의 문지기"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "dl"
+   ]
+  },
+  {
+   "id": "lab:concept/embedding",
+   "type": "Concept",
+   "label": {
+    "ko": "임베딩",
+    "en": "embedding"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "낱말을 뜻이 가까울수록 가까이 놓은 숫자 자리."
+   },
+   "family": "language",
+   "altLabel": {
+    "ko": [
+     "의미의 지도"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:limitation/embedding-bias",
+   "type": "Limitation",
+   "label": {
+    "ko": "임베딩 편향",
+    "en": "embedding bias"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기록의 치우침이 지도에 새겨진 것."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "임베딩 편향"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:concept/attention",
+   "type": "Concept",
+   "label": {
+    "ko": "어텐션",
+    "en": "attention"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "지금 처리하는 낱말에 필요한 다른 낱말을 골라 다시 보고 섞는 방법."
+   },
+   "family": "attention",
+   "altLabel": {
+    "ko": [
+     "주의의 시선"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:method/transformer",
+   "type": "Method",
+   "label": {
+    "ko": "트랜스포머",
+    "en": "Transformer"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "모든 낱말이 서로를 동시에 보는 구조."
+   },
+   "family": "attention",
+   "altLabel": {
+    "ko": [
+     "한꺼번에 읽는 열람실"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:limitation/hallucination",
+   "type": "Limitation",
+   "label": {
+    "ko": "환각",
+    "en": "hallucination"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "근거 없는 내용을 그럴듯하게 만들어 내는 것."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "신기루"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:method/rag",
+   "type": "Method",
+   "label": {
+    "ko": "검색 증강 생성",
+    "en": "retrieval-augmented generation"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "답하기 전에 문서를 찾아 함께 넣고 답하기."
+   },
+   "family": "language",
+   "altLabel": {
+    "ko": [
+     "서고 참조술"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:method/ai-agent",
+   "type": "Method",
+   "label": {
+    "ko": "AI 에이전트",
+    "en": "AI agent"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "계획·행동·확인을 되풀이하며 여러 단계 일을 하는 시스템."
+   },
+   "family": "language",
+   "altLabel": {
+    "ko": [
+     "자율 사역마"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:limitation/prompt-injection",
+   "type": "Limitation",
+   "label": {
+    "ko": "프롬프트 인젝션",
+    "en": "prompt injection"
+   },
+   "page": "appendix_glossary",
+   "anchor": "#gt",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "기계가 읽는 자료 속에 숨은 지시가 원래 지시를 밀어내는 것."
+   },
+   "family": "responsible",
+   "altLabel": {
+    "ko": [
+     "가면 쓴 두루마리"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/rule-based",
+   "p": "lab:broader",
+   "o": "lab:topic/rule-vs-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/exception-explosion",
+   "p": "lab:broader",
+   "o": "lab:topic/rule-vs-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/learning-based",
+   "p": "lab:broader",
+   "o": "lab:topic/rule-vs-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/knn",
+   "p": "lab:broader",
+   "o": "lab:topic/knn",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/supervised-learning",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/unsupervised-learning",
+   "p": "lab:broader",
+   "o": "lab:topic/unsupervised-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reinforcement-learning",
+   "p": "lab:broader",
+   "o": "lab:topic/reward",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/reward-hacking",
+   "p": "lab:broader",
+   "o": "lab:topic/reward",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/reward-hacking",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/data-quality",
+   "p": "lab:broader",
+   "o": "lab:topic/generalization",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/metric-gaming",
+   "p": "lab:broader",
+   "o": "lab:topic/accuracy-metrics",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/gradient-descent",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/local-minimum",
+   "p": "lab:broader",
+   "o": "lab:topic/gradient-descent",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/local-minimum",
+   "p": "lab:broader",
+   "o": "lab:topic/calculus-optimization-math",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/momentum",
+   "p": "lab:broader",
+   "o": "lab:topic/momentum-adam",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/overfitting",
+   "p": "lab:broader",
+   "o": "lab:topic/generalization",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/overfitting",
+   "p": "lab:broader",
+   "o": "lab:topic/bias-variance",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/underfitting",
+   "p": "lab:broader",
+   "o": "lab:topic/bias-variance",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/early-stopping",
+   "p": "lab:broader",
+   "o": "lab:topic/early-stopping",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set",
+   "p": "lab:broader",
+   "o": "lab:topic/data-splitting",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/data-leakage",
+   "p": "lab:broader",
+   "o": "lab:topic/data-leakage",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/precision",
+   "p": "lab:broader",
+   "o": "lab:topic/precision-recall",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/recall",
+   "p": "lab:broader",
+   "o": "lab:topic/precision-recall",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/artificial-neuron",
+   "p": "lab:broader",
+   "o": "lab:topic/perceptron",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/activation-function",
+   "p": "lab:broader",
+   "o": "lab:topic/activation-function",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/perceptron",
+   "p": "lab:broader",
+   "o": "lab:topic/perceptron",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:task/xor",
+   "p": "lab:broader",
+   "o": "lab:topic/perceptron",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/backpropagation",
+   "p": "lab:broader",
+   "o": "lab:topic/backpropagation",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/vanishing-gradient",
+   "p": "lab:broader",
+   "o": "lab:topic/backpropagation",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/residual-connection",
+   "p": "lab:broader",
+   "o": "lab:topic/residual-connections",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cnn",
+   "p": "lab:broader",
+   "o": "lab:topic/convolution",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/adversarial-example",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rnn",
+   "p": "lab:broader",
+   "o": "lab:topic/rnn",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lstm",
+   "p": "lab:broader",
+   "o": "lab:topic/lstm-gru",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/embedding-bias",
+   "p": "lab:broader",
+   "o": "lab:topic/fairness",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/embedding-bias",
+   "p": "lab:broader",
+   "o": "lab:topic/word-embedding",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/attention",
+   "p": "lab:broader",
+   "o": "lab:topic/attention-mechanism",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/transformer",
+   "p": "lab:broader",
+   "o": "lab:topic/transformer",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/hallucination",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rag",
+   "p": "lab:broader",
+   "o": "lab:topic/rag",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/ai-agent",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/prompt-injection",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/prompt-injection",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rule-based",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/exception-explosion",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/exception-explosion",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rule-based",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/supervised-learning",
+   "p": "lab:partOf",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/unsupervised-learning",
+   "p": "lab:partOf",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reinforcement-learning",
+   "p": "lab:partOf",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/supervised-learning",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/unsupervised-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/knn",
+   "p": "lab:partOf",
+   "o": "lab:concept/supervised-learning",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/reinforcement-learning",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/reward-hacking",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/data-quality",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/learning-based",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/metric-gaming",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/gradient-descent",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/gradient-descent",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/local-minimum",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/local-minimum",
+   "p": "lab:addressedBy",
+   "o": "lab:method/momentum",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/overfitting",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/underfitting",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/overfitting",
+   "p": "lab:addressedBy",
+   "o": "lab:method/early-stopping",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/test-set",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/data-leakage",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/precision",
+   "p": "lab:contrastsWith",
+   "o": "lab:metric/recall",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/activation-function",
+   "p": "lab:partOf",
+   "o": "lab:concept/artificial-neuron",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/artificial-neuron",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/perceptron",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/perceptron",
+   "p": "lab:hasLimitation",
+   "o": "lab:task/xor",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/gradient-descent",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/backpropagation",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/backpropagation",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/vanishing-gradient",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/vanishing-gradient",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/residual-connection",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/cnn",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/adversarial-example",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/embedding-bias",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/attention",
+   "p": "lab:partOf",
+   "o": "lab:method/transformer",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/transformer",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/hallucination",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/hallucination",
+   "p": "lab:addressedBy",
+   "o": "lab:method/rag",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rag",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/ai-agent",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/ai-agent",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/prompt-injection",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/perceptron",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/backpropagation",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/cnn",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/rnn",
+   "anchor": "#gt",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/rnn",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/attention",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/embedding",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/attention",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/test-set",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/overfitting",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:metric/precision",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/test-set",
+   "anchor": "#gt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/lstm",
+   "p": "lab:partOf",
+   "o": "lab:method/rnn",
+   "anchor": "#gt",
+   "confidence": "high"
+  }
+ ]
+}

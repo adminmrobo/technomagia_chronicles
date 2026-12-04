@@ -476,7 +476,7 @@ w, moves, h = run(L, 20); print("장부 전체 200: 20바퀴 동안 선 옮김",
 # %% scikit-learn의 Perceptron과 비교
 from sklearn.linear_model import Perceptron
 p = Perceptron(random_state=106).fit(common[["redness", "elongation"]], common.name); print("sklearn Perceptron(흔한 사과·배) 정답률", p.score(common[["redness", "elongation"]], common.name))
-</script><pre class="mono"># 테크노마기아 6-4 퍼셉트론 · 코드 1: 흔한 사과·배(선 하나로 나뉨)와 장부 전체(예외형 포함)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 6-4 퍼셉트론 · 코드 1: 흔한 사과·배(선 하나로 나뉨)와 장부 전체(예외형 포함)
 # 갱신 규칙: 틀린 예를 만나면 귀 기울임 += 보폭 × 정답(+1/−1) × 입력, 문턱 += 보폭 × 정답
 # %%
 import numpy as np, pandas as pd

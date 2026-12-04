@@ -634,7 +634,7 @@ for k in (1, 3, 10):
     print(f'k={k:2d}: 답 있는 15개 중 맞음 {d.count("O")} ({d.count("O") / 15:.2f}) · 답 없는 5개 중 "기록 없음" {d.count("N")} · 봉인 쪽지를 들고 온 질문 {sum(any(j in SCROLLS for j in o) for _, o in res)}')
 wrong = ARCHIVE[:]; wrong[1] = '물레방아 날개는 모두 열여섯 개다.'
 res, _ = lookup(3, wrong); print('틀린 쪽지를 넣으면: 맞음', grade(res, ARCHIVE).count('O'), '· 첫 질문의 답:', res[0][0])
-</script><pre class="mono"># 테크노마기아 12장 공방 부록 12-2 — 서고 참조술 (글자 묶음 유사도로 쪽지 찾기)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 12장 공방 부록 12-2 — 서고 참조술 (글자 묶음 유사도로 쪽지 찾기)
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 12장 공용 코드(familiar.py)와 같다.
 
 # 테크노마기아 12장 공방 부록 공용: 사역마 볼트의 장난감 세계

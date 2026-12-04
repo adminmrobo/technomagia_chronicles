@@ -462,7 +462,7 @@ for deg, name in [(1, "직선"), (3, "곡선"), (11, "꼬불꼬불")]:
     c = np.polyfit(tr.size_cm - 7.4, tr.weight_g, deg)
     e1 = np.abs(np.polyval(c, tr.size_cm - 7.4) - tr.weight_g).mean(); e2 = np.abs(np.polyval(c, nw.size_cm - 7.4) - nw.weight_g).mean()
     print(f"{name:5s}: 연습 오차 {e1:5.1f} g · 새 점 오차 {e2:5.1f} g")
-</script><pre class="mono"># 테크노마기아 4-5 선 세 개 · 코드 1: 직선(1차)·곡선(3차)·꼬불꼬불(11차)로 사과 무게 맞추기
+</script><pre class="mono" data-i18n-skip># 테크노마기아 4-5 선 세 개 · 코드 1: 직선(1차)·곡선(3차)·꼬불꼬불(11차)로 사과 무게 맞추기
 # 하는 일: 2장 장부의 사과 중 지름이 고르게 퍼진 12개로 선을 맞추고, 그 사이의 새 사과 6개로 오차를 잰다. 다항식 식은 이 코드 안에서만 쓴다.
 # %%
 import numpy as np, pandas as pd

@@ -458,7 +458,7 @@ one = [KNeighborsClassifier(5).fit(X(L.iloc[a]), L.name.iloc[a]).score(X(L.iloc[
 print("한 번 나누기 10회:", [round(v, 3) for v in one], " 범위", min(one), "~", max(one))
 cv = cross_val_score(KNeighborsClassifier(5), X(L), L.name, cv=StratifiedKFold(5, shuffle=True, random_state=105))
 print("5겹:", cv.round(3), " 평균", round(cv.mean(), 3), " 흔들림 ±", round(cv.std(), 3))
-</script><pre class="mono"># 테크노마기아 5-5 돌려 가며 보는 시험 · 코드 1: 한 번 나누기 10회와 5겹 교차 검증
+</script><pre class="mono" data-i18n-skip># 테크노마기아 5-5 돌려 가며 보는 시험 · 코드 1: 한 번 나누기 10회와 5겹 교차 검증
 # %%
 import numpy as np, pandas as pd
 from sklearn.model_selection import train_test_split, StratifiedKFold

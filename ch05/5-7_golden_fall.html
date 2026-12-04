@@ -468,7 +468,7 @@ print("섞어 나눔, 누수 없음 :", run(shuffled=True))
 print("시간 순서, 누수 없음 :", run())
 print("섞어 나눔 + 앞뒤 평균(점술사가 보고한 점수):", run(leak=True, shuffled=True))
 print("※ 시간 순서 본시험에서는 '내일 값'이 아직 없어서 앞뒤 평균을 만들 수 없다.")
-</script><pre class="mono"># 테크노마기아 5-7 황금 장부의 몰락 · 코드 1: 섞어 나누기 대 시간 순서, 미래를 품은 살피는 점
+</script><pre class="mono" data-i18n-skip># 테크노마기아 5-7 황금 장부의 몰락 · 코드 1: 섞어 나누기 대 시간 순서, 미래를 품은 살피는 점
 # 이 코드는 교육용이며 투자 자문이 아닙니다.
 # %%
 import numpy as np, pandas as pd
@@ -520,7 +520,7 @@ hit = lambda w, days: np.mean([np.sign(w @ dx[t - 5:t]) == np.sign(dx[t]) for t 
 past = [hit(w, range(5, 239)) for w in W]; fut = [hit(w, range(239, 299)) for w in W]; b = int(np.argmax(past))
 print(f"과거 최고 전략 #{b}: 과거 오르내림 맞힘 {past[b]:.3f} → 미래 {fut[b]:.3f}")
 print("전략 100개 미래 평균", round(np.mean(fut), 3))
-</script><pre class="mono"># 테크노마기아 5-7 ③ · 코드 2: 무작위 전략 100개 중 과거 최고의 미래
+</script><pre class="mono" data-i18n-skip># 테크노마기아 5-7 ③ · 코드 2: 무작위 전략 100개 중 과거 최고의 미래
 # %%
 import numpy as np, pandas as pd
 from sklearn.model_selection import train_test_split

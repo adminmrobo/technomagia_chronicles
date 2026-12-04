@@ -541,7 +541,7 @@ for L in (10, 50, 200, 1000):
     X, y, _ = clue_task(L, 64, np.random.default_rng(1)); t0 = time.perf_counter(); forward('lstm', P, X)
     print(f'실 {L + 2}칸: 걸음 {X.shape[1]}, 앞으로 계산 {1000 * (time.perf_counter() - t0):.1f} ms')
 for kind in ('rnn', 'lstm', 'gru'): print('거리 200', kind, round(clue_acc(kind, 16, 200)[0], 3))
-</script><pre class="mono"># 테크노마기아 9장 공방 부록 9-6 — 한 칸씩 걷기 · 아주 긴 실
+</script><pre class="mono" data-i18n-skip># 테크노마기아 9장 공방 부록 9-6 — 한 칸씩 걷기 · 아주 긴 실
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 9장 공용 코드(seq.py)와 같다.
 
 # 테크노마기아 9장 공방 부록 공용: numpy로 짠 기억 구슬(RNN) · 기억의 문지기(LSTM) · 가벼운 문지기(GRU)

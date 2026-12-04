@@ -557,7 +557,7 @@ for n in (50, 150, 600):
     t1 = sum(bool(B.get(a)) and B[a].most_common(1)[0][0] == b for a, b in pairs)
     t3 = sum(b in [w for w, _ in B.get(a, Counter()).most_common(3)] for a, b in pairs)
     print(f'장부 {n}문장: 상위 1개 {t1 / 1000:.3f}, 상위 3개 {t3 / 1000:.3f}')
-</script><pre class="mono"># 테크노마기아 10장 공방 부록 10-6 — 다음 말 맞히기 (두 낱말 이어짐 장부)
+</script><pre class="mono" data-i18n-skip># 테크노마기아 10장 공방 부록 10-6 — 다음 말 맞히기 (두 낱말 이어짐 장부)
 # 파일 하나로 실행된다(numpy만 필요). 앞부분은 10장 공용 코드(words.py)와 같다.
 
 # 테크노마기아 10장 공방 부록 공용: 합성 연대기 장부 만들기 → 함께 나온 횟수 → PPMI → SVD(의미의 지도)
