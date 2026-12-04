@@ -355,7 +355,7 @@ def page_html(ch, mod, pg, idx):
     secEx = (f'<section id="export" class="win"><span class="tag">온톨로지·서지 꾸러미</span><p class="small">이 페이지의 지식 색인(JSON-LD)과 레퍼런스(CSL-JSON)를 내려받을 수 있다.</p>'
              f'<div class="ctrl"><button class="btn" type="button" data-dl="kg-ld" data-name="{pg["slug"]}.jsonld">JSON-LD</button><button class="btn" type="button" data-dl="kg-raw" data-name="{pg["slug"]}.kg.json">지식 색인 JSON</button><button class="btn" type="button" data-dl="refs-csl" data-name="{pg["slug"]}.csl.json">CSL-JSON</button></div>'
              f'<p class="small">인용: {esc(meta["suggestedCitation"])}</p></section>')
-    footer = (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]}) · <a href="{SITE["home"]}">ahnboat.xyz</a></p>'
+    footer = (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]}) · <a href="{SITE["home"]}">ahnboat.xyz</a> · <a href="https://adminmrobo.github.io/ahn_boat_lab_town/">🛗 AHNBOAT 랩타운</a></p>'
               f'<p><b>설명용 모형인 것</b>: {C["models"][0]} <b>실제 계산</b>: {C["models"][1]}</p>'
               f'<p>글·코드 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> — 표기 예: “{SITE["author"]}, 「{SITE["title"]}」, CC BY-NC 4.0”. '
               f'캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p></div></footer>')

@@ -19,7 +19,7 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
     hero_img = (f'<img src="{cov}" alt="테크노마기아 연대기 표지">' if cov else
                 '<canvas class="pixel" width="320" height="180" data-cover="0" aria-label="표지(대체 그림)"></canvas><span class="ph">표지 그림 준비 중 · art/gen/cover_index.webp</span>')
     nav = ('<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a>'
-           '<div class="links"><a href="#prologue">프롤로그</a><a href="#party">파티</a><a href="#map">세계지도</a><a href="#quests">퀘스트 목록</a><a href="#how">읽는 법</a><a href="epilogue.html">에필로그</a><a href="journal.html">모험 일지</a><a href="answers.html">교육자</a></div>'
+           '<div class="links"><a href="#prologue">프롤로그</a><a href="#party">파티</a><a href="#map">세계지도</a><a href="#quests">퀘스트 목록</a><a href="#how">읽는 법</a><a href="epilogue.html">에필로그</a><a href="journal.html">모험 일지</a><a href="https://adminmrobo.github.io/ahn_boat_lab_town/">랩타운</a><a href="answers.html">교육자</a></div>'
            '<div class="hud"><span>CLEAR <b id="clearCount">0</b>/12</span><span id="langSw"></span></div></div></nav>')
     cover = f'<header class="cover"><div class="art">{hero_img}</div></header>'
     first = next((c for c in CHAPTERS if c['n'] in built), None)
@@ -28,7 +28,8 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
             f'<h1>{SITE["title"]}</h1><p class="lead">{esc(SITE["tagline"])} 수식 한 줄 없이, 퀘스트와 보스전으로 머신러닝·딥러닝·언어모델의 원리를 배운다.</p>'
             f'<p class="byline">글 · {SITE["author"]} ({SITE["org"]}) · 이론 원전 <a href="{SITE["home"]}">ahnboat.xyz</a></p>'
             f'<div class="kpis"><div class="kpi"><b>3</b><span>길드 (지역)</span></div><div class="kpi"><b>12</b><span>퀘스트 (장)</span></div><div class="kpi"><b>12</b><span>보스</span></div><div class="kpi"><b>7</b><span>전이한 파티</span></div></div>'
-            f'<p><a class="btn gold" href="{start}">모험 시작 ▶</a> <a class="btn" href="#map">세계지도 보기</a></p></header>')
+            f'<p><a class="btn gold" href="{start}">모험 시작 ▶</a> <a class="btn" href="#map">세계지도 보기</a></p>'
+            f'<aside class="prereq">🌀 <b>여기로 오는 길</b> — 사고가 난 곳은 <a href="https://adminmrobo.github.io/ahn_boat_lab_town/">AHNBOAT 랩타운</a> 지하 1층 서버실 안쪽의 차원 게이트다(엘리베이터 B4로도 온다). 에필로그의 귀환의 문을 열면 다시 랩타운 연구실로 돌아간다.</aside></header>')
     pro = ''.join(
         f'<div class="say who-{w}{" r" if i % 2 else ""}">{pf(w, e)}<div class="box"><span class="nm">{CAST[w]["name"]}</span><p>{esc(t)}</p></div></div>'
         for i, (w, e, t) in enumerate(PROLOGUE))
@@ -77,7 +78,7 @@ def index_body(SITE, CAST, ORDER, PARTS, CHAPTERS, built, art, boss_svg, pf):
            '<li><b>A 공방 부록</b> — 직접 돌려 보는 파이썬 코드(Colab). 본문에는 수식·코드가 없다.</li><li><b>B AI와 함께</b> — 복습·응용·수업 준비·코드 바꾸기 프롬프트 4종.</li>'
            '<li><b>C 용어 · D 비유 · E 레퍼런스 · F 교육자 TIP</b> — 비유가 틀리는 지점과 원전(ahnboat.xyz)까지.</li></ul>'
            '<p class="small">진행 상황은 이 브라우저에만 저장된다. 다른 기기에서는 처음부터 시작한다.</p></section>')
-    footer = (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]}) · <a href="{SITE["home"]}">ahnboat.xyz</a> · <a href="{SITE["repo"]}">GitHub</a></p>'
+    footer = (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]}) · <a href="{SITE["home"]}">ahnboat.xyz</a> · <a href="{SITE["repo"]}">GitHub</a> · <a href="https://adminmrobo.github.io/ahn_boat_lab_town/">🛗 AHNBOAT 랩타운으로</a></p>'
               '<p>글·코드 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. 캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p></div></footer>')
     body = nav + cover + f'<main class="wrap">{hero}{prologue}{party}{world}{quests}{how}</main>' + footer
     datas = (f'<script type="application/json" id="map-data">{json.dumps(mapdata, ensure_ascii=False)}</script>'

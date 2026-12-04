@@ -15,7 +15,7 @@ def hub_nav(crumb, links):
 def foot(SITE):
     return (f'<footer><div class="wrap"><p><b>{SITE["title"]}</b> · 글 {SITE["author"]} ({SITE["org"]})</p>'
             '<p>글·코드 CC BY-NC 4.0. 캐릭터(박사·하루·초파리 연구원·주판봇·시아·모아·X1~X3)의 이름·설정·그림은 저작권자 허락 없이 사용할 수 없다.</p>'
-            '<p><a href="answers.html">교육자용 정답</a> · <a href="appendix_glossary.html">용어 사전</a> · <a href="teacher.html">교사용 집계</a> · <a href="epilogue.html">에필로그</a> · <a href="https://adminmrobo.github.io/Automate_prompt_lab/" target="_blank" rel="noopener">LLM의 마법 주문서</a></p></div></footer>')
+            '<p><a href="answers.html">교육자용 정답</a> · <a href="appendix_glossary.html">용어 사전</a> · <a href="teacher.html">교사용 집계</a> · <a href="epilogue.html">에필로그</a> · <a href="https://adminmrobo.github.io/Automate_prompt_lab/" target="_blank" rel="noopener">LLM의 마법 주문서</a> · <a href="https://adminmrobo.github.io/ahn_boat_lab_town/">🛗 AHNBOAT 랩타운</a></p></div></footer>')
 
 
 # ───────────── 에필로그 ─────────────
@@ -35,7 +35,7 @@ EPI = [
     ('haru', 'E05', '그래서 우리가 할 수 있는 건… 숫자로 재 보고, 정직하게 시험하고, 모르면 모른다고 하는 거네요.', True),
     ('npc', '로고스', 'E', '바로 그것이 견습생을 마법사로 만든다. 기계를 믿는 자가 아니라, 기계를 시험할 줄 아는 자가 마법사다.'),
     ('gate', ),
-    ('scene', '문이 열리자 익숙한 연구실 냄새가 흘러들었다. 형광등, 커피, 낡은 서버의 웅웅거림. 볼트가 마지막으로 하루의 발목에 몸을 비볐다.'),
+    ('scene', '문이 열리자 익숙한 연구실 냄새가 흘러들었다. 형광등, 커피, 낡은 서버의 웅웅거림 — 랩타운 지하 1층 서버실이다. 볼트가 마지막으로 하루의 발목에 몸을 비볐다.'),
     ('sia', 'E01', '지도는 여기서 끝나요. 하지만 지도 밖에도 길은 있어요.', False),
     ('moa', 'E01', '쉽게 말하면, 기계에게 맡겨도 되는 건 "일"이고, 맡기면 안 되는 건 "의심"이에요!', True),
     ('scene', '문이 닫히기 직전, 서고 그림자 속에 낯선 세 사람의 실루엣이 잠깐 비쳤다가 사라졌다. 아무도 그들을 보지 못했다. 초파리만 빼고.'),
@@ -71,7 +71,7 @@ def build_epilogue(SITE, CHAPTERS, FINISH, say, art, wrap_html, TMJS):
             (f'<section class="win" id="final" hidden><span class="tag">FINAL</span><div class="finbox"><img src="{r5}" alt="테크노마기아의 마법사 하루"><div><div class="jlv">테크노마기아의 마법사</div>'
              '<p>기계를 믿는 자가 아니라, 기계를 시험할 줄 아는 자.</p><p class="small">이 칭호는 모험 일지의 레벨과 따로, 이 문을 연 사람에게 주는 이야기 속 칭호다.</p>'
              '<p>문 밖에서 쓸 첫 주문서: <a href="https://adminmrobo.github.io/Automate_prompt_lab/" target="_blank" rel="noopener">「LLM의 마법 주문서 — Automate Anything」</a> — 목표를 먼저 묻고, 판단 기준을 세우고, 승인 전에는 멈추는 주문서.</p>'
-             '<div class="navbtns"><a class="btn" href="journal.html">모험 일지 보기</a><a class="btn gold" href="index.html#map">세계지도로</a></div></div></div></section>' if r5 else '') +
+             '<div class="navbtns"><a class="btn gold" href="https://adminmrobo.github.io/ahn_boat_lab_town/">🛗 랩타운 연구실로 돌아가기</a><a class="btn" href="journal.html">모험 일지 보기</a><a class="btn" href="index.html#map">세계지도로</a></div></div></div></section>' if r5 else '') +
             '</main>' + foot(SITE))
     data = {'chapters': [{'n': c['n'], 'dir': c['dir']} for c in CHAPTERS]}
     js = TMJS + '\n' + EPI_JS
