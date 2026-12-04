@@ -11,7 +11,7 @@
 import io, json, os, sys, zipfile
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-SIZE = {'표지': (1280, 720, 82), '보스': (512, 512, 86), '지도': (160, 160, 90), '장면': (960, 540, 80), '필살기': (1280, 720, 82), '스킬': (360, 360, 86), '계급': (400, 600, 88)}
+SIZE = {'표지': (1280, 720, 82), '보스': (512, 512, 86), '지도': (160, 160, 90), '장면': (960, 540, 80), '필살기': (1280, 720, 82), '스킬': (360, 360, 86), '계급': (400, 600, 88), '만화': (720, 720, 84), '특전': (1280, 720, 84)}
 
 
 def fit(im, w, h):
@@ -51,6 +51,11 @@ def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     jobs = {j['key']: j for j in (json.loads(l) for l in open(os.path.join(ROOT, 'art', 'pack', 'jobs.jsonl'), encoding='utf-8') if l.strip())}
+    p2 = os.path.join(ROOT, 'art', 'pack2', 'jobs.jsonl')   # 4컷 만화(cm_*)·보너스 특전(bonus_*) — gpt-image-guide 형식
+    if os.path.exists(p2):
+        for l in open(p2, encoding='utf-8'):
+            if l.strip():
+                j = json.loads(l); j['use'] = '만화' if j['key'].startswith('cm_') else '특전'; jobs[j['key']] = j
     os.makedirs(os.path.join(ROOT, 'art', 'gen'), exist_ok=True)
     done, skip = 0, []
     for key, raw in sources(sys.argv[1]):

@@ -175,6 +175,37 @@ function initFold(){
   document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openTo(a.getAttribute('href')); });
 }
 
+
+/* ── 보너스 특전: 그 장 보스를 쓰러뜨리면 열린다 ── */
+function bonusOpen(n){
+  var s = TM.xp(), pre = 'ch' + (n < 10 ? '0' : '') + n + '/';
+  return Object.keys(s.boss).some(function(k){ return k.indexOf(pre) === 0 && s.boss[k] === 'F'; });
+}
+TM.bonusOpen = bonusOpen;
+function initBonus(){
+  var b = TM.$('#bonus'); if(!b) return; var n = +b.getAttribute('data-ch');
+  if(bonusOpen(n)) b.classList.remove('locked');
+  var figs = TM.$$('.bn-f', b);
+  figs.forEach(function(f, i){ f.tabIndex = 0; var open = function(){ if(!b.classList.contains('locked')) lightbox(figs, i); };
+    f.addEventListener('click', open); f.addEventListener('keydown', function(e){ if(e.key === 'Enter') open(); }); });
+}
+TM.unlockBonus = function(){
+  var b = TM.$('#bonus'); if(!b || !b.classList.contains('locked')) return;
+  b.classList.remove('locked'); b.classList.add('unlocking');
+  toast('보너스 특전 일러스트 ' + TM.$$('.bn-f', b).length + '장 해금!', 'gold');
+};
+function lightbox(figs, i){
+  var ov = TM.el('div', {id:'tm-lb', role:'dialog', 'aria-label':'특전 그림 크게 보기'}), img = TM.el('img'), cap = TM.el('p');
+  var show = function(){ var f = figs[i], im = TM.$('img', f); img.src = im.src; img.alt = im.alt; cap.textContent = (i + 1) + ' / ' + figs.length + ' · ' + TM.$('figcaption', f).textContent; };
+  var prev = TM.el('button', {'class':'btn', type:'button', text:'◀ 이전'}), next = TM.el('button', {'class':'btn', type:'button', text:'다음 ▶'}), close = TM.el('button', {'class':'btn gold', type:'button', text:'닫기'});
+  ov.appendChild(img); ov.appendChild(cap); ov.appendChild(TM.el('div', {'class':'ctrl'}, [prev, close, next])); document.body.appendChild(ov); show(); close.focus();
+  var end = function(){ ov.remove(); document.removeEventListener('keydown', key); };
+  var key = function(e){ if(e.key === 'Escape') end(); if(e.key === 'ArrowLeft'){ i = (i + figs.length - 1) % figs.length; show(); } if(e.key === 'ArrowRight'){ i = (i + 1) % figs.length; show(); } };
+  prev.onclick = function(){ i = (i + figs.length - 1) % figs.length; show(); }; next.onclick = function(){ i = (i + 1) % figs.length; show(); }; close.onclick = end;
+  ov.addEventListener('click', function(e){ if(e.target === ov) end(); }); document.addEventListener('keydown', key);
+}
+TM.lightbox = lightbox;
+
 /* 용어 말풍선 */
 function initGlossary(){
   var GL = {};
@@ -309,7 +340,7 @@ TM.duel = function(root, cfg){
     if(cfg.onResult) cfg.onResult(code, res);
     var pid = document.body.getAttribute('data-page'), RANKC = {F:3, C:2, D:2, R:1, X:0};
     var keep = function(s){ var o = s.boss[pid]; if(o == null || RANKC[code] > RANKC[o]) s.boss[pid] = code; };
-    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, '보스 격파!', keep); done(); }); });
+    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, '보스 격파!', keep); var s2 = TM.xp(); keep(s2); TM.store.set('tm-xp', s2); TM.unlockBonus(); done(); }); });
     else if(code === 'D' || code === 'C') TM.gain('bossd:' + pid, 40, '보스전 판정', keep);
     else { var s1 = TM.xp(); keep(s1); TM.store.set('tm-xp', s1); if(code === 'X') toast('실격 — 경험치 없음', 'bad'); }
   });
@@ -370,7 +401,7 @@ TM.knn = function(data, x, y, k){
 };
 
 document.addEventListener('DOMContentLoaded', function(){
-  initLv(); initFold(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
+  initLv(); initFold(); initBonus(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
   (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
   initKbCanvas();
 });

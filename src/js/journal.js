@@ -58,6 +58,14 @@ function render(){
       + '<b>' + (on ? esc(c.skill.name) : '??? (' + c.n + '장)') + '</b><p>' + (on ? esc(c.skill.front) : esc(c.boss) + '를 쓰러뜨리고 카드를 얻자') + '</p>'
       + (on ? '<p class="small" style="color:var(--gold)">필살기 「' + esc(c.finish) + '」</p>' : '') + '</div>';
   }).join('');
+  /* 특전 갤러리 */
+  var gal = TM.$('#jgal'), gh = '', opened = 0;
+  SITE.chapters.forEach(function(c){
+    if(!TM.bonusOpen(c.n)) return; opened++;
+    (c.bonus || []).forEach(function(t, k){ if(!c.bonusImg[k]) return; gh += '<figure class="bn-f"><img src="art/gen/bonus_ch' + (c.n < 10 ? '0' : '') + c.n + '_' + (k + 1) + '.webp" alt="' + esc(t) + '" loading="lazy"><figcaption>' + c.n + '장 · ' + esc(t) + '</figcaption></figure>'; });
+  });
+  gal.innerHTML = gh || '<p class="small">아직 열린 특전이 없다. 첫 보스를 쓰러뜨려 보자!</p>';
+  var figs = TM.$$('.bn-f', gal); figs.forEach(function(f, i){ f.addEventListener('click', function(){ TM.lightbox(figs, i); }); });
   /* 핵심 노트 */
   TM.$('#jnotes').innerHTML = SITE.chapters.map(function(c){
     return '<details class="appx"><summary>' + c.n + '장 · ' + esc(c.title) + '</summary><div class="in">' + c.pages.map(function(p){

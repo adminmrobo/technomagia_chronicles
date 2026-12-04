@@ -12,6 +12,32 @@ from tm_site import SITE, CAST, CAST_ORDER, PARTS, CHAPTERS, AHNBOAT  # noqa: E4
 sys.path.insert(0, os.path.join(SRC, 'content'))
 from scenes import FINISH, TITLES  # noqa: E402
 import spellbook as SPB  # noqa: E402
+import comics as CMX  # noqa: E402
+SPK = {'gear': ('기어하르트', 'npc'), 'selene': ('셀레네', 'npc'), 'logos': ('로고스', 'npc')}
+
+
+def comic_block(pid):
+    cm = CMX.C.get(pid)
+    if not cm:
+        return ''
+    cells = ''
+    for k, (_, ws, lines) in enumerate(cm['panels'], 1):
+        img = art(f'cm_{pid}_{k}')
+        bubs = ''.join(f'<p class="bub who-{SPK[w][1] if w in SPK else w}{" r" if i % 2 else ""}"><b>{SPK[w][0] if w in SPK else CAST[w]["name"]}</b>{esc(t)}</p>' for i, (w, t) in enumerate(lines))
+        pic = f'<img src="{img}" alt="{esc(cm["title"])} {k}컷" loading="lazy">' if img else f'<div class="cm-ph" aria-hidden="true">{k}컷 · 그림 준비 중</div>'
+        cells += f'<figure class="cm-p"><span class="cm-n">{k}</span>{pic}<div class="bubs">{bubs}</div></figure>'
+    return f'<section class="win comic" id="comic"><span class="tag">4컷 만화 · {esc(cm["title"])}</span><div class="cm-grid">{cells}</div></section>'
+
+
+def bonus_block(n, pid):
+    items = CMX.B.get(n, [])
+    figs = ''.join(f'<figure class="bn-f" data-i="{k}"><img src="{art(f"bonus_ch{n:02d}_{k}")}" alt="{esc(t)}" loading="lazy"><figcaption>{esc(t)}</figcaption></figure>'
+                   for k, (t, _, _) in enumerate(items, 1) if art(f'bonus_ch{n:02d}_{k}'))
+    if not figs:
+        return ''
+    return (f'<section class="win bonus locked" id="bonus" data-ch="{n}"><span class="tag">보너스 특전 · {n}장 일러스트</span>'
+            '<p class="bn-lock">🔒 보스를 쓰러뜨리면 열린다. 수고한 견습생을 위한 그림 선물.</p>'
+            f'<p class="bn-open small">수고했다, 견습생! 이번 장에서 벌어진 일을 그림으로 모았다. 눌러서 크게 보기.</p><div class="bn-grid">{figs}</div></section>')
 PAGEINFO = {}
 
 FONTS = ('<link rel="preconnect" href="https://cdn.jsdelivr.net">'
@@ -357,7 +383,7 @@ def page_html(ch, mod, pg, idx):
         spell = (f'<aside class="spellbook"><div class="sb-ic" aria-hidden="true">📜</div><div><span class="px small">마법 주문서와 잇기 · {esc(stp)}</span>'
                  f'<p>{esc(why)}</p><a class="btn gold" href="{SPB.BASE}{tail}" target="_blank" rel="noopener">「{SPB.TITLE}」 펼치기 ↗</a></div></aside>')
     appx = '<p class="appx-head">더 알아보기 — 부록 (눌러서 펼치기)</p>' + ''.join(fold(x) for x in (secA, secB, secC, secD, secE, secF, secKG, secEx))
-    body = (nav + cover + f'<main class="wrap">{hero}{dungeon(ch, pid)}{brief}{labs}{spell}{limits}{bossfight}{skill}{outro}{appx}</main>' + footer)
+    body = (nav + cover + f'<main class="wrap">{hero}{dungeon(ch, pid)}{brief}{comic_block(pid)}{labs}{spell}{limits}{bossfight}{skill}{bonus_block(ch['n'], pid) if pg.get('boss_fight') else ''}{outro}{appx}</main>' + footer)
     js = TMJS + '\n' + COVERJS + '\n' + open(os.path.join(SRC, 'js', C['js']), encoding='utf-8').read()
     title = f'{pg["title"]} — {pg["sub"]} · 테크노마기아 {pid}'
     return wrap_html(title, f'{SITE["title"]} {pid}: {plain(pg["lead"])[:140]}', url, body, datas, js, part, pg['slug'], ch['dir'], f'{ch["dir"]}/{pid}', extra_faces=DUEL_FACES if pg.get('duel') else None)
@@ -397,7 +423,8 @@ def site_json():
         mod = load(c['dir'])
         site['chapters'].append({'n': c['n'], 'dir': c['dir'], 'title': c['title'], 'boss': c['boss'], 'bkey': c['bkey'], 'part': c['part'], 'spot': c['spot'],
                                  'pages': PAGEINFO[c['n']], 'skill': {'id': mod.CHAPTER['skill']['id'], 'name': mod.CHAPTER['skill']['name'], 'front': mod.CHAPTER['skill']['front']},
-                                 'finish': FINISH[c['n']][0]})
+                                 'finish': FINISH[c['n']][0], 'bonus': [t for t, _, _ in CMX.B.get(c['n'], [])],
+                                 'bonusImg': [bool(art('bonus_ch%02d_%d' % (c['n'], k))) for k in range(1, len(CMX.B.get(c['n'], [])) + 1)]})
     return site
 
 
@@ -405,7 +432,7 @@ def build_journal():
     ART_PREFIX[0] = ''
     site = site_json()
     nav = ('<div id="readbar"></div><nav class="top" aria-label="메뉴"><div class="in"><a class="brand" href="index.html"><span class="gem"></span>테크노마기아 연대기</a><span class="crumb">모험 일지</span>'
-           '<div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#notes">핵심 노트</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div>'
+           '<div class="links"><a href="#profile">상태</a><a href="#board">퀘스트 현황</a><a href="#cards">스킬 카드</a><a href="#gallery">특전 갤러리</a><a href="#notes">핵심 노트</a><a href="#log">최근 기록</a><a href="index.html#map">세계지도</a></div>'
            '<div class="hud"><span id="langSw"></span></div></div></nav>')
     body = (nav + '<main class="wrap">'
             '<header class="hero"><div class="kicker">ADVENTURE LOG</div><h1>모험 일지</h1><p class="lead">읽은 방, 해 본 실습, 맞힌 퀴즈, 쓰러뜨린 보스가 경험치가 된다. 레벨이 오를 때마다 하루의 칭호가 바뀐다.</p>'
@@ -417,6 +444,7 @@ def build_journal():
             '<p class="small">탐험=읽은 방 · 실습=해 본 실습 · 지식=맞힌 퀴즈 · 정확=처음 답한 퀴즈의 정답률 · 전투=쓰러뜨린 보스 · 수집=스킬 카드</p></div>'
             '<div class="tblwrap"><table class="qboard" id="jboard"></table></div></div></section>'
             '<section id="cards" class="win guild"><span class="tag">스킬 카드 수집</span><div class="cards" id="jcards"></div></section>'
+            '<section id="gallery" class="win guild"><span class="tag">특전 갤러리</span><p class="small">보스를 쓰러뜨린 장의 보너스 일러스트가 여기에 모인다. 눌러서 크게 보기.</p><div class="bn-grid" id="jgal"></div></section>'
             '<section id="notes" class="win"><span class="tag">핵심 노트 — 장마다 5분 복습</span><p class="small">방마다 박사의 핵심 3줄과 모아의 한 줄을 모았다. 장을 눌러 펼친다.</p><div id="jnotes"></div></section>'
             '<section id="log" class="win"><span class="tag">최근 기록</span><ul class="jlog" id="jlog"></ul>'
             '<div class="ctrl" style="margin-top:12px"><button class="btn" type="button" id="jexp">기록 내보내기</button><label class="btn" style="cursor:pointer">불러오기<input type="file" id="jimp" accept=".json,application/json" hidden></label>'
