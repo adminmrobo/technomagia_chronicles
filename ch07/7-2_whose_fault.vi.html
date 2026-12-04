@@ -1,0 +1,1324 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "7-2_whose_fault.html", "en": "7-2_whose_fault.en.html", "zh": "7-2_whose_fault.zh.html", "ja": "7-2_whose_fault.ja.html", "uz": "7-2_whose_fault.uz.html", "ru": "7-2_whose_fault.ru.html", "vi": "7-2_whose_fault.vi.html"}, "cur": "vi", "auto": true, "key": "technomagia_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lỗi của ai — vấn đề nảy sinh khi núm vặn nhiều lên · Technomagia 7-2</title><meta name="description" content="Biên niên sử Technomagia 7-2: Haru làm một mạng mới với các núm vặn đặt ngẫu nhiên. Ra một viên bi sai. Nhưng không biết là do núm nào trong chín núm."><link rel="canonical" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html"><link rel="alternate" hreflang="ko" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html"><link rel="alternate" hreflang="en" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.en.html"><link rel="alternate" hreflang="zh" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.zh.html"><link rel="alternate" hreflang="ja" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.ja.html"><link rel="alternate" hreflang="uz" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.uz.html"><link rel="alternate" hreflang="ru" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.ru.html"><link rel="alternate" hreflang="vi" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.vi.html"><link rel="alternate" hreflang="x-default" href="https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html"><meta property="og:title" content="Lỗi của ai — vấn đề nảy sinh khi núm vặn nhiều lên · Technomagia 7-2"><meta property="og:description" content="Biên niên sử Technomagia 7-2: Haru làm một mạng mới với các núm vặn đặt ngẫu nhiên. Ra một viên bi sai. Nhưng không biết là do núm nào trong chín núm."><meta property="og:type" content="article"><meta name="theme-color" content="#0b0f1e"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap"><style>/* 테크노마기아 연대기 — 어두운 JRPG 게임 UI (build.py가 각 HTML에 인라인으로 넣는다)
+   원칙: 바탕은 남색 섞인 검정, 창은 짙은 남색 + 밝은 테두리. 실습 판(.panel)과 캔버스는 양피지(밝은 바탕) 그대로 둔다. */
+:root{
+  --bg:#0b0d1a; --bg2:#12152b; --win:#151a33; --win2:#1f2650; --ink:#f1f2f8; --dim:#cdd2ea; --mute:#a9b0cf; --head:#f4d98c;
+  --frame:#8d9be8; --frame-d:#2a3163; --shadow:#04050c; --grid:rgba(141,155,232,.05);
+  --ok:#43d695; --bad:#ff6b6b; --warn:#f2b54a; --quiz:#7fb0ff; --proc:#ff7ab8; --gold:#f2c94c; --gold-bg:#ffd34d;
+  --guild:#e8964d; --guild-l:rgba(232,150,77,.12);
+  --ins:rgba(255,255,255,.04); --ins-g:rgba(67,214,149,.12); --ins-r:rgba(255,107,107,.12); --ins-a:rgba(242,181,74,.12);
+  --c-haru:#ff7aa8; --c-doctor:#b48cff; --c-fruitfly:#ff7366; --c-jupanbot:#43d695; --c-sia:#aab4dc; --c-moa:#ffad4d; --c-npc:#dcae63; --c-x:#9aa0b8;
+  --px:"Galmuri11","IBM Plex Sans","Galmuri9",ui-monospace,monospace;
+  --tx:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+/* 양피지 판: 실습·캔버스 영역은 밝은 바탕 색 체계를 그대로 쓴다 */
+.panel,.parch{--win:#fbf6e8; --win2:#efe6cf; --ink:#141a33; --dim:#36406a; --mute:#59618a; --head:#1f2a52; --frame:#1f2a52; --frame-d:#c9bfa3;
+  --ok:#17905a; --bad:#cf3a3a; --warn:#a86a00; --quiz:#2a62c9; --gold:#b07800; --guild-l:#f6ead2;
+  --ins:#f3eedf; --ins-g:#e3f4ea; --ins-r:#fbe6e4; --ins-a:#fbf0d4;
+  --c-haru:#d43f78; --c-doctor:#7a48cc; --c-fruitfly:#cc3326; --c-jupanbot:#13865a; --c-sia:#56607e; --c-moa:#c06400; --c-npc:#8f6224;
+  color:var(--ink); color-scheme:light}
+.part2{--guild:#43d695;--guild-l:rgba(67,214,149,.12)}
+.part3{--guild:#7f9bff;--guild-l:rgba(127,155,255,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:18px/1.85 var(--tx);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+a{color:var(--quiz)}
+img,canvas,svg{max-width:100%}
+canvas.pixel,img.pixel{image-rendering:pixelated}
+h1,h2,h3,.px{font-family:var(--px);letter-spacing:.01em;font-weight:400;color:var(--head)}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.3;margin:.2em 0}
+h2{font-size:clamp(20px,3vw,26px);line-height:1.35;margin:0}
+h3{font-size:19px;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+b,strong{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sub{color:var(--dim);margin:.3em 0 1em}
+.small{font-size:14.5px;color:var(--dim)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+
+/* ── 게임 창 (흰 창 + 남색 픽셀 테두리 + 각진 그림자) ── */
+.win{position:relative;background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow),0 0 0 1px #000 inset;padding:20px 20px 16px;margin:30px 0 26px}
+.win.thin{padding:12px 14px}
+.win>.tag{position:absolute;top:-15px;left:14px;background:var(--frame);color:#0b0d1a;font:14.5px var(--px);padding:3px 10px}
+.win.guild{border-color:var(--frame)}
+.win.guild>.tag{background:var(--guild)}
+.win.bosswin{border-color:var(--bad);box-shadow:5px 5px 0 var(--shadow),0 0 18px rgba(255,107,107,.25)}
+.win.bosswin>.tag{background:var(--bad)}
+
+/* ── HUD 상단 메뉴 ── */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.96);border-bottom:3px solid var(--frame)}
+nav.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px}
+nav.top .brand{font:16.5px var(--px);color:var(--head);text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap}
+nav.top .brand .gem{width:18px;height:18px;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+nav.top .crumb{font:14.5px var(--px);color:var(--dim);white-space:nowrap;text-decoration:none}
+nav.top .crumb::before{content:"› ";color:var(--mute)}
+nav.top .links{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+nav.top .links a{font:14.5px var(--px);color:var(--dim);text-decoration:none;padding:4px 7px;white-space:nowrap}
+nav.top .links a:hover{color:#0b0d1a;background:var(--frame)}
+nav.top .hud{display:flex;align-items:center;gap:8px;font:14px var(--px);color:var(--dim);white-space:nowrap}
+.bar{width:90px;height:12px;background:#0b0d1a;border:2px solid var(--frame);position:relative}
+.bar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 6px,#2fb878 6px 8px)}
+#langSel{font:14px var(--px);background:var(--win);color:var(--ink);border:2px solid var(--frame);padding:2px}
+#readbar{position:fixed;top:0;left:0;height:4px;background:var(--guild);z-index:60;width:0}
+
+/* ── 표지 ── */
+header.cover{position:relative;max-width:1180px;margin:16px auto 0;padding:0 12px}
+header.cover .art{position:relative;aspect-ratio:16/9;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;overflow:hidden}
+header.cover.strip .art{aspect-ratio:16/5}
+header.cover .art img,header.cover .art canvas{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated;margin:0}
+header.cover .ph{position:absolute;right:8px;bottom:8px;font:13px var(--px);background:var(--win);color:var(--warn);padding:2px 8px;border:2px solid var(--frame)}
+
+/* ── 히어로 ── */
+header.hero{padding:14px 0 4px}
+.kicker{font:14.5px var(--px);color:var(--guild)}
+.lead{font-size:20px;color:#e6e9f7}
+.byline{font-size:14.5px;color:var(--mute)}
+#series{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#series a{font:14px var(--px);text-decoration:none;color:var(--dim);border:2px solid var(--frame-d);padding:3px 9px;background:var(--win)}
+#series a.on{color:#0b0d1a;background:var(--guild);border-color:var(--guild)}
+#series a.done::after{content:" ✓";color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--win);border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);padding:8px 10px}
+.kpi b{display:block;font:20px var(--px);color:var(--guild)}
+.kpi span{font-size:14.5px;color:var(--dim)}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute)}
+aside.prereq{font-size:15.5px;color:var(--dim);border-left:5px solid var(--guild);background:var(--guild-l);padding:6px 12px;margin:10px 0}
+
+/* ── 던전 지도 (장 미니맵) ── */
+.dmap{overflow-x:auto}
+.dmap svg{display:block;min-width:640px;width:100%;height:auto;margin:0}
+.dmap .bgtile{fill:#12152b}
+.dmap .room rect{fill:#1f2650;stroke:var(--frame);stroke-width:3}
+.dmap .room.cur rect{fill:var(--guild)}
+.dmap .room.done rect{fill:#173d33;stroke:var(--ok)}
+.dmap .room text{font:14.5px var(--px);fill:var(--ink)}
+.dmap .room.cur text{fill:#0b0d1a}
+.dmap .room:hover rect{stroke-width:5}
+.dmap .path{stroke:#7a6236;stroke-width:8;fill:none}
+.dmap .path2{stroke:#f2c94c;stroke-width:2;stroke-dasharray:4 6;fill:none}
+
+/* ── 대화 (JRPG 대화창) ── */
+.say{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;margin:12px 0}
+.say.r{grid-template-columns:1fr 76px}
+.say.r .pf{order:2}
+.say .pf{width:76px;height:76px;border:3px solid var(--who,var(--frame));background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:3px 3px 0 var(--shadow)}
+.say .box{position:relative;background:linear-gradient(#1a2048,#141936);border:3px solid #e7e9f3;box-shadow:3px 3px 0 var(--shadow),0 0 0 2px #0b0d1a inset;padding:9px 14px;min-height:60px}
+.say .nm{font:14.5px var(--px);color:var(--who,var(--frame));display:block;margin-bottom:2px}
+.say .box p{margin:0}
+.who-haru{--who:var(--c-haru)} .who-doctor{--who:var(--c-doctor)} .who-fruitfly{--who:var(--c-fruitfly)}
+.who-jupanbot{--who:var(--c-jupanbot)} .who-sia{--who:var(--c-sia)} .who-moa{--who:var(--c-moa)} .who-npc{--who:var(--c-npc)} .who-x1,.who-x2,.who-x3{--who:var(--c-x)}
+.pf.npc{display:flex;align-items:center;justify-content:center;font:28px var(--px);color:#fff;background:var(--c-npc)}
+.quest{font:16.5px var(--px);color:var(--ink);background:rgba(242,201,76,.08);border:2px dashed var(--gold);padding:8px 12px;margin:8px 0;display:block}
+.quest::before{content:"[QUEST] ";color:var(--gold)}
+.scene p{text-indent:.5em}
+
+/* ── 실습 방 ── */
+.lab{margin-top:10px}
+.lvhead{display:flex;align-items:center;gap:12px;margin-top:44px}
+.hex{flex:0 0 46px;height:52px;display:flex;align-items:center;justify-content:center;font:20px var(--px);color:#0b0d1a;background:var(--guild);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.pair>div{padding:10px 12px;border:2px solid var(--frame-d);background:var(--win);font-size:16.5px}
+.pair .tm{border-left:6px solid #ff8a6b}.pair .ai{border-left:6px solid #ff7ab8}
+.pair>div>b{font:14px var(--px);display:block;margin-bottom:2px}
+.pair .tm>b{color:#ff8a6b}.pair .ai>b{color:#ff7ab8}
+.panel{background:var(--win);border:3px solid #c9a55a;box-shadow:5px 5px 0 var(--shadow),0 0 0 3px #3a2c12 inset;padding:12px;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctrl label{font-size:15.5px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.ctrl input[type=range]{width:150px;accent-color:var(--guild)}
+.btn{font:14.5px var(--px);color:var(--ink);background:var(--win2);border:2px solid var(--frame);box-shadow:3px 3px 0 var(--shadow);padding:5px 11px;cursor:pointer;border-radius:0}
+.btn:hover{filter:brightness(1.15)}.btn:active{box-shadow:1px 1px 0 var(--shadow);transform:translate(2px,2px)}
+.btn.on,.btn[aria-pressed=true]{background:var(--guild);color:#0b0d1a}
+.panel .btn.on,.panel .btn[aria-pressed=true]{color:#fff;background:#b56a2a}.part2 .panel .btn[aria-pressed=true],.part2 .panel .btn.on{background:#2a8a5f}.part3 .panel .btn[aria-pressed=true],.part3 .panel .btn.on{background:#3b5bc4}
+.btn.gold{background:var(--gold-bg);color:#2b1d00}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--quiz);outline-offset:2px}
+.insight{border-left:6px solid var(--mute);background:var(--ins);padding:8px 12px;margin:8px 0;font-size:16.5px}
+.insight:empty{display:none}
+.insight.g{border-color:var(--ok);background:var(--ins-g)}.insight.r{border-color:var(--bad);background:var(--ins-r)}.insight.a{border-color:var(--gold);background:var(--ins-a)}
+.stamp{display:inline-block;font:13px var(--px);color:var(--warn);border:2px solid var(--warn);padding:1px 6px;transform:rotate(-2deg);margin:4px 0;background:transparent}
+.explain{background:rgba(242,201,76,.07);border:2px solid #7a6236;padding:10px 14px;margin:12px 0}
+.explain>b{font:14.5px var(--px);color:var(--warn)}
+.bridge{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+.bridge>div{border:2px dashed var(--quiz);padding:8px 12px;font-size:16.5px;background:rgba(127,176,255,.07)}
+.bridge b{font:14px var(--px);color:var(--quiz)}
+.bridge .lim{display:block;font-size:14.5px;color:var(--mute);margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0;background:var(--win)}
+.tbl th,.tbl td{border:1px solid var(--frame-d);padding:5px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--win2);font-weight:600}
+.tblwrap{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+canvas{background:#fbfaf5;display:block;margin:6px auto;max-width:100%;height:auto}
+.panel canvas{border:2px solid var(--frame)}
+select{font:15.5px var(--tx);background:var(--win2);color:var(--ink);border:2px solid var(--frame);padding:2px 4px}
+
+/* ── 퀴즈 ── */
+.tm-q{border:2px solid var(--quiz);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.tm-q .q{font-weight:600}
+.tm-q .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.tm-q .opts button{text-align:left;font:16.5px var(--tx);color:var(--ink);background:var(--win2);border:2px solid #39427a;padding:6px 10px;cursor:pointer}
+.tm-q .opts button:hover{border-color:var(--quiz)}
+.tm-q .opts button.ok{border-color:var(--ok);background:var(--ins-g)}
+.tm-q .opts button.no{border-color:var(--bad);background:var(--ins-r)}
+.tm-q .fb{font-size:15.5px;color:var(--dim);display:none}
+.tm-q.done .fb{display:block}
+.tm-q .hint{font-size:14.5px}
+.tm-q .hint summary{cursor:pointer;color:var(--quiz)}
+
+/* ── 보스 ── */
+.boss{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;border:3px solid var(--bad);box-shadow:4px 4px 0 var(--shadow),0 0 22px rgba(255,107,107,.2);background:linear-gradient(135deg,#2a1020,#151a33);padding:12px;margin:16px 0;animation:bossin .6s steps(6)}
+@keyframes bossin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.boss .bimg{aspect-ratio:1;background-color:#2a0f18;background-position:center;background-size:cover;background-repeat:no-repeat;border:3px solid var(--frame);image-rendering:pixelated}
+.boss .bimg.down{filter:grayscale(1) brightness(.8);transform:rotate(90deg);transition:transform .8s steps(4)}
+.boss .bimg.art{background-color:#2a1838;box-shadow:inset 0 0 36px rgba(0,0,0,.55);border-color:var(--bad)}
+.boss .bimg.art.down[style*="--down"]{background-image:var(--down)!important;filter:none;transform:none}
+.boss h3{margin:0;color:var(--bad)}
+.boss .line{font-style:italic;color:#ffb3b3}
+.boss .weak{font:14px var(--px);color:var(--warn)}
+.duel .score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;margin:10px 0}
+.duel .side{border:3px solid currentColor;box-shadow:4px 4px 0 var(--shadow);padding:10px;background:var(--win2)}
+.duel .side.f{color:var(--c-fruitfly)}.duel .side.r{color:var(--c-jupanbot)}
+.duel .side .pf{width:76px;height:76px;margin:0 auto 6px;background-color:#f3f5fb;background-position:center;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid currentColor}
+.duel .side .small{color:var(--dim)}
+.duel .side .v{font:30px var(--px);color:var(--ink)}
+.duel .vs{font:22px var(--px);color:var(--bad)}
+.duel .verdict{font:17px var(--px);text-align:center;padding:8px;color:var(--head);display:none}
+.duel.shown .verdict{display:block}
+
+/* ── 스킬 카드 ── */
+.skill{perspective:800px;max-width:420px;margin:16px auto}
+.skill .card{position:relative;height:260px;transform-style:preserve-3d;transition:transform .7s}
+.skill.flip .card{transform:rotateY(180deg)}
+.skill .face{position:absolute;inset:0;backface-visibility:hidden;border:4px solid var(--gold);box-shadow:6px 6px 0 var(--shadow),0 0 24px rgba(242,201,76,.25);background:linear-gradient(160deg,#2b2350,#151a33);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.skill .back{transform:rotateY(180deg);font-size:15.5px}
+.skill .face h3{margin:0 0 8px;color:var(--head)}
+
+/* ── 섹션 A~F ── */
+.secA pre{background:#080a14;border:2px solid var(--frame-d);padding:10px;overflow:auto;font-size:14.5px;line-height:1.5;max-height:360px;color:#cfe3ff}
+.prompt-card{border:2px solid var(--frame-d);box-shadow:3px 3px 0 var(--shadow);background:var(--win);padding:10px 12px;margin:12px 0}
+.prompt-card pre{white-space:pre-wrap;font-size:14.5px;background:#080a14;color:#dfe5ff;border:1px solid var(--frame-d);padding:8px;max-height:220px;overflow:auto}
+details.more{border:2px solid var(--frame-d);background:var(--win);padding:6px 10px;margin:8px 0}
+details.more summary{cursor:pointer;font:15.5px var(--px);color:var(--head)}
+.refs li{margin:4px 0;font-size:15.5px}
+.chk{font-size:14.5px;color:var(--warn)}
+
+/* ── 용어 말풍선 ── */
+dfn.tm-term{font-style:normal;border-bottom:2px dotted var(--gold);cursor:help}
+#tm-tip{position:absolute;z-index:80;max-width:300px;background:var(--win);color:var(--ink);border:3px solid var(--frame);box-shadow:4px 4px 0 var(--shadow);padding:8px 10px;font-size:14.5px;display:none}
+#tm-tip b{color:var(--guild);font-family:var(--px);font-weight:400}
+
+/* ── 아웃트로 ── */
+.clear{font:22px var(--px);color:var(--gold);text-align:center;margin:10px 0;text-shadow:0 0 12px rgba(242,201,76,.5)}
+.navbtns{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:14px 0}
+
+/* ── 지식 색인 ── */
+.kg-list{columns:2 260px;font-size:14.5px}
+.kg-list li{break-inside:avoid;margin:2px 0}
+.kg-list code{color:var(--mute)}
+
+footer{border-top:3px solid var(--frame);margin-top:40px;padding:18px 0 40px;font-size:14.5px;color:var(--mute);background:#080a14}
+footer b{color:var(--dim)}
+#export p,.refs li,.codenote,footer p{overflow-wrap:anywhere}
+
+/* ── 세계지도 · 지역 지도 (허브) ── */
+.mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.mapbar .crumbs{font:15.5px var(--px);color:var(--head)}
+.mapbar .crumbs a{color:var(--quiz);text-decoration:none}
+.world{position:relative;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1d4f86;overflow:hidden}
+.world canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin:0;background:#1d4f86}
+.world .node{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:30px;padding:0 6px;border:3px solid #1f2a52;background:#fff;color:#1f2a52;font:14.5px var(--px);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);z-index:3}
+.world .node.done{background:#dff3e8;border-color:var(--ok);color:var(--ok)}
+.world .node.locked{background:#e7e9f1;color:var(--mute)}
+.world .node .lm{display:none}
+.world.zoomed .node{height:auto;flex-direction:column;padding:4px 6px;gap:2px}
+.world.zoomed .node .lm{display:block;font:13px var(--px);white-space:nowrap}
+.world .node:hover,.world .node.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-bg),3px 3px 0 rgba(0,0,0,.35)}
+.world .rlabel{position:absolute;transform:translate(-50%,-50%);font:15.5px var(--px);color:#1f2a52;background:#fff;border:3px solid #1f2a52;box-shadow:3px 3px 0 rgba(0,0,0,.35);padding:3px 10px;cursor:pointer;white-space:nowrap;z-index:4}
+.world .rlabel:hover{background:var(--gold-bg)}
+.world .gate{position:absolute;transform:translate(-50%,-50%);width:40px;height:48px;border:3px solid #1f2a52;background:#5b3a8c;cursor:pointer;z-index:3;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.world .gate::after{content:"";position:absolute;inset:6px;background:radial-gradient(circle,#e4c8ff 10%,#8a5ad8 60%,#3b2168 100%)}
+.world .gate.lock::after{background:#2c2142}
+.world .party{position:absolute;width:40px;height:40px;transform:translate(-50%,-115%);background-position:center;background-size:cover;background-color:#fff;border:3px solid #1f2a52;image-rendering:pixelated;transition:left .6s,top .6s;z-index:5}
+.world .shadowx{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);background-position:center;background-size:cover;opacity:.75;cursor:pointer;z-index:2;border-radius:50%}
+.qpanel{background:var(--win);border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);padding:12px 14px;min-height:300px}
+.qpanel .btn,a.btn{text-decoration:none;display:inline-block}
+.qpanel p.small b{display:inline}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:14.5px;color:var(--dim);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--frame);vertical-align:-2px;margin-right:4px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.cast .c{background:var(--win);border:3px solid var(--who,var(--frame));box-shadow:4px 4px 0 var(--shadow);padding:8px;text-align:center}
+.cast .c .pf{width:100%;aspect-ratio:1;background-color:#f3f5fb;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;margin-bottom:6px}
+.cast .c b{font:16.5px var(--px);display:block;color:var(--who)}
+.cast .c .cls{font:14px var(--px);color:var(--gold)}
+.cast .c p{font-size:14.5px;color:var(--dim);margin:4px 0}
+.cast .c .ex{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.cast .c .ex button{font:13px var(--px);padding:1px 5px;background:var(--win2);color:var(--ink);border:1px solid var(--frame);cursor:pointer}
+
+/* ── 실습 소품 (장 공통) ── */
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.bin{border:3px solid #8b5a2b;background:#fbf1e2;min-height:52px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.bin b{width:100%;font:14px var(--px);color:#8b5a2b}
+.fruit{width:16px;height:16px;display:inline-block;animation:drop .3s steps(3)}
+.fruit.apple{background:#e5484d;border-radius:50%;box-shadow:inset -3px -3px 0 rgba(0,0,0,.2)}
+.fruit.pear{background:#8fbf2f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fruit.bad{outline:3px solid var(--bad)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.cell{display:block;aspect-ratio:1;border:1px solid #fff}
+tr.del td{text-decoration:line-through;opacity:.45}
+.case.ok{border-color:var(--ok)}.case.bad{border-color:var(--bad)}
+.btn.no{background:#fdecec;border-color:var(--bad)}
+.explain .bar{width:100%;height:14px}
+.explain .br .bar>i{background:repeating-linear-gradient(90deg,#c9932a 0 6px,#e0b24a 6px 8px)}
+
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .pair{grid-template-columns:1fr}
+  .say{grid-template-columns:56px 1fr}.say.r{grid-template-columns:1fr 56px}
+  .say .pf{width:56px;height:56px}
+  .boss{grid-template-columns:90px 1fr}
+  .win{padding:16px 12px 12px}
+  nav.top .hud .bar,nav.top .crumb{display:none}
+  nav.top .brand{font-size:14.5px}
+  .world .rlabel{font-size:13px;padding:2px 6px}
+}
+.world .anchor{position:absolute;top:0;left:0;width:1px;height:1px}
+.mapbar .btn[aria-pressed="true"]{background:var(--gold-bg);border-color:var(--gold)}
+.panel .say .box,.parch .say .box{background:#fff;border-color:var(--frame);box-shadow:3px 3px 0 var(--frame-d)}
+
+/* ── 레벨 칩 · 토스트 ── */
+.lvchip{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);border:2px solid var(--gold);padding:2px 8px;background:#1a1730;font:14px var(--px)}
+.lvchip b{color:var(--gold);font-weight:400}
+.lvchip .ttl{color:var(--dim)}
+.lvchip .xpbar{width:64px;height:10px;border-color:var(--gold)}
+.lvchip .xpbar>i{background:repeating-linear-gradient(90deg,var(--gold) 0 5px,#ffe08a 5px 7px);transition:width .6s}
+.lvchip:hover{background:#2a2350}
+.lvchip.pulse{animation:lvp .7s steps(4)}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(242,201,76,.9)}100%{box-shadow:0 0 0 10px rgba(242,201,76,0)}}
+#tm-toasts{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast{font:14.5px var(--px);color:#0b0d1a;background:var(--gold);border:3px solid #0b0d1a;box-shadow:3px 3px 0 #000;padding:5px 12px;animation:tin .35s steps(4)}
+.toast.bad{background:var(--bad)}.toast.gold{background:#ffe08a}
+.toast.out{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+@keyframes tin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── 레벨 업 ── */
+#tm-lvup{position:fixed;inset:0;z-index:100;background:rgba(4,5,12,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#tm-lvup .card{position:relative;overflow:hidden;width:min(420px,100%);text-align:center;background:linear-gradient(#211a45,#0f1126);border:4px solid var(--gold);box-shadow:0 0 0 4px #0b0d1a,0 0 50px rgba(242,201,76,.45);padding:18px 16px;animation:pop .45s steps(5)}
+#tm-lvup .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(242,201,76,.13) 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite;pointer-events:none}
+#tm-lvup img{position:relative;display:block;height:min(42vh,300px);margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 0 14px rgba(242,201,76,.5))}
+#tm-lvup .big{position:relative;font:clamp(30px,8vw,46px) var(--px);color:var(--gold);text-shadow:3px 3px 0 #7a4b00,0 0 18px rgba(242,201,76,.8);letter-spacing:.06em;animation:blink 1s steps(2) 3}
+#tm-lvup .lvl{position:relative;font:19px var(--px);color:#fff;margin:4px 0}
+#tm-lvup p{position:relative;color:var(--dim)}
+#tm-lvup .btn{position:relative}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.35}}
+
+/* ── 필살기 컷인 ── */
+#tm-fin{position:fixed;inset:0;z-index:110;background:#04050c;overflow:hidden;cursor:pointer;animation:finin .2s steps(2)}
+#tm-fin.out{opacity:0;transition:opacity .25s}
+#tm-fin .lines{position:absolute;inset:-20%;background:repeating-linear-gradient(-20deg,transparent 0 22px,rgba(255,255,255,.07) 22px 24px);animation:slide .5s linear infinite}
+#tm-fin .band{position:absolute;left:-10%;right:-10%;top:18%;height:56%;transform:skewY(-6deg);background:#ffd34d;border-top:6px solid #fff;border-bottom:6px solid #fff;overflow:hidden;animation:bandin .45s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 60px rgba(255,211,77,.5)}
+#tm-fin .band img{position:absolute;left:10%;right:10%;width:80%;height:100%;object-fit:cover;transform:skewY(6deg) scale(1.08);image-rendering:pixelated;animation:pan 2.6s ease-out both}
+#tm-fin .name{position:absolute;left:0;right:0;bottom:9%;text-align:center;animation:namein .5s .35s steps(5) both}
+#tm-fin .name small{display:block;font:15.5px var(--px);color:var(--gold);letter-spacing:.3em}
+#tm-fin .name span{font:clamp(30px,7vw,64px) var(--px);color:#fff;text-shadow:4px 4px 0 #cf3a3a,-2px -2px 0 #3b5bc4,0 0 24px rgba(255,255,255,.6)}
+#tm-fin .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s .25s steps(3)}
+#tm-fin .skip{position:absolute;right:14px;top:10px;font:14px var(--px);color:var(--mute)}
+@keyframes finin{from{opacity:0}to{opacity:1}}
+@keyframes slide{to{transform:translateX(60px)}}
+@keyframes bandin{from{transform:skewY(-6deg) translateX(-110%)}to{transform:skewY(-6deg)}}
+@keyframes pan{from{transform:skewY(6deg) scale(1.25) translateX(4%)}to{transform:skewY(6deg) scale(1.08)}}
+@keyframes namein{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes flash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+
+/* ── 방 장면 그림 · 스킬 카드 그림 ── */
+figure.sc{margin:12px 0;border:3px solid var(--frame);box-shadow:5px 5px 0 var(--shadow);background:#1a1f3d;aspect-ratio:16/9;overflow:hidden}
+figure.sc img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;margin:0}
+.skill .art{width:96px;height:96px;margin:0 auto 8px;image-rendering:pixelated;border:3px solid var(--gold);box-shadow:3px 3px 0 #000}
+.skill .face.front{align-items:center;text-align:center}
+
+/* ── 모험 일지 ── */
+.jprof{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.jprof .por{aspect-ratio:2/3;background:radial-gradient(circle at 50% 40%,#3a2f6e,#12152b 70%);border:3px solid var(--gold);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.jprof .por img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.jprof .por .pf{width:100%;height:100%;background-size:contain;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated}
+.jlv{font:clamp(26px,5vw,40px) var(--px);color:var(--gold)}
+.jbar{height:18px;border:3px solid var(--gold);background:#0b0d1a;position:relative;margin:6px 0}
+.jbar>i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,#ffe08a 8px 10px);transition:width 1s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--win2);border:2px solid var(--frame-d);padding:8px 10px}
+.stat b{display:block;font:22px var(--px);color:var(--head)}
+.stat span{font-size:14.5px;color:var(--dim)}
+.jgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+.jgrid canvas{background:transparent;width:100%;max-width:340px}
+.qboard{width:100%;border-collapse:collapse;font-size:15.5px}
+.qboard td,.qboard th{border-bottom:1px solid var(--frame-d);padding:6px 6px;text-align:left;vertical-align:middle}
+.qboard th{font:14px var(--px);color:var(--dim);font-weight:400}
+.qboard .mini{width:100%;min-width:60px;height:10px;background:#0b0d1a;border:1px solid var(--frame-d);position:relative}
+.qboard .mini>i{position:absolute;inset:0;background:var(--ok)}
+.qboard .bimg{width:40px;height:40px;background-size:cover;background-position:center;image-rendering:pixelated;border:2px solid var(--frame-d);background-color:#2a1838}
+.badge{font:13px var(--px);padding:1px 6px;border:2px solid currentColor;white-space:nowrap}
+.badge.F{color:var(--ok)}.badge.D,.badge.C{color:var(--warn)}.badge.R,.badge.X{color:var(--bad)}.badge.none{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cardc{border:3px solid var(--gold);background:linear-gradient(160deg,#2b2350,#151a33);padding:8px;text-align:center;box-shadow:4px 4px 0 #000}
+.cardc img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:pixelated;display:block;background:#0b0d1a}
+.cardc b{display:block;font:14.5px var(--px);color:var(--head);margin-top:6px}
+.cardc p{font-size:14px;color:var(--dim);margin:2px 0}
+.cardc.lock{border-color:var(--frame-d);filter:grayscale(1) brightness(.55)}
+.cardc.lock img{opacity:.15}
+.jlog{list-style:none;padding:0;margin:0;font-size:15.5px}
+.jlog li{border-bottom:1px dashed var(--frame-d);padding:4px 0}
+.jlog b{color:var(--gold);font-family:var(--px);font-weight:400}
+@media (max-width:640px){
+  .jprof,.jgrid{grid-template-columns:1fr}
+  .jprof .por{width:200px;margin:0 auto}
+  .lvchip .ttl,.lvchip .xpbar{display:none}
+}
+.kbcur{display:none;position:absolute;z-index:60;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #ff3d7f;border-radius:50%;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.toast.lv{background:#ffe08a;cursor:pointer;pointer-events:auto;font-size:16.5px}
+#langSw:empty{display:none}
+/* 접힌 부록 */
+details.appx{position:relative;background:var(--win);border:3px solid var(--frame-d);box-shadow:4px 4px 0 var(--shadow);margin:14px 0;padding:0}
+details.appx>summary{cursor:pointer;list-style:none;font:17px var(--px);color:var(--head);padding:13px 16px;display:flex;justify-content:space-between;gap:10px}
+details.appx>summary::-webkit-details-marker{display:none}
+details.appx>summary::after{content:"Mở rộng ▼";font:15.5px var(--px);color:var(--dim)}
+details.appx[open]>summary::after{content:"Thu gọn ▲"}
+details.appx[open]>summary{border-bottom:2px solid var(--frame-d)}
+details.appx>.in{padding:6px 16px 16px}
+.appx-head{font:16.5px var(--px);color:var(--dim);margin:26px 0 4px}
+/* 에필로그 */
+.seals{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.seals li{border:2px solid var(--frame-d);background:var(--win2);padding:8px;opacity:.55}
+.seals li.on{opacity:1;border-color:var(--gold);box-shadow:0 0 14px rgba(242,201,76,.35)}
+.seals .sn{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font:15px var(--px);background:var(--frame-d);color:var(--ink);margin-right:6px}
+.seals li.on .sn{background:var(--gold);color:#0b0d1a}
+.seals b{font:15px var(--px);color:var(--head)}.seals small{display:block;color:var(--dim);font-size:14px}
+.gatebox{position:relative;height:220px;max-width:360px;margin:10px auto;border:4px solid #c9a55a;background:#fff8d8;overflow:hidden}
+.gatebox .glow{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffe08a 40%,#c9a55a 100%)}
+.gatebox .door{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(0deg,#3a2c12 0 18px,#4a3818 18px 20px);z-index:2;transition:transform 1.6s steps(8)}
+.gatebox .door.l{left:0;border-right:2px solid #c9a55a}.gatebox .door.r{right:0;border-left:2px solid #c9a55a}
+#gate.open .door.l{transform:translateX(-100%)}#gate.open .door.r{transform:translateX(100%)}
+.finbox{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.finbox img{width:100%;image-rendering:pixelated;filter:drop-shadow(0 0 16px rgba(242,201,76,.6))}
+@media (max-width:640px){.finbox{grid-template-columns:1fr}.finbox img{max-width:200px;margin:0 auto;display:block}}
+@media (max-width:640px){
+  nav.top .hud>span:first-of-type,nav.top .hud>.bar{display:none}
+  nav.top .links{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
+.spellbook{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;margin:16px 0;padding:14px 16px;border:3px solid #b48cff;background:linear-gradient(135deg,rgba(180,140,255,.14),rgba(21,26,51,.9));box-shadow:4px 4px 0 var(--shadow),0 0 18px rgba(180,140,255,.2)}
+.spellbook .sb-ic{font-size:40px;line-height:1}
+.spellbook .px{color:#d7c2ff}
+.spellbook p{margin:6px 0 10px}
+/* 4컷 만화 */
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cm-p{position:relative;margin:0;border:3px solid #e7e9f3;background:#fff;aspect-ratio:1;overflow:hidden;box-shadow:4px 4px 0 var(--shadow)}
+.cm-p img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.cm-ph{display:flex;align-items:flex-end;justify-content:center;height:100%;padding-bottom:18px;font:15px var(--px);color:#8a90a8;background:repeating-linear-gradient(45deg,#f4f1e6 0 12px,#ece7d6 12px 24px)}
+.cm-n{position:absolute;left:0;bottom:0;z-index:2;font:14px var(--px);background:#1b2340;color:#fff;padding:2px 8px}
+.bubs{position:absolute;left:8px;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.bub{position:relative;margin:0;max-width:82%;background:rgba(255,255,255,.96);color:#141a33;border:2.5px solid #141a33;border-radius:14px;padding:6px 10px 7px;font:16px/1.45 var(--tx);box-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.bub b{display:block;font:12.5px var(--px);margin-bottom:1px}
+.bub.r{align-self:flex-end}
+.bub::after{content:"";position:absolute;left:18px;bottom:-9px;width:12px;height:12px;background:#fff;border-right:2.5px solid #141a33;border-bottom:2.5px solid #141a33;transform:rotate(45deg)}
+.bub.r::after{left:auto;right:18px}
+.bub.who-haru b{color:#d43f78}.bub.who-doctor b{color:#7a48cc}.bub.who-fruitfly b{color:#cc3326}.bub.who-jupanbot b{color:#13865a}.bub.who-sia b{color:#56607e}.bub.who-moa b{color:#c06400}.bub.who-npc b{color:#8f6224}
+@media (max-width:640px){.cm-grid{grid-template-columns:1fr}.bub{font-size:15.5px}}
+/* 보너스 특전 */
+.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bn-f{margin:0;cursor:zoom-in;border:3px solid var(--gold);background:#0b0d1a;box-shadow:4px 4px 0 #000}
+.bn-f img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;image-rendering:pixelated}
+.bn-f figcaption{font:15px var(--px);color:var(--head);padding:6px 8px}
+.bonus .bn-lock{display:none}
+.bonus.locked .bn-lock{display:block;font:16px var(--px);color:var(--gold);text-align:center}
+.bonus.locked .bn-open{display:none}
+.bonus.locked .bn-f{cursor:default;pointer-events:none}
+.bonus.locked .bn-f img{filter:blur(14px) grayscale(.6) brightness(.6)}
+.bonus.locked .bn-f figcaption{color:var(--mute)}
+.bonus.unlocking .bn-f{animation:bnpop .6s steps(5) both}
+@keyframes bnpop{from{transform:scale(.85);filter:brightness(2)}to{transform:none}}
+#tm-lb{position:fixed;inset:0;z-index:120;background:rgba(4,5,12,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:10px}
+#tm-lb img{max-width:min(1280px,100%);max-height:80vh;image-rendering:pixelated;border:3px solid var(--gold)}
+#tm-lb p{font:17px var(--px);color:var(--head);margin:0}
+#tm-lb .ctrl{gap:10px}
+@media (max-width:640px){.bn-grid{grid-template-columns:1fr}}
+.pf.pf-doctor-E07{background-image:url(data:image/webp;base64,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)}.pf.pf-jupanbot-E10{background-image:url(data:image/webp;base64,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)}.pf.pf-jupanbot-E20{background-image:url(data:image/webp;base64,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)}.pf.pf-moa-E01{background-image:url(data:image/webp;base64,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)}.pf.pf-moa-E19{background-image:url(data:image/webp;base64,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)}.pf.pf-sia-E08{background-image:url(data:image/webp;base64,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)}</style><link rel="alternate" hreflang="ko" href="7-2_whose_fault.html"><link rel="alternate" hreflang="en" href="7-2_whose_fault.en.html"><link rel="alternate" hreflang="zh-CN" href="7-2_whose_fault.zh.html"><link rel="alternate" hreflang="ja" href="7-2_whose_fault.ja.html"><link rel="alternate" hreflang="uz" href="7-2_whose_fault.uz.html"><link rel="alternate" hreflang="ru" href="7-2_whose_fault.ru.html"><link rel="alternate" hreflang="vi" href="7-2_whose_fault.vi.html"><link rel="alternate" hreflang="x-default" href="7-2_whose_fault.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style>.hud{flex-wrap:wrap;row-gap:4px}.kpi{min-width:0;overflow-wrap:anywhere}.ctrl{flex-wrap:wrap}.ctrl label{flex-wrap:wrap;min-width:0;max-width:100%}nav.top .brand{min-width:0;white-space:normal;overflow-wrap:anywhere}.pair>*{min-width:0}@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}#map{overflow-x:auto}.small{overflow-wrap:anywhere}</style></head><body class="part2" data-page="ch07/7-2" data-root="../"><div id="readbar"></div><nav class="top" aria-label="Menu"><div class="in"><a class="brand" href="../index.html"><span class="gem"></span>Technomagia</a><a class="crumb" href="../index.html#region-2">Rừng Thần kinh</a><span class="crumb">Chương 7 · 7-2</span><div class="links"><a href="#brief">Nhiệm vụ</a><a href="#lab1">Thực hành 1</a><a href="#lab2">Thực hành 2</a><a href="#code">A Xưởng</a><a href="#prompt">B AI</a><a href="#terms">C Thuật ngữ</a><a href="#teach">F Nhà giáo dục</a></div><div class="hud"><span>Đã đọc <b id="hudPct">0%</b></span><span class="bar"><i id="hudBar"></i></span><span>Câu đố <b id="hudQuiz">0/0</b></span><span id="langSw"></span></div></div></nav><header class="cover strip"><div class="art"><img src="../art/gen/cover_ch07.webp" alt="Tranh bìa chương 7"></div></header><main class="wrap"><header class="hero"><div class="kicker">Học phái Sinh mệnh pháp · 7-2 · Thất bại</div><h1>Lỗi của ai — vấn đề nảy sinh khi núm vặn nhiều lên</h1><p class="lead">Haru làm một mạng mới với các núm vặn đặt ngẫu nhiên. Ra một viên bi sai. Nhưng không biết là do núm nào trong chín núm.</p><p class="byline">Bài viết · Ahn Sangsun (Giám đốc điều hành M-Robo) · «Biên niên sử Technomagia» Chương 7 «Tiếng vang của lời mắng»</p><nav id="series" aria-label="Các trang chương 7"><a href="7-1_stack_layers.html" data-pid="ch07/7-1">7-1 Xếp tầng</a><a href="7-2_whose_fault.html" data-pid="ch07/7-2" class="on" aria-current="page">7-2 Lỗi của ai</a><a href="7-3_echo.html" data-pid="ch07/7-3">7-3 Tiếng vang</a><a href="7-4_silent_cave.html" data-pid="ch07/7-4">7-4 Hang động</a><a href="7-5_new_threshold.html" data-pid="ch07/7-5">7-5 Ngưỡng mới</a><a href="7-6_shortcut.html" data-pid="ch07/7-6">7-6 Đường tắt</a><a href="7-7_black_box.html" data-pid="ch07/7-7">7-7 Trận boss</a></nav><div class="kpis"><div class="kpi"><b class="num">9</b><span>núm vặn (trọng số 6 + ngưỡng 3)</span></div><div class="kpi"><b class="num">18 lần</b><span>lắc từng cái (tính toán)</span> <em>(Code 1)</em></div><div class="kpi"><b class="num">2 lần</b><span>tiếng vang (tiến 1 + lùi 1)</span></div><div class="kpi"><b class="num">2,000,000 lần</b><span>nếu có một triệu núm vặn</span> <em>(tính toán)</em></div></div><aside class="prereq">Đọc trước: <a href="7-1_stack_layers.html">7-1 Nơ-ron xếp tầng</a></aside></header><div class="win thin dmap"><span class="tag">Bản đồ hầm ngục · Chương 7</span><svg viewBox="0 0 880 130" role="img" aria-label="Bản đồ hầm ngục chương 7"><rect class="bgtile" width="880" height="130"/><path class="path" d="M90,50 L210,90 L330,50 L450,90 L570,50 L690,90 L810,50"/><path class="path2" d="M90,50 L210,90 L330,50 L450,90 L570,50 L690,90 L810,50"/><a class="room" href="7-1_stack_layers.html" data-pid="ch07/7-1" aria-label="7-1 Xếp tầng"><rect x="42" y="24" width="96" height="52" rx="2"/><text x="90" y="46" text-anchor="middle">7-1</text><text x="90" y="65" text-anchor="middle">Xếp tầng</text></a><a class="room cur" href="7-2_whose_fault.html" data-pid="ch07/7-2" aria-label="7-2 Lỗi của ai"><rect x="162" y="64" width="96" height="52" rx="2"/><text x="210" y="86" text-anchor="middle">7-2</text><text x="210" y="105" text-anchor="middle">Lỗi của ai</text></a><a class="room" href="7-3_echo.html" data-pid="ch07/7-3" aria-label="7-3 Tiếng vang"><rect x="282" y="24" width="96" height="52" rx="2"/><text x="330" y="46" text-anchor="middle">7-3</text><text x="330" y="65" text-anchor="middle">Tiếng vang</text></a><a class="room" href="7-4_silent_cave.html" data-pid="ch07/7-4" aria-label="7-4 Hang động"><rect x="402" y="64" width="96" height="52" rx="2"/><text x="450" y="86" text-anchor="middle">7-4</text><text x="450" y="105" text-anchor="middle">Hang động</text></a><a class="room" href="7-5_new_threshold.html" data-pid="ch07/7-5" aria-label="7-5 Ngưỡng mới"><rect x="522" y="24" width="96" height="52" rx="2"/><text x="570" y="46" text-anchor="middle">7-5</text><text x="570" y="65" text-anchor="middle">Ngưỡng mới</text></a><a class="room" href="7-6_shortcut.html" data-pid="ch07/7-6" aria-label="7-6 Đường tắt"><rect x="642" y="64" width="96" height="52" rx="2"/><text x="690" y="86" text-anchor="middle">7-6</text><text x="690" y="105" text-anchor="middle">Đường tắt</text></a><a class="room" href="7-7_black_box.html" data-pid="ch07/7-7" aria-label="7-7 Trận boss"><rect x="762" y="24" width="96" height="52" rx="2"/><text x="810" y="46" text-anchor="middle">7-7</text><text x="810" y="65" text-anchor="middle">☠ Trận trùm</text></a></svg></div><section id="brief" class="win guild"><span class="tag">Lệnh nhiệm vụ</span><div class="say who-sia"><div class="pf pf-sia-E08 " aria-hidden="true"></div><div class="box"><span class="nm">Sia · Người hướng dẫn hội · Người vẽ bản đồ</span><p><span class=quest>Hãy chia trách nhiệm của phán định sai cho từng nút.</span></p></div></div><div class="scene"><p>Lối vào hang tiếng vang. Haru hỏi các nút: "Ai làm sai vậy?" Các nút đều lắc đầu: "Tôi làm đúng như được bảo."</p></div><figure class="sc"><img src="../art/gen/sc_7-2.webp" alt="Tranh cảnh Lỗi của ai" loading="lazy"></figure><div class="say who-doctor"><div class="pf pf-doctor-E07 " aria-hidden="true"></div><div class="box"><span class="nm">Tiến sĩ · Đại hiền giả</span><p><dfn class="tm-term" data-term="credit">Lỗi của ai</dfn>. Ở thế giới chúng ta, nó được gọi là bài toán phân bổ trách nhiệm.</p></div></div><div class="say who-moa r"><div class="pf pf-moa-E19 " aria-hidden="true"></div><div class="box"><span class="nm">Moa · Người ghi chép hát rong tập sự</span><p>Vậy nói dễ hiểu là cả nhóm cùng sai mà không biết lỗi của ai ạ?</p></div></div></section><section class="win comic" id="comic"><span class="tag">Truyện tranh 4 khung · Lỗi của ai đây</span><div class="cm-grid"><figure class="cm-p"><span class="cm-n">1</span><img src="../art/gen/cm_7-2_1.webp" alt="Lỗi của ai đây khung 1" loading="lazy"><div class="bubs"><p class="bub who-haru"><b>Haru</b>Đáp án đi qua bốn nút thắt mà lại sai! Lỗi của ai đây?</p></div></figure><figure class="cm-p"><span class="cm-n">2</span><img src="../art/gen/cm_7-2_2.webp" alt="Lỗi của ai đây khung 2" loading="lazy"><div class="bubs"><p class="bub who-haru"><b>Haru</b>Nút thắt nào cũng nói &quot;tôi làm đúng như được bảo&quot;…</p></div></figure><figure class="cm-p"><span class="cm-n">3</span><img src="../art/gen/cm_7-2_3.webp" alt="Lỗi của ai đây khung 3" loading="lazy"><div class="bubs"><p class="bub who-doctor"><b>Tiến sĩ</b>Thử gửi ngược lời mắng đúng bằng mức sai xem.</p></div></figure><figure class="cm-p"><span class="cm-n">4</span><img src="../art/gen/cm_7-2_4.webp" alt="Lỗi của ai đây khung 4" loading="lazy"><div class="bubs"><p class="bub who-haru"><b>Haru</b>Nút thắt góp nhiều thì sửa nhiều!</p></div></figure></div></section><section id="lab1" class="lab"><div class="lvhead"><div class="hex">1</div><div><h2>Bấm thử dây thần kinh vẫn &quot;không biết&quot;</h2><p class="sub">Hãy nhấn vào nút và hỏi "Có phải lỗi của bạn không?".</p></div></div><div class="pair"><div class="tm"><b>Ở Technomagia</b>có một phán định sai, nhưng các nút đều nói "Tôi làm đúng như được bảo".</div><div class="ai"><b>Trong AI</b>đó là bài toán phân bổ trách nhiệm. <dfn class="tm-term" data-term="param">Núm vặn</dfn>(tham số) nào cũng không biết phần của mình.</div></div><div class="panel"><div id="lab-ask"><canvas class="pixel" width="420" height="240" aria-label="Mạng 2-2-1: hãy nhấn vào các nút"></canvas><div class="out insight"></div></div></div><div class="explain"><b>Lời giải</b><p>Điều biết được ngay từ đầu chỉ là một giá trị máy đo sai ở lối ra. Không nút nào ghi độ lớn lỗi của mình.</p></div><div class="tm-q" id="q1" data-answer="0"><div class="q">Q1. Khi mạng nhiều lớp cho phán định sai, điều biết được ngay từ đầu là gì?</div><div class="opts"><button type="button" data-k="0">① Mức sai ở lối ra</button><button type="button" data-k="1">② Độ lớn lỗi của từng nút</button><button type="button" data-k="2">③ Thứ tự núm vặn cần sửa</button></div><div class="fb">Chỉ ở lối ra mới thấy giá trị máy đo.</div></div><div class="tm-q" id="q2" data-answer="0"><div class="q">Q2. Bài toán phân bổ trách nhiệm là gì?</div><div class="opts"><button type="button" data-k="0">① Bài toán không biết chia cái sai cho mỗi núm vặn bao nhiêu</button><button type="button" data-k="1">② Bài toán có quá ít núm vặn</button><button type="button" data-k="2">③ Bài toán không có dữ liệu</button></div><div class="fb">Bài toán không biết phần của mỗi bên.</div></div></section><section id="lab2" class="lab"><div class="lvhead"><div class="hex">2</div><div><h2>Lắc thử từng cái một</h2><p class="sub">Hãy nhấn [Lắc tất cả từng cái] rồi đổi số núm vặn.</p></div></div><div class="pair"><div class="tm"><b>Ở Technomagia</b>vặn nhẹ từng núm một để xem máy đo sai thay đổi thế nào.</div><div class="ai"><b>Trong AI</b>ước lượng gradient bằng vi phân số (sai phân). Giống "đo lùi tới một bước" ở 3-2 chương 3.</div></div><div class="panel"><div id="lab-wiggle"><div class="ctrl"><button class="btn gold go" type="button">Lắc tất cả từng cái</button><span>Số núm vặn</span><button class="btn" type="button" data-n="9" aria-pressed="true">9</button><button class="btn" type="button" data-n="1000">1 nghìn</button><button class="btn" type="button" data-n="1000000">1 triệu</button></div><canvas class="pixel" width="520" height="200" aria-label="Lắc theo từng núm và số lần tính"></canvas><div class="say who-jupanbot"><div class="pf pf-jupanbot-E10"></div><div class="box"><span class="nm">AbaBot · báo cáo số liệu</span><p class="report">…</p></div></div><div class="out insight"></div></div></div><div class="explain"><b>Lời giải</b><p>Lắc tới lui từng núm trong 9 núm vặn thì tính máy đo sai 18 lần (Code 1). Nó cho biết hướng chính xác. Nhưng nếu có một triệu núm vặn thì là 2 triệu lần. Lắc từng cái thì đúng nhưng chậm.</p></div><div class="say who-jupanbot"><div class="pf pf-jupanbot-E20 " aria-hidden="true"></div><div class="box"><span class="nm">AbaBot · Golem tính toán</span><p>Một triệu cái là 2 triệu lần… bàn tính của tôi chảy luôn, lỗ nặng.</p></div></div><div class="tm-q" id="q3" data-answer="1"><div class="q">Q3. Với 9 núm vặn, lắc tới lui từng cái thì tính máy đo sai bao nhiêu lần?</div><div class="opts"><button type="button" data-k="0">① 9</button><button type="button" data-k="1">② 18</button><button type="button" data-k="2">③ 81</button></div><div class="fb">9 × 2 = 18</div></div><div class="tm-q" id="q4" data-answer="0"><div class="q">Q4. Nhược điểm lớn nhất của lắc từng cái là gì?</div><div class="opts"><button type="button" data-k="0">① Nhiều núm vặn thì tính toán quá nhiều</button><button type="button" data-k="1">② Chỉ sai hướng</button><button type="button" data-k="2">③ Không có đáp án</button></div><div class="fb">Tính toán tăng theo số núm vặn.</div></div></section><section id="limits" class="win"><span class="tag">Giới hạn và nhiệm vụ tiếp theo</span><div class="pair"><div style="border-color:var(--ok)"><b style="color:var(--ok)">Lần này đã làm được</b>Đặt tên chính xác cho vấn đề.</div><div style="border-color:var(--bad)"><b style="color:var(--bad)">Chưa làm được</b>Lắc từng cái thì quá chậm.</div></div><p class="quest" style="color:var(--quiz);border-color:var(--quiz)">Selene: "Có cách hô một lần ở lối ra là phần được truyền tới tất cả đấy." → 7-3</p></section><section class="outro win guild"><span class="tag">Hoàn thành nhiệm vụ 7-2</span><div class="clear">QUEST 7-2 CLEAR!</div><div class="say who-doctor"><div class="pf pf-doctor-E07 " aria-hidden="true"></div><div class="box"><span class="nm">Tiến sĩ · Đại hiền giả</span><p><b>3 dòng cốt lõi của Tiến sĩ</b><br>1. Xếp chồng thì không biết lỗi của ai.<br>2. Lắc từng cái thì biết được nhưng chậm.<br>3. Cần cách chia một lần là xong.</p></div></div><div class="say who-moa r"><div class="pf pf-moa-E01 " aria-hidden="true"></div><div class="box"><span class="nm">Moa · Người ghi chép hát rong tập sự</span><p><b>Một dòng của Moa</b> — Cả nhóm cùng sai mà không biết lỗi của ai.</p></div></div><div class="say who-npc"><div class="pf npc" aria-hidden="true">Sel</div><div class="box"><span class="nm">Selene · Hội trưởng</span><p>Có cách hô một lần ở lối ra là phần được truyền tới tất cả đấy.</p></div></div><div class="navbtns"><a class=btn href=7-1_stack_layers.html>◀ Trước</a><a class="btn" href="../index.html#map">Bản đồ thế giới</a><a class="btn gold" href="7-3_echo.html">Tiếp: Tiếng vang ▶</a></div></section><p class="appx-head">Tìm hiểu thêm — Phụ lục (nhấn để mở)</p><details id="code" class="appx secA"><summary>Phụ lục A Xưởng — Mở ra bằng mã (tùy chọn)</summary><div class="in"><p class="small">Phần chính không có công thức và mã. Mục này dành cho ai muốn tự chạy thử.</p><h3>Code 1 · Lắc từng cái để ước lượng gradient</h3><p class="codenote">Lắc từng núm trong 9 núm vặn của mạng 2-2-1 để ước lượng gradient và đếm số lần tính máy đo sai. So với giá trị tính bằng tiếng vang.</p><script type="text/plain" id="src-code1"># Technomagia 7-2 Lỗi của ai · Code 1: lắc từng núm vặn để ước lượng gradient (đếm số lần tính máy đo sai)
+# %%
+import warnings; warnings.filterwarnings("ignore")
+# Dùng chung cho phụ lục Xưởng chương 7: mạng sâu viết bằng numpy (tiến một lần · lùi một lần theo tiếng vang của lời mắng)
+# Đầu vào 2 → L tầng ẩn (mỗi tầng 8 nút) → lối ra 1. Hình ngưỡng: sigmoid (đồi mềm) / relu (ngưỡng gãy). res=True thì mỗi tầng có lối đường tắt.
+import numpy as np
+
+def init(L, width=8, seed=107, act="sigmoid", res=False):
+    r = np.random.default_rng(seed); W = []
+    sizes = [2] + [width] * L + [1]
+    for k, (a, b) in enumerate(zip(sizes[:-1], sizes[1:])):
+        scale = np.sqrt(2 / a) if act == "relu" else np.sqrt(1 / a)
+        if res and 1 <= k < L: scale /= np.sqrt(L)             # tầng có đường tắt thì nhánh phụ bắt đầu nhỏ
+        W.append([r.normal(0, scale, (a, b)), np.zeros(b)])
+    return W
+
+def f(z, act): return np.maximum(z, 0) if act == "relu" else 1 / (1 + np.exp(-z))
+def df(z, act):
+    if act == "relu": return (z > 0).astype(float)
+    s = 1 / (1 + np.exp(-z)); return s * (1 - s)            # độ dốc của đồi mềm nhiều nhất là 0.25
+
+def forward(W, X, act, res):
+    hs, zs = [X], []
+    for i, (w, b) in enumerate(W[:-1]):
+        z = hs[-1] @ w + b; zs.append(z)
+        hs.append(hs[-1] + f(z, act) if (res and i >= 1) else f(z, act))     # đường tắt: cộng nguyên tín hiệu của tầng trước
+    out = 1 / (1 + np.exp(-(hs[-1] @ W[-1][0] + W[-1][1])))
+    return hs, zs, out
+
+def backward(W, hs, zs, out, y, act, res):
+    n = len(y); g = [None] * len(W)
+    d = (out - y.reshape(-1, 1)) / n                           # lời mắng ở lối ra
+    g[-1] = [hs[-1].T @ d, d.sum(0)]
+    dh = d @ W[-1][0].T; echo = []
+    for i in range(len(W) - 2, -1, -1):
+        echo.append(float(np.abs(dh).mean()))                  # độ mạnh tiếng vang tới tầng này
+        dz = dh * df(zs[i], act)
+        g[i] = [hs[i].T @ dz, dz.sum(0)]
+        dh = dz @ W[i][0].T + (dh if (res and i >= 1) else 0)  # qua đường tắt, tiếng vang giữ nguyên không bị bào mòn
+    return g, echo[::-1]                                       # echo[0] = tầng đầu, echo[-1] = tầng ngay trước lối ra
+
+def loss(out, y):
+    p = np.clip(out.ravel(), 1e-12, 1 - 1e-12); return float(-(y * np.log(p) + (1 - y) * np.log(1 - p)).mean())
+
+def train(W, X, y, act, res, epochs, lr):
+    for _ in range(epochs):
+        hs, zs, out = forward(W, X, act, res); g, _ = backward(W, hs, zs, out, y, act, res)
+        for (w, b), (gw, gb) in zip(W, g): w -= lr * gw; b -= lr * gb
+    return W
+
+def acc(W, X, y, act, res): return float(((forward(W, X, act, res)[2].ravel() >= .5) == (y == 1)).mean())
+# %%
+r = np.random.default_rng(106); P = r.integers(0, 4, 200); X4 = np.array([(0, 0), (1, 1), (0, 1), (1, 0)])   # 200 điểm thế chéo rung lắc giống chương 6
+X = (X4[P] + r.normal(0, .12, (200, 2))).round(3); y = (np.array([-1, -1, 1, 1])[P] > 0).astype(float); Xc = X - .5
+tr, va = slice(0, 150), slice(150, 200)                                                                  # luyện tập 150 / thi thử 50
+Xx = X4 - .5; yx = np.array([0, 0, 1, 1.]); W = init(1, width=2, seed=107)
+calls = 0
+def L_():
+    global calls; calls += 1; return loss(forward(W, Xx, "sigmoid", False)[2], yx)
+num = []
+for w, b in W:
+    for arr in (w, b):
+        for idx in np.ndindex(arr.shape):
+            old = arr[idx]; arr[idx] = old + 1e-4; up = L_(); arr[idx] = old - 1e-4; dn = L_(); arr[idx] = old; num.append((up - dn) / 2e-4)
+print("Núm vặn", len(num), "cái → tính máy đo sai", calls, "lần")
+hs, zs, out = forward(W, Xx, "sigmoid", False); g, _ = backward(W, hs, zs, out, yx, "sigmoid", False)
+mem = np.concatenate([np.r_[gw.ravel(), gb.ravel()] for gw, gb in g])
+print("Chênh lệch (lớn nhất) giữa tiếng vang (tiến 1 lần + lùi 1 lần) và lắc từng cái:", float(np.abs(np.sort(mem) - np.sort(num)).max()))
+for n in [9, 1000, 1000000]: print(f"{n:,} núm vặn → lắc từng cái {2 * n:,} lần, tiếng vang 2 lần")
+</script><pre class="mono" data-i18n-skip># Technomagia 7-2 Lỗi của ai · Code 1: lắc từng núm vặn để ước lượng gradient (đếm số lần tính máy đo sai)
+# %%
+import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+# Dùng chung cho phụ lục Xưởng chương 7: mạng sâu viết bằng numpy (tiến một lần · lùi một lần theo tiếng vang của lời mắng)
+# Đầu vào 2 → L tầng ẩn (mỗi tầng 8 nút) → lối ra 1. Hình ngưỡng: sigmoid (đồi mềm) / relu (ngưỡng gãy). res=True thì mỗi tầng có lối đường tắt.
+import numpy as np
+
+def init(L, width=8, seed=107, act=&quot;sigmoid&quot;, res=False):
+    r = np.random.default_rng(seed); W = []
+    sizes = [2] + [width] * L + [1]
+    for k, (a, b) in enumerate(zip(sizes[:-1], sizes[1:])):
+        scale = np.sqrt(2 / a) if act == &quot;relu&quot; else np.sqrt(1 / a)
+        if res and 1 &lt;= k &lt; L: scale /= np.sqrt(L)             # tầng có đường tắt thì nhánh phụ bắt đầu nhỏ
+        W.append([r.normal(0, scale, (a, b)), np.zeros(b)])
+    return W
+
+def f(z, act): return np.maximum(z, 0) if act == &quot;relu&quot; else 1 / (1 + np.exp(-z))
+def df(z, act):
+    if act == &quot;relu&quot;: return (z &gt; 0).astype(float)
+    s = 1 / (1 + np.exp(-z)); return s * (1 - s)            # độ dốc của đồi mềm nhiều nhất là 0.25
+
+def forward(W, X, act, res):
+    hs, zs = [X], []
+    for i, (w, b) in enumerate(W[:-1]):
+        z = hs[-1] @ w + b; zs.append(z)
+        hs.append(hs[-1] + f(z, act) if (res and i &gt;= 1) else f(z, act))     # đường tắt: cộng nguyên tín hiệu của tầng trước
+    out = 1 / (1 + np.exp(-(hs[-1] @ W[-1][0] + W[-1][1])))
+    return hs, zs, out
+
+def backward(W, hs, zs, out, y, act, res):
+    n = len(y); g = [None] * len(W)
+    d = (out - y.reshape(-1, 1)) / n                           # lời mắng ở lối ra
+    g[-1] = [hs[-1].T @ d, d.sum(0)]
+    dh = d @ W[-1][0].T; echo = []
+    for i in range(len(W) - 2, -1, -1):
+        echo.append(float(np.abs(dh).mean()))                  # độ mạnh tiếng vang tới tầng này
+        dz = dh * df(zs[i], act)
+        g[i] = [hs[i].T @ dz, dz.sum(0)]
+        dh = dz @ W[i][0].T + (dh if (res and i &gt;= 1) else 0)  # qua đường tắt, tiếng vang giữ nguyên không bị bào mòn
+    return g, echo[::-1]                                       # echo[0] = tầng đầu, echo[-1] = tầng ngay trước lối ra
+
+def loss(out, y):
+    p = np.clip(out.ravel(), 1e-12, 1 - 1e-12); return float(-(y * np.log(p) + (1 - y) * np.log(1 - p)).mean())
+
+def train(W, X, y, act, res, epochs, lr):
+    for _ in range(epochs):
+        hs, zs, out = forward(W, X, act, res); g, _ = backward(W, hs, zs, out, y, act, res)
+        for (w, b), (gw, gb) in zip(W, g): w -= lr * gw; b -= lr * gb
+    return W
+
+def acc(W, X, y, act, res): return float(((forward(W, X, act, res)[2].ravel() &gt;= .5) == (y == 1)).mean())
+# %%
+r = np.random.default_rng(106); P = r.integers(0, 4, 200); X4 = np.array([(0, 0), (1, 1), (0, 1), (1, 0)])   # 200 điểm thế chéo rung lắc giống chương 6
+X = (X4[P] + r.normal(0, .12, (200, 2))).round(3); y = (np.array([-1, -1, 1, 1])[P] &gt; 0).astype(float); Xc = X - .5
+tr, va = slice(0, 150), slice(150, 200)                                                                  # luyện tập 150 / thi thử 50
+Xx = X4 - .5; yx = np.array([0, 0, 1, 1.]); W = init(1, width=2, seed=107)
+calls = 0
+def L_():
+    global calls; calls += 1; return loss(forward(W, Xx, &quot;sigmoid&quot;, False)[2], yx)
+num = []
+for w, b in W:
+    for arr in (w, b):
+        for idx in np.ndindex(arr.shape):
+            old = arr[idx]; arr[idx] = old + 1e-4; up = L_(); arr[idx] = old - 1e-4; dn = L_(); arr[idx] = old; num.append((up - dn) / 2e-4)
+print(&quot;Núm vặn&quot;, len(num), &quot;cái → tính máy đo sai&quot;, calls, &quot;lần&quot;)
+hs, zs, out = forward(W, Xx, &quot;sigmoid&quot;, False); g, _ = backward(W, hs, zs, out, yx, &quot;sigmoid&quot;, False)
+mem = np.concatenate([np.r_[gw.ravel(), gb.ravel()] for gw, gb in g])
+print(&quot;Chênh lệch (lớn nhất) giữa tiếng vang (tiến 1 lần + lùi 1 lần) và lắc từng cái:&quot;, float(np.abs(np.sort(mem) - np.sort(num)).max()))
+for n in [9, 1000, 1000000]: print(f&quot;{n:,} núm vặn → lắc từng cái {2 * n:,} lần, tiếng vang 2 lần&quot;)
+</pre><div class="ctrl"><button class="btn" type="button" data-copy="src-code1">Sao chép</button><button class="btn" type="button" data-dl="src-code1" data-name="7-2_code1.py">Tải .py</button><button class="btn" type="button" data-dl="src-code1" data-name="7-2_code1.ipynb">Notebook (.ipynb)</button><a class="btn" href="https://colab.research.google.com/github/adminmrobo/technomagia_chronicles/blob/main/code/ch07/7-2_code1.ipynb" target="_blank" rel="noopener">Mở trên Colab</a></div><figure class="runshot explain"><b>Kết quả chạy (seed 107)</b><p class="mono">9 núm vặn → 18 lần, chênh lệch so với tiếng vang khoảng 6e-11</p><figcaption class="small">Python 3 · numpy · pandas · scikit-learn. Bài thực hành trên trình duyệt tính bằng cùng dữ liệu, có thể chênh lệch chút ít ở chữ số thập phân thứ ba.</figcaption></figure></div></details><details id="prompt" class="appx "><summary>B Cùng với AI</summary><div class="in"><div class="prompt-card"><b class="px">① Nhờ Tiến sĩ kiểm tra</b> <span class="small">— ôn tập sau khi đọc xong</span><pre id="pr1"># Vai trò
+Bạn là Tiến sĩ (Đại hiền giả) của phòng nghiên cứu đã chuyển sinh sang dị giới Technomagia. Bạn dạy nguyên lý AI cho tôi, một người học việc.
+Đừng dùng công thức và code, hãy đưa ví dụ so sánh trước và đặt thuật ngữ thật trong ngoặc.
+
+# Điều tôi vừa học
+- Chủ đề: Lỗi của ai (vấn đề nảy sinh khi núm vặn nhiều lên)
+- Cốt lõi: xếp chồng thì không biết lỗi của ai / lắc từng cái thì biết nhưng chậm / cần cách chia một lần
+
+# Việc cần làm
+1. Khi tôi giải thích chủ đề này bằng lời của mình, hãy chỉ ra chỗ đúng và chỗ còn thiếu. (Giải thích của tôi: [viết vào đây])
+2. Giải thích lại bằng hai ví dụ đời thường. Một trong đó là &quot;chia điểm bài tập nhóm&quot;.
+3. Ra 3 câu trắc nghiệm 3 lựa chọn, chấm điểm khi tôi trả lời.
+4. Sửa một hiểu lầm phổ biến: &quot;có thể tìm ngay ra nút sai&quot;
+5. Điều gì không biết thì nói là không biết, và đánh dấu cần kiểm chứng với những sự thật chưa chắc chắn.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr1">Sao chép</button><button class="btn" type="button" data-dl="pr1" data-name="prompt_7-2_1.txt">Tải .txt</button></div></div><div class="prompt-card"><b class="px">② Tìm trong đời sống của tôi</b> <span class="small">— đưa khái niệm vào thường ngày</span><pre id="pr2">Hãy tìm 5 cảnh đời thường chứa các khái niệm trong &quot;Lỗi của ai&quot; (xếp chồng thì không biết lỗi của ai, lắc từng cái thì biết nhưng chậm, cần cách chia một lần). Trong đó chọn thêm 1 chỗ mà phép so sánh không khớp (sai) và nói lý do.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr2">Sao chép</button><button class="btn" type="button" data-dl="pr2" data-name="prompt_7-2_2.txt">Tải .txt</button></div></div><div class="prompt-card"><b class="px">③ Chuẩn bị bài giảng · thuyết trình</b> <span class="small">— giáo viên · giảng viên</span><pre id="pr3">Hãy soạn giáo án 20 phút từ trang 7-2 &quot;Lỗi của ai&quot; của «Biên niên sử Technomagia». Gồm 1 câu hỏi mở đầu, trình tự thực hành, 3 câu hỏi kiểm tra, và 1 phút sửa hiểu lầm phổ biến (&quot;có thể tìm ngay ra nút sai&quot;). Không dùng công thức.</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr3">Sao chép</button><button class="btn" type="button" data-dl="pr3" data-name="prompt_7-2_3.txt">Tải .txt</button></div></div><div class="prompt-card"><b class="px">④ Sửa mã xưởng</b> <span class="small">— dùng mã phụ lục xưởng với dữ liệu của tôi</span><pre id="pr4"># Vai trò
+Bạn là trợ giảng dạy học máy bằng Python.
+
+# Bối cảnh
+Đoạn mã dưới đây là mã phụ lục xưởng của «Biên niên sử Technomagia» (dữ liệu trái cây tổng hợp, cố định seed).
+
+# Điều tôi muốn làm
+- Dữ liệu của tôi: [bảng gì, tên các cột]
+- Điều muốn thay đổi: [vd: tăng điểm quan sát lên 3, đổi số láng giềng để so sánh]
+
+# Bắt buộc tuân thủ
+1. Chia dữ liệu luyện tập và dữ liệu thi, không học bằng dữ liệu thi (cấm rò rỉ).
+2. Cố định seed.
+3. So sánh với chuẩn đơn giản nhất (vd: đoán tất cả theo tên chiếm nhiều nhất).
+4. Không phóng đại con số kết quả, ghi một dòng về giới hạn.
+
+# Định dạng trả lời
+Toàn bộ mã đã sửa → danh sách điểm đã sửa → 3 dòng cách đọc kết quả chạy</pre><div class="ctrl"><button class="btn" type="button" data-copy="pr4" data-append="src-code1">Sao chép (kèm mã 1)</button><button class="btn" type="button" data-dl="pr4" data-name="prompt_7-2_4.txt">Tải .txt</button></div></div><p class="small">Câu trả lời của AI là điểm xuất phát. Hãy kiểm tra số liệu và tài liệu bằng bản gốc. Cuộn bùa dài để giao trọn công việc có trong <a href="https://adminmrobo.github.io/Automate_prompt_lab/#scroll" target="_blank" rel="noopener">«Sách bùa chú ma thuật của LLM — Automate Anything»</a> (mục tiêu trước → tiêu chí phán đoán → dừng trước khi phê duyệt).</p></div></details><details id="terms" class="appx "><summary>C Từ điển thuật ngữ</summary><div class="in"><div class="tblwrap"><table class="tbl"><tr><th>Thuật ngữ</th><th>Phân loại</th><th>Nghĩa</th><th>Lần đầu</th></tr><tr><td><b>Núm vặn (parameter)</b></td><td>Khái niệm</td><td>Tên gọi chung cho trọng số và giá trị ngưỡng mà việc học điều chỉnh.</td><td>7-2</td></tr><tr><td><b>Lỗi tại ai (credit assignment problem)</b></td><td>Hạn chế</td><td>Bài toán không biết chia sai số cho từng núm vặn bao nhiêu.</td><td>7-2</td></tr></table></div><p class="small">Toàn bộ thuật ngữ của 12 chương có ở <a href="../appendix_glossary.html">Phụ lục · Từ điển thuật ngữ</a>.</p></div></details><details id="analogy" class="appx "><summary>D Tuyển tập ẩn dụ</summary><div class="in"><div class="tblwrap"><table class="tbl"><tr><th>Phép ví</th><th>Khái niệm thực tế</th><th>Mức độ</th><th>Chỗ ẩn dụ bị sai</th></tr><tr><td>nơ-ron xếp tầng</td><td>Mạng nơ-ron nhiều lớp</td><td>Trực tiếp</td><td>Mạng thật không gộp đường thẳng mà gộp nhiều mặt trong không gian nhiều chiều</td></tr><tr><td>Lỗi của ai★</td><td>Bài toán phân bổ trách nhiệm</td><td>Trực tiếp</td><td>Nút không nói &quot;không biết&quot;. Nó chỉ là con số</td></tr><tr><td>Tiếng vang của lời mắng</td><td>Lan truyền ngược</td><td>Một phần</td><td>Tiếng vang thật dội vào tường, còn lan truyền ngược tính chính xác bằng quy tắc dây chuyền. Não có học như vậy không thì vẫn đang được nghiên cứu</td></tr><tr><td>Hang động nơi tiếng vang biến mất★ / Bóng ma Im lặng</td><td>Biến mất gradient</td><td>Một phần</td><td>Không phải bóng ma ăn mất, mà là nhân lặp đi lặp lại số nhỏ nên nhỏ dần</td></tr><tr><td>Ngưỡng gãy★</td><td>ReLU</td><td>Trực tiếp</td><td>—</td></tr><tr><td>Lối đường tắt★</td><td>Kết nối tàn dư</td><td>Trực tiếp</td><td>Thực ra không phải &quot;nhảy qua&quot; mà là &quot;cộng vào&quot;. Hai con đường hợp lại</td></tr><tr><td>Chiếc hộp đen</td><td>Hộp đen (black box)</td><td>Trực tiếp</td><td>Hộp thì mở ra là thấy, còn mạng mở ra chỉ toàn con số nên khó đọc</td></tr><tr><td>Che thử★</td><td>Độ quan trọng che khuất · hoán vị</td><td>Một phần</td><td>Nếu có đặc điểm quan sát giống nhau, độ quan trọng bị chia ra và có thể trông nhỏ đi</td></tr></table></div><p class="chk">★ Phép so sánh đang chờ duyệt trước: Lỗi của ai, Hang động nơi tiếng vang biến mất, Ngưỡng gãy, Lối đường tắt, Che thử, Núm vặn (thống nhất với chương 3)</p></div></details><details id="refs" class="appx "><summary>E Tác giả và tài liệu tham khảo</summary><div class="in"><h3>E-1 Tác giả</h3><p>Ahn Sangsun · Giám đốc điều hành M-Robo · <a href="https://www.ahnboat.xyz" target="_blank" rel="noopener">ahnboat.xyz</a></p><h3>E-2 Sâu hơn — Nguyên tác của phòng thí nghiệm (ahnboat.xyz)</h3><ul class="refs"><li><a href="https://adminmrobo.github.io/backprop_lab/" target="_blank" rel="noopener">Phòng nghiên cứu lan truyền ngược · Cách vặn 33 núm cùng một lúc</a></li><li><a href="https://adminmrobo.github.io/neural_network_atlas/" target="_blank" rel="noopener">Sổ tay cấu trúc mạng nơ-ron · Đại chiến robot Ruồi giấm</a></li><li><a href="https://adminmrobo.github.io/ai_in_3d/" target="_blank" rel="noopener">Viện nghiên cứu mạng nơ-ron · AI giải thích bằng 3D</a></li></ul><h3>E-3 Tài liệu tham khảo học thuật</h3><ul class="refs"><li>[R1] Goodfellow, I., Bengio, Y. &amp; Courville, A. (2016). Deep Learning. MIT Press. — Chương 6 lan truyền ngược <span class=chk>[kiểm tra]</span></li><li>[R2] Rumelhart, D. E., Hinton, G. E. &amp; Williams, R. J. (1986). Learning representations by back-propagating errors. Nature. <span class=chk>[kiểm tra]</span></li><li>[R3] Linnainmaa, S. (1970) luận văn thạc sĩ / Werbos, P. (1974) luận án tiến sĩ — dòng dõi lan truyền ngược (kiểm tra cùng tài liệu đánh giá) <span class=chk>[kiểm tra]</span></li><li>[R4] Hochreiter, S. (1991) / Bengio, Y., Simard, P. &amp; Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE TNN. <span class=chk>[kiểm tra]</span></li><li>[R5] Nair, V. &amp; Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. ICML / Glorot, X., Bordes, A. &amp; Bengio, Y. (2011). Deep sparse rectifier neural networks. AISTATS. <span class=chk>[kiểm tra]</span></li><li>[R6] He, K., Zhang, X., Ren, S. &amp; Sun, J. (2016). Deep residual learning for image recognition. CVPR. <span class=chk>[kiểm tra]</span></li><li>[R7] Zeiler, M. D. &amp; Fergus, R. (2014). Visualizing and understanding convolutional networks. ECCV / Breiman, L. (2001). Random forests. Machine Learning. <span class=chk>[kiểm tra]</span></li><li>[R8] Doshi-Velez, F. &amp; Kim, B. (2017). Towards a rigorous science of interpretable machine learning. arXiv. <span class=chk>[kiểm tra]</span></li></ul><p class="chk">[Kiểm tra] = mục cần đối chiếu thông tin thư mục · năm với bản gốc trước khi xuất bản.</p><h3>E-4 Nguồn của hình ảnh và số liệu</h3><p class="small">200 điểm thế chéo rung lắc là cùng dữ liệu với chương 6 (seed 106); sổ trái cây mở rộng là dữ liệu tổng hợp thêm độ dài cuống và ngày thu hoạch trong tuần vào sổ của chương 1 (<a href="https://github.com/adminmrobo/technomagia_chronicles/blob/main/data/ch07_ledger4.csv">data/ch07_ledger4.csv</a>). Kết quả học của mạng sâu được tính trước bằng cùng code numpy như phụ lục Xưởng (<a href="https://github.com/adminmrobo/technomagia_chronicles/blob/main/data/ch07_results.json">data/ch07_results.json</a>), còn mạng nhỏ ở 7-3 thì trang tự học trực tiếp theo cùng công thức. Tranh nhân vật: bộ biểu cảm «Phòng nghiên cứu Ruồi giấm» (fruitfly-lab-expressions).</p></div></details><details id="teach" class="appx "><summary>F Mẹo cho nhà giáo dục</summary><div class="in"><h3>Kế hoạch tổ chức</h3><ul><li><b>Dạng bài giảng 50 phút</b>: 7-1 (8 phút) → 7-2~7-3 (15 phút) → 7-4~7-6 (17 phút) → 7-7 Trận đấu trùm (10 phút)</li><li><b>Dạng thực hành 90 phút</b>: 7-1 hạ gục Nhân Sư, 7-2 tự làm bằng tay &quot;lắc từng cái một&quot;, 7-4~7-6 điền bảng thí nghiệm độ sâu, 7-7 đối đầu</li><li><b>Dạng bài tập</b>: Báo cáo chạy mã Xưởng 7-3 · 7-6</li></ul><h3>Top 5 hiểu lầm phổ biến</h3><div class="tblwrap"><table class="tbl"><tr><th>Hiểu lầm</th><th>Sửa lại</th></tr><tr><td>Xếp thêm tầng thì lúc nào cũng thông minh hơn</td><td>7-4: tiếng vang không tới thì chỉ như tung đồng xu</td></tr><tr><td>Lan truyền ngược là đưa dữ liệu vào ngược chiều</td><td>Là phép tính truyền ngược sai số (lời mắng)</td></tr><tr><td>Não cũng học bằng lan truyền ngược</td><td>Đang được nghiên cứu</td></tr><tr><td>Có ReLU và kết nối tàn dư thì giải được mọi thứ</td><td>Vẫn còn nút tắt, vấn đề dữ liệu và thiết kế</td></tr><tr><td>Thanh độ quan trọng là toàn bộ lý do phán đoán</td><td>7-7 ②: chỉ cho biết một phần</td></tr></table></div><h3>Bài tập Xưởng</h3><ul><li>Cơ bản: dùng Code 7-4 lập bảng độ mạnh tiếng vang ở tầng đầu theo số tầng</li><li>Nâng cao: trong Code 7-7, thêm một đặc điểm quan sát rất giống độ đỏ và quan sát độ quan trọng bị chia ra thế nào</li></ul><p>Trung học chỉ làm 7-1·7-3·7-4·7-7 ①. Đại cương đại học làm đến quy tắc dây chuyền trong phụ lục Xưởng. Ở 7-4, thử chơi &quot;trò truyền tin thì thầm&quot; trong lớp. Học thêm: [R1] chương 6, bài giải thích «Lan truyền ngược» trên ahnboat.xyz.</p><p>Đáp án · tiêu chí chấm · giải thích trận boss: <a href="../answers.html#ch07">Đáp án cho giáo viên</a> · Tổng hợp tiến độ cả lớp: <a href="../teacher.html">Bảng tổng hợp cho giáo viên</a> · Mỗi câu 2 điểm (đáp án + lý do 2 điểm, chỉ đáp án 1 điểm, sai nhưng có lý do cốt lõi 1 điểm).</p></div></details><details id="kg" class="appx "><summary>Chỉ mục tri thức</summary><div class="in"><p class="small">Các khái niệm trang này đề cập (thuật ngữ thực · ẩn dụ · ID)</p><ul class="kg-list"><li>Tham số <span class="small">(núm vặn)</span> <code>lab:concept/parameter</code></li><li>Bài toán phân bổ trách nhiệm <span class="small">(lỗi của ai)</span> <code>lab:limitation/credit-assignment</code></li></ul></div></details><details id="export" class="appx "><summary>Gói bản thể học · thư mục</summary><div class="in"><p class="small">Bạn có thể tải về Chỉ mục tri thức (JSON-LD) và tài liệu tham khảo (CSL-JSON) của trang này.</p><div class="ctrl"><button class="btn" type="button" data-dl="kg-ld" data-name="7-2_whose_fault.jsonld">JSON-LD</button><button class="btn" type="button" data-dl="kg-raw" data-name="7-2_whose_fault.kg.json">Chỉ mục tri thức JSON</button><button class="btn" type="button" data-dl="refs-csl" data-name="7-2_whose_fault.csl.json">CSL-JSON</button></div><p class="small">Trích dẫn: Ahn Sangsun (2026). Biên niên sử Technomagia 7-2 Lỗi của ai. https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html</p></div></details></main><footer><div class="wrap"><p><b>Biên niên sử Technomagia</b> · Bài viết Ahn Sangsun (Giám đốc điều hành M-Robo) · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a> · <a href="https://adminmrobo.github.io/ahn_boat_lab_town/">🛗 AHNBOAT Lab Town</a></p><p><b>Phần là mô hình minh họa</b>: các điểm thế chéo, sổ trái cây mở rộng, tranh sóng tiếng vang, tranh độ sâu hang động. <b>Phần tính toán thật</b>: lan truyền thuận · lan truyền ngược của mạng nơ-ron nhiều lớp, độ lớn tiếng vang (gradient) theo từng tầng, tỉ lệ đúng, độ quan trọng che thử (hoán vị).</p><p>Bài viết · code <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.vi">CC BY-NC 4.0</a> — ví dụ ghi nguồn: “Ahn Sangsun, 「Biên niên sử Technomagia」, CC BY-NC 4.0”. Tên · thiết lập · hình vẽ của các nhân vật (Tiến sĩ · Haru · Nhà nghiên cứu Ruồi giấm · AbaBot · Sia · Moa · X1~X3) không được sử dụng khi chưa có sự cho phép của chủ sở hữu bản quyền.</p></div></footer><script type="application/json" id="tm-glossary">{"mlp":["Nơ-ron xếp tầng (multilayer neural network)","Phương pháp","Mạng nối dây thần kinh thành nhiều lớp để kết hợp nhiều đường.","7-1"],"hidden":["Tầng ẩn (hidden layer)","Khái niệm","Lớp tạo ra tiêu chí mới giữa đầu vào và đầu ra.","7-1"],"param":["Tay nắm (parameter)","Khái niệm","Tên gọi chung cho trọng số và giá trị ngưỡng mà việc học điều chỉnh.","7-2"],"credit":["Lỗi của ai? (credit assignment problem)","Hạn chế","Bài toán không biết chia sai số cho từng núm vặn bao nhiêu.","7-2"],"bp":["Tiếng vọng lời trách (backpropagation)","Phương pháp","Cách chia ngược sai số ở lối ra để tìm phần cần sửa của mọi núm vặn.","7-3"],"grad":["Phần tiếng vọng (gradient)","Khái niệm","Giá trị cho biết vặn tay nắm về đâu và bao nhiêu. Giống \"độ dốc dưới chân\" ở chương 3.","7-3"],"vanish":["Hang tiếng vọng tắt dần (vanishing gradient)","Hạn chế","Hiện tượng trong mạng sâu, lời trách hầu như không tới các lớp phía trước.","7-4"],"relu":["Ngưỡng gãy (ReLU)","Phương pháp","Ngưỡng cho số âm thành 0, số dương đi qua nguyên vẹn.","7-5"],"dead":["Nơ-ron tắt hẳn (dying ReLU)","Hạn chế","Nút luôn tắt, không nhận được tiếng vọng nên không học lại được.","7-5"],"res":["Lối tắt (residual connection)","Phương pháp","Đường cộng nguyên tín hiệu của lớp trước vào lớp sau.","7-6"],"bbox":["Hộp đen (black box)","Hạn chế","Mô hình mà con người khó đọc được lý do phán đoán.","7-7"],"perm":["Che đi để xem (occlusion / permutation importance)","Phương pháp","Che hoặc xáo từng đầu vào để đo mức quan trọng qua thay đổi kết quả.","7-7"],"xai":["Khả năng giải thích (explainability)","Khái niệm","Mức độ con người có thể hiểu lý do phán đoán của mô hình.","7-7"]}</script><script type="application/json" id="tm-i18n">{"ok":"Chính xác!","no":"Tiếc quá.","copied":"Đã sao chép ✓","got":"Đã nhận! Đã đánh dấu trên bản đồ thế giới"}</script><script type="application/json" id="ch-data">{"R":{"k71":[0.7,1.0],"grid71":["000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000001000000000000000000000000000011000000000000000000000000000111000000000000000000000000001111000000000000000000000000011111000000000000000000000000111111000000000000000000000000111111000000000000000000000001111111000000000000000000000011111111000000000000000000000111111111000000000000000000001111111111000000000000000000011111111111000000000000000000011111111111000000000000000000111111111111000000000000000001111111111111000000000000000011111111111111000000000000000111111111111111000000000000000111111111111111000000000000001111111111111111","111111111000000000000000000000111111111100000000000000000000111111111110000000000000000000111111111111000000000000000000111111111111100000000000000000111111111111110000000000000000111111111111111000000000000000111111111111111100000000000000111111111111111110000000000000111111111111111111100000000000011111111111111111110000000000001111111111111111111000000000000111111111111111111100000000000011111111111111111110000000000001111111111111111111000000000000111111111111111111100000000000111111111111111111110000000000011111111111111111111000000000001111111111111111111100000000000111111111111111111110000000000011111111111111111111000000000001111111111111111111000000000000111111111111111111000000000000011111111111111111000000000000001111111111111111000000000000000111111111111111000000000000000011111111111111000000000000000001111111111111000000000000000000111111111111000000000000000000011111111111"],"tinyW":[[[[0.26846650674782774,-1.3347343268316345],[-0.031224416985671615,1.258032046979636]],[0.0,0.0]],[[[-1.0630841532054955],[0.42373815281350896]],[0.0]]],"tiny_curve":[0.7075,0.6903,0.6798,0.6446,0.5651,0.4112,0.221,0.1252,0.0826,0.0604,0.0472,0.0385,0.0324,0.028,0.0245,0.0218,0.0197,0.0179,0.0164,0.0151,0.014,0.0131,0.0122,0.0115,0.0109,0.0103,0.0098,0.0093,0.0088,0.0085,0.0081,0.0078,0.0075,0.0072,0.0069,0.0067,0.0064,0.0062,0.006,0.0058,0.0057],"tiny_acc":1.0,"echo":{"sigmoid2":[0.178,1.0],"sigmoid5":[0.001293,0.005788,0.02203,0.09233,1.0],"sigmoid10":[2.79e-07,1.561e-06,7.469e-06,3.165e-05,0.0002824,0.001245,0.004731,0.01918,0.1534,1.0],"sigmoid20":[2.088e-13,7.427e-13,3.252e-12,1.783e-11,1.381e-10,6.044e-10,3.159e-09,1.592e-08,6.827e-08,4.108e-07,2.051e-06,7.878e-06,3.916e-05,0.0002616,0.0006087,0.003257,0.01954,0.07062,0.285,1.0],"relu10":[0.03857,0.04591,0.06382,0.08493,0.1401,0.3432,0.5537,0.4473,0.4465,1.0],"relu20":[0.04139,0.04761,0.07113,0.1042,0.1807,0.4192,0.5469,0.5144,0.5374,0.8522,0.8323,1.022,1.298,1.042,0.4923,0.6337,1.618,1.543,1.63,1.0],"relu30":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0],"relu30r":[3.531,3.517,3.298,2.838,2.473,2.413,2.367,2.267,2.238,2.16,2.113,2.062,1.914,1.814,1.634,1.548,1.531,1.546,1.647,1.635,1.615,1.351,1.258,1.092,1.156,1.075,1.065,1.095,1.122,1.0],"relu10r":[1.807,1.369,1.332,1.043,0.9998,1.093,0.8817,0.9319,0.9797,1.0],"relu20r":[11.54,9.86,9.387,8.031,7.22,6.587,6.149,5.678,4.223,3.908,3.357,3.219,2.446,1.972,1.543,1.318,1.243,1.18,0.994,1.0]},"sig10_val":[0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5],"sig10_change":[9.311e-08,9.208e-08,8.213e-08,1.361e-07,1.137e-06,5.643e-06,2.109e-05,8.101e-05,0.0006693,0.005758,0.06683],"dead":{"0.1":[0.181,1.0,[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[1,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,1,0,1,0,1,0],[0,0,1,0,0,0,0,0],[0,1,0,0,1,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,1,1,0]]],"1.0":[0.708,0.5,[[0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0],[1,0,1,0,0,1,1,0],[1,0,1,1,0,0,1,1],[1,1,0,1,1,0,0,1],[1,1,1,1,1,1,1,1],[1,1,1,1,0,0,1,1],[1,1,1,1,1,1,1,1],[1,1,0,1,1,1,1,1],[1,1,1,1,1,1,1,0]]]},"relu10_val":1.0,"depth":{"5":[1.0,1.0],"10":[1.0,1.0],"20":[0.68,1.0],"30":[0.5,1.0]},"duel":[1.0,0.5,0.5],"perm":{"base":0.98,"drop":{"redness":0.113,"elongation":0.376,"stem":0.027,"weekday":0.034}}},"X":[[0.024,1.034],[0.933,-0.079],[0.932,0.954],[0.078,0.118],[0.067,0.165],[-0.206,-0.02],[0.871,0.208],[0.968,1.07],[0.022,-0.094],[0.888,0.057],[0.086,-0.06],[0.209,0.006],[0.1,0.04],[1.114,0.817],[1.175,1.098],[0.094,0.15],[0.074,0.825],[0.931,0.86],[-0.069,1.064],[0.171,-0.18],[0.852,-0.008],[0.052,1.019],[-0.079,0.037],[0.03,-0.101],[0.139,-0.189],[0.991,-0.014],[0.037,0.107],[-0.069,-0.022],[1.061,1.188],[0.915,1.074],[0.018,0.888],[0.057,-0.12],[0.996,0.017],[0.256,0.89],[1.082,1.031],[0.986,0.957],[0.17,-0.071],[0.096,0.976],[0.081,1.098],[-0.183,0.888],[-0.01,0.012],[-0.166,0.052],[1.113,0.992],[1.018,0.855],[0.13,0.219],[1.331,1.021],[0.224,0.936],[0.05,0.013],[-0.182,0.924],[-0.001,-0.001],[0.946,-0.005],[0.102,0.13],[-0.271,-0.065],[0.001,0.714],[0.05,0.153],[0.835,0.722],[0.931,0.157],[1.327,0.048],[0.002,-0.104],[0.086,-0.09],[1.017,0.132],[1.016,0.882],[0.046,0.142],[1.15,-0.193],[1.058,1.062],[-0.028,-0.128],[0.917,0.906],[1.259,1.041],[0.978,0.058],[1.179,0.005],[1.116,1.095],[0.959,0.202],[0.05,0.153],[1.183,-0.036],[0.92,-0.058],[0.281,0.022],[-0.028,1.204],[0.933,0.244],[0.936,1.057],[1.027,1.058],[0.129,1.107],[-0.129,0.89],[1.004,1.105],[-0.03,0.94],[0.789,0.074],[1.036,-0.111],[0.971,1.184],[-0.062,-0.077],[1.091,0.788],[0.964,-0.02],[0.914,0.957],[-0.035,0.021],[-0.022,0.085],[0.099,1.001],[0.97,0.735],[1.119,0.029],[0.026,0.126],[-0.073,-0.083],[1.078,-0.416],[1.097,1.023],[0.835,-0.106],[1.119,0.904],[1.089,0.035],[-0.004,0.984],[0.976,-0.055],[1.027,1.1],[-0.248,0.167],[1.266,-0.191],[1.144,0.015],[1.091,-0.004],[0.872,1.081],[0.022,0.06],[-0.115,-0.016],[1.123,-0.182],[0.048,0.807],[1.116,1.277],[0.841,-0.008],[0.078,0.891],[0.123,0.044],[0.977,1.138],[0.032,0.323],[0.15,1.048],[0.049,-0.125],[-0.077,-0.11],[0.051,1.038],[0.845,0.016],[0.969,-0.101],[1.043,0.941],[0.889,-0.093],[-0.001,0.805],[0.892,0.001],[1.063,-0.015],[0.942,0.784],[0.088,-0.132],[0.839,1.074],[0.873,0.842],[0.992,1.044],[1.009,-0.244],[0.994,-0.087],[0.904,0.025],[0.041,-0.215],[1.08,-0.061],[0.947,-0.13],[-0.015,1.063],[-0.094,0.797],[0.251,1.104],[1.055,1.151],[0.893,0.926],[-0.133,-0.011],[1.358,1.192],[-0.082,0.172],[0.117,1.174],[0.923,1.007],[0.879,1.006],[0.104,-0.024],[0.994,1.108],[-0.051,-0.135],[1.077,0.771],[0.152,0.873],[0.931,-0.17],[0.154,0.158],[1.028,0.053],[0.17,1.018],[-0.163,0.882],[-0.075,0.673],[-0.057,0.932],[0.038,-0.025],[1.147,-0.089],[1.005,0.087],[-0.032,1.008],[-0.221,0.999],[-0.05,0.11],[-0.026,0.02],[1.187,0.842],[1.011,-0.148],[-0.06,-0.024],[0.895,1.092],[0.913,0.964],[0.01,-0.015],[0.046,0.918],[1.148,0.061],[1.07,0.054],[-0.009,1.019],[1.066,1.145],[0.087,-0.035],[1.06,-0.112],[1.039,0.98],[-0.001,0.994],[-0.108,-0.052],[-0.024,0.024],[0.048,-0.022],[-0.071,1.14],[-0.137,0.269],[0.162,1.047],[0.967,-0.011],[-0.064,0.144],[0.094,0.959],[1.006,0.007],[-0.039,1.049],[-0.023,0.118]],"y":[1,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,1,0,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,0,1,0,1,0,0,1,0,0,1,1,0,0,1,0,0,1,0,0,0,0,1,1,0,1,0,1,1,0,1,1,0,0,1,1,0,1,1,1,0,0,0,1,0,0,0,1,0,1,0,0,1,0,1,0,1,1,1,0,0,1,1,1,0,0,0,1,1,0,1,1,0,0,0,1,0,0,1,1,1,0,1,1,1,1,0,0,0,0,0,1,1,1,0,1,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,1,1,1,1,1,0,1,1,1,1,0,0,0,1,0,0,0,0,1,1,1,1,0,0,1,0,1,0,0,0,1,0,1,1,0,1,1,1,0]}</script><script type="application/json" id="kg-raw">{"page": "ch07/7-2_whose_fault.html", "nodes": [{"id": "lab:concept/parameter", "type": "Concept", "label": {"ko": "파라미터", "vi": "Tham số"}, "altLabel": {"ko": "손잡이"}, "domain": ["ai"]}, {"id": "lab:limitation/credit-assignment", "type": "Limitation", "label": {"ko": "책임 할당 문제", "vi": "Bài toán phân bổ trách nhiệm"}, "altLabel": {"ko": "누구 탓인가"}, "domain": ["ai"]}], "edges": []}</script><script type="application/ld+json" id="kg-ld">{"@context": "https://schema.org", "@type": "LearningResource", "name": "누구 탓인가 — 손잡이가 많아지면 생기는 문제", "url": "https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html", "inLanguage": "ko", "author": {"@type": "Person", "name": "Ahn Sangsun"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.vi", "isPartOf": {"@type": "CreativeWorkSeries", "name": "테크노마기아 연대기"}, "about": [{"@type": "DefinedTerm", "@id": "lab:concept/parameter", "name": "파라미터", "alternateName": "손잡이"}, {"@type": "DefinedTerm", "@id": "lab:limitation/credit-assignment", "name": "책임 할당 문제", "alternateName": "누구 탓인가"}]}</script><script type="application/json" id="refs-csl">[{"id": "R1", "type": "article", "title": "Goodfellow, I., Bengio, Y. & Courville, A. (2016). Deep Learning. MIT Press. — 6장 역전파", "note": "[확인]"}, {"id": "R2", "type": "article", "title": "Rumelhart, D. E., Hinton, G. E. & Williams, R. J. (1986). Learning representations by back-propagating errors. Nature.", "note": "[확인]"}, {"id": "R3", "type": "article", "title": "Linnainmaa, S. (1970) 석사 논문 / Werbos, P. (1974) 박사 논문 — 역전파 계보(평가 문헌과 함께 확인)", "note": "[확인]"}, {"id": "R4", "type": "article", "title": "Hochreiter, S. (1991) / Bengio, Y., Simard, P. & Frasconi, P. (1994). Learning long-term dependencies with gradient descent is difficult. IEEE TNN.", "note": "[확인]"}, {"id": "R5", "type": "article", "title": "Nair, V. & Hinton, G. E. (2010). Rectified linear units improve restricted Boltzmann machines. ICML / Glorot, X., Bordes, A. & Bengio, Y. (2011). Deep sparse rectifier neural networks. AISTATS.", "note": "[확인]"}, {"id": "R6", "type": "article", "title": "He, K., Zhang, X., Ren, S. & Sun, J. (2016). Deep residual learning for image recognition. CVPR.", "note": "[확인]"}, {"id": "R7", "type": "article", "title": "Zeiler, M. D. & Fergus, R. (2014). Visualizing and understanding convolutional networks. ECCV / Breiman, L. (2001). Random forests. Machine Learning.", "note": "[확인]"}, {"id": "R8", "type": "article", "title": "Doshi-Velez, F. & Kim, B. (2017). Towards a rigorous science of interpretable machine learning. arXiv.", "note": "[확인]"}]</script><script type="application/json" id="page-meta">{"title": "Lỗi của ai — vấn đề nảy sinh khi núm vặn nhiều lên", "series": "Biên niên sử Technomagia", "chapter": 7, "page": "7-2", "author": "Ahn Sangsun", "license": "CC BY-NC 4.0", "url": "https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html", "suggestedCitation": "Ahn Sangsun (2026). Biên niên sử Technomagia 7-2 Lỗi của ai. https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html", "title_ko": "누구 탓인가 — 손잡이가 많아지면 생기는 문제", "series_ko": "테크노마기아 연대기", "suggestedCitation_ko": "Ahn Sangsun (2026). 테크노마기아 연대기 7-2 누구 탓인가. https://adminmrobo.github.io/technomagia_chronicles/ch07/7-2_whose_fault.html", "language": ["vi"], "translationOf": "7-2_whose_fault.html"}</script><script>/* 테크노마기아 연대기 — 공통 런타임 (build.py가 각 HTML에 인라인으로 넣는다) */
+(function(){
+'use strict';
+var TM = window.TM = window.TM || {};
+var I18N = {};
+try{ I18N = JSON.parse(document.getElementById('tm-i18n').textContent); }catch(e){}
+TM.t = function(k, d){ return (I18N[k] != null) ? I18N[k] : d; };
+TM.$ = function(s, r){ return (r||document).querySelector(s); };
+TM.$$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+TM.el = function(tag, attrs, kids){
+  var e = document.createElement(tag);
+  if(attrs) for(var k in attrs){ if(k==='text') e.textContent = attrs[k]; else if(k==='html') e.innerHTML = attrs[k]; else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids||[]).forEach(function(c){ if(c!=null) e.appendChild(typeof c==='string' ? document.createTextNode(c) : c); });
+  return e;
+};
+/* 시드 고정 난수 */
+TM.rng = function(seed){ var a = seed>>>0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a>>>15, 1|a); t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14)>>>0)/4294967296; }; };
+TM.fmt = function(x, d){ return (Math.round(x*Math.pow(10,d==null?2:d))/Math.pow(10,d==null?2:d)).toFixed(d==null?2:d); };
+TM.pct = function(x){ return Math.round(x*100) + '%'; };
+
+/* 저장 (실패해도 페이지는 정상 동작) */
+TM.store = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+TM.progress = function(){ return TM.store.get('tm-progress', {pages:{}, chapters:{}}); };
+TM.markPage = function(id){ var p = TM.progress(); p.pages[id] = 1; TM.store.set('tm-progress', p); };
+TM.markChapter = function(id){ var p = TM.progress(); p.chapters[id] = 1; TM.store.set('tm-progress', p); };
+
+/* 표정 바꾸기: <div class="pf pf-haru-E13" data-who="haru"> */
+TM.face = function(node, who, code){
+  if(!node) return;
+  node.className = node.className.replace(/\bpf-[a-z0-9]+-E\d\d\b/g, '').trim() + ' pf-' + who + '-' + code;
+};
+
+/* 대화 말풍선을 스크립트로 만들 때 */
+TM.say = function(who, code, name, text, right){
+  var pf = TM.el('div', {'class':'pf pf-'+who+'-'+code, 'aria-hidden':'true'});
+  var box = TM.el('div', {'class':'box'}, [TM.el('span', {'class':'nm', text:name}), TM.el('p', {html:text})]);
+  return TM.el('div', {'class':'say who-'+who+(right?' r':'')}, [pf, box]);
+};
+
+
+/* ── 레벨·경험치 (이 브라우저에만 저장) ── */
+var LV = [0, 200, 600, 1200, 2000, 3000, 4300, 5800, 7600, 9800];
+var TITLES = ['Học việc', 'Kỹ công sư thử việc', 'Kỹ công sư', 'Kỹ công sư lành nghề', 'Ma đạo học giả', 'Đại ma đạo học giả', 'Hiền giả', 'Đại hiền giả', 'Ứng viên pháp sư', 'Pháp sư của Technomagia'];
+TM.LV = LV; TM.TITLES = TITLES;
+TM.root = function(){ return document.body.getAttribute('data-root') || ''; };
+TM.xp = function(){ var s = TM.store.get('tm-xp', null) || {}; s.xp = s.xp || 0; s.got = s.got || {}; s.quiz = s.quiz || {}; s.boss = s.boss || {}; s.log = s.log || []; return s; };
+TM.level = function(x){ var l = 1; for(var i = 0; i < LV.length; i++) if(x >= LV[i]) l = i + 1; return l; };
+TM.levelInfo = function(x){ var l = TM.level(x), a = LV[l - 1], b = LV[l]; return {lv:l, title:TITLES[l - 1], cur:x - a, need:b ? b - a : 0, frac:b ? (x - a) / (b - a) : 1, next:b ? TITLES[l] : null, toNext:b ? b - x : 0}; };
+TM.rankOf = function(l){ return Math.min(5, Math.ceil(l / 2)); };
+var queue = [], busy = false;
+function overlay(fn){ queue.push(fn); if(!busy) nextOverlay(); }
+function nextOverlay(){ var f = queue.shift(); if(!f){ busy = false; return; } busy = true; f(nextOverlay); }
+TM.overlay = overlay;
+function reduced(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
+function toast(t, cls){
+  var box = TM.$('#tm-toasts'); if(!box){ box = TM.el('div', {id:'tm-toasts', 'aria-live':'polite'}); document.body.appendChild(box); }
+  var e = TM.el('div', {'class':'toast ' + (cls || ''), text:t}); box.appendChild(e);
+  var life = cls === 'lv' ? 7000 : 2200;
+  setTimeout(function(){ e.classList.add('out'); }, life); setTimeout(function(){ e.remove(); }, life + 500);
+  return e;
+}
+TM.toast = toast;
+TM.gain = function(id, amt, label, edit){
+  var s = TM.xp(); if(s.got[id]){ if(edit){ edit(s); TM.store.set('tm-xp', s); } return false; }
+  var before = TM.level(s.xp); s.got[id] = 1; s.xp += amt;
+  s.log.unshift({t:Date.now(), a:amt, l:label, p:document.body.getAttribute('data-page') || ''}); s.log = s.log.slice(0, 40);
+  if(edit) edit(s); TM.store.set('tm-xp', s);
+  toast('+' + amt + ' XP · ' + label); hudLv(true);
+  var after = TM.level(s.xp);
+  if(after > before){
+    /* 큰 레벨업 창은 보스전·스킬 카드·에필로그에서만. 실습·퀴즈·읽기 중에는 흐름을 끊지 않게 알림으로 */
+    if(/^(boss|skill|epi)/.test(id)) overlay(function(done){ levelUp(after, done); });
+    else { var t = toast('LEVEL UP! Lv.' + after + ' ' + TITLES[after - 1] + ' — nhấn để xem', 'lv'); t.addEventListener('click', function(){ t.remove(); overlay(function(done){ levelUp(after, done); }); }); }
+  }
+  return true;
+};
+function hudLv(pulse){
+  var c = TM.$('#lvchip'); if(!c) return; var s = TM.xp(), I = TM.levelInfo(s.xp);
+  TM.$('b', c).textContent = 'Lv.' + I.lv; TM.$('.ttl', c).textContent = I.title; TM.$('.xpbar>i', c).style.width = Math.round(I.frac * 100) + '%';
+  c.title = 'Nhật ký phiêu lưu · EXP ' + s.xp + (I.next ? ' · còn đến danh hiệu tiếp theo ' + I.toNext : '');
+  if(pulse){ c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); }
+}
+function initLv(){
+  var hud = TM.$('nav.top .hud'); if(!hud || TM.$('#lvchip')) return;
+  var chip = TM.el('a', {id:'lvchip', href:TM.root() + 'journal.html', 'class':'lvchip'}, [TM.el('b', {text:'Lv.1'}), TM.el('span', {'class':'ttl', text:'Học việc'}), TM.el('span', {'class':'bar xpbar'}, [TM.el('i')])]);
+  hud.insertBefore(chip, hud.firstChild); hudLv(false);
+}
+function levelUp(l, done){
+  var I = TM.levelInfo(LV[l - 1]);
+  var img = TM.el('img', {src:TM.root() + 'art/gen/rank_' + TM.rankOf(l) + '.webp', alt:'Haru — ' + I.title});
+  img.onerror = function(){ img.remove(); };
+  var ov = TM.el('div', {id:'tm-lvup', role:'dialog', 'aria-label':'Lên cấp'}, [
+    TM.el('div', {'class':'card'}, [TM.el('div', {'class':'rays'}), img, TM.el('div', {'class':'big', text:'LEVEL UP!'}),
+      TM.el('div', {'class':'lvl', text:'Lv.' + l + ' · ' + I.title}),
+      TM.el('p', {'class':'small', text:l < LV.length ? 'Đến danh hiệu tiếp theo 「' + TITLES[l] + '」 còn ' + (LV[l] - LV[l - 1]) + ' XP' : 'Đã đạt mọi danh hiệu. Cổng Trở Về đang tỏa sáng.'}),
+      TM.el('button', {'class':'btn gold', type:'button', text:'Tiếp tục'})])]);
+  document.body.appendChild(ov);
+  var close = function(){ ov.remove(); done(); };
+  TM.$('button', ov).addEventListener('click', close); ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
+  setTimeout(function(){ TM.$('button', ov).focus(); }, 50);
+}
+/* 필살기 컷인 (보스전 승리) */
+TM.finisher = function(done){
+  var F = {}; try{ F = JSON.parse(TM.$('#tm-finish').textContent); }catch(e){}
+  if(reduced() || !F.name){ toast('Tuyệt chiêu · ' + (F.name || 'Chiến thắng!'), 'gold'); done(); return; }
+  var kids = [TM.el('div', {'class':'lines'}), TM.el('div', {'class':'band'}, F.img ? [TM.el('img', {src:F.img, alt:''})] : []),
+              TM.el('div', {'class':'name'}, [TM.el('small', {text:'Tuyệt chiêu'}), TM.el('span', {text:F.name})]), TM.el('div', {'class':'flash'}), TM.el('p', {'class':'skip', text:'Nhấn để chuyển'})];
+  var ov = TM.el('div', {id:'tm-fin', role:'dialog', 'aria-label':'Tuyệt chiêu ' + F.name}, kids);
+  document.body.appendChild(ov);
+  var t, closed = false, close = function(){ if(closed) return; closed = true; clearTimeout(t); ov.classList.add('out'); setTimeout(function(){ ov.remove(); done(); }, 250); };
+  ov.addEventListener('click', close); t = setTimeout(close, 2600);
+};
+function initLabs(){
+  var pid = document.body.getAttribute('data-page'); if(!pid || pid === 'index' || pid === 'journal') return;
+  TM.$$('.panel').forEach(function(p, i){
+    var hit = function(){ p.removeEventListener('click', hit, true); p.removeEventListener('input', hit, true); TM.gain('lab:' + pid + ':' + i, 15, 'Thực hành ' + (i + 1)); };
+    p.addEventListener('click', hit, true); p.addEventListener('input', hit, true);
+  });
+}
+
+
+/* ── 읽기 쉬운 캔버스 글자: 화면에서 줄어든 만큼 글자를 키운다(최대 1.45배), 최소 11px ── */
+(function(){
+  var P = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype; if(!P) return;
+  var d = Object.getOwnPropertyDescriptor(P, 'font'); if(!d || !d.set) return;
+  Object.defineProperty(P, 'font', {configurable:true, get:function(){ return d.get.call(this); }, set:function(v){
+    try{
+      var c = this.canvas, cw = c && c.clientWidth, k = cw ? Math.min(1.6, Math.max(1, c.width / cw)) : 1;
+      v = String(v).replace(/(\d+(?:\.\d+)?)px/, function(_, n){ return Math.max(12, Math.round(n * k)) + "px"; });
+    }catch(e){}
+    d.set.call(this, v);
+  }});
+})();
+/* ── 캔버스를 눌러 고르는 실습을 키보드로도: 방향키로 표적을 옮기고 Enter ── */
+var kbCanvas = [];
+(function(){
+  var EP = window.HTMLCanvasElement && HTMLCanvasElement.prototype; if(!EP) return;
+  var orig = EP.addEventListener;
+  EP.addEventListener = function(type){
+    if(type === 'click' || type === 'mousedown'){ if(kbCanvas.indexOf(this) < 0) kbCanvas.push(this); }
+    if(type === 'keydown') this._ownKeys = true;
+    return orig.apply(this, arguments);
+  };
+})();
+function initKbCanvas(){
+  kbCanvas.forEach(function(c){
+    if(c._ownKeys) return;
+    c.tabIndex = 0; c.setAttribute('aria-label', (c.getAttribute('aria-label') || 'Hình thực hành') + ' — dùng phím mũi tên để di chuyển mục tiêu và Enter để chọn');
+    var fx = .5, fy = .5, cur = TM.el('div', {'class':'kbcur', 'aria-hidden':'true'});
+    document.body.appendChild(cur);
+    function place(){ var r = c.getBoundingClientRect(); cur.style.left = (r.left + window.scrollX + fx * r.width) + 'px'; cur.style.top = (r.top + window.scrollY + fy * r.height) + 'px'; }
+    c.addEventListener('focus', function(){ if(c.matches(':focus-visible')){ cur.style.display = 'block'; place(); } });
+    c.addEventListener('blur', function(){ cur.style.display = 'none'; });
+    c.addEventListener('keydown', function(e){
+      var st = e.shiftKey ? .01 : .04, m = {ArrowLeft:[-st, 0], ArrowRight:[st, 0], ArrowUp:[0, -st], ArrowDown:[0, st]}[e.key];
+      if(m){ e.preventDefault(); fx = Math.max(0, Math.min(1, fx + m[0])); fy = Math.max(0, Math.min(1, fy + m[1])); cur.style.display = 'block'; place(); return; }
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault(); var r = c.getBoundingClientRect(), o = {bubbles:true, clientX:r.left + fx * r.width, clientY:r.top + fy * r.height};
+        c.dispatchEvent(new MouseEvent('mousedown', o)); c.dispatchEvent(new MouseEvent('mouseup', o)); window.dispatchEvent(new MouseEvent('mouseup', o)); c.dispatchEvent(new MouseEvent('click', o));
+      }
+    });
+  });
+}
+/* ── 접힌 부록: 링크로 가면 펼친다 ── */
+function openTo(hash){
+  if(!hash || hash.length < 2) return; var t; try{ t = document.querySelector(hash); }catch(e){ return; } if(!t) return;
+  for(var n = t; n; n = n.parentElement) if(n.tagName === 'DETAILS') n.open = true;
+}
+function initFold(){
+  openTo(location.hash);
+  window.addEventListener('hashchange', function(){ openTo(location.hash); });
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href^="#"]'); if(a) openTo(a.getAttribute('href')); });
+}
+
+
+/* ── 보너스 특전: 그 장 보스를 쓰러뜨리면 열린다 ── */
+function bonusOpen(n){
+  var s = TM.xp(), pre = 'ch' + (n < 10 ? '0' : '') + n + '/';
+  return Object.keys(s.boss).some(function(k){ return k.indexOf(pre) === 0 && s.boss[k] === 'F'; });
+}
+TM.bonusOpen = bonusOpen;
+function initBonus(){
+  var b = TM.$('#bonus'); if(!b) return; var n = +b.getAttribute('data-ch');
+  if(bonusOpen(n)) b.classList.remove('locked');
+  var figs = TM.$$('.bn-f', b);
+  figs.forEach(function(f, i){ f.tabIndex = 0; var open = function(){ if(!b.classList.contains('locked')) lightbox(figs, i); };
+    f.addEventListener('click', open); f.addEventListener('keydown', function(e){ if(e.key === 'Enter') open(); }); });
+}
+TM.unlockBonus = function(){
+  var b = TM.$('#bonus'); if(!b || !b.classList.contains('locked')) return;
+  b.classList.remove('locked'); b.classList.add('unlocking');
+  toast('Minh họa đặc quyền thưởng chương ' + TM.$$('.bn-f', b).length + ' đã mở khóa!', 'gold');
+};
+function lightbox(figs, i){
+  var ov = TM.el('div', {id:'tm-lb', role:'dialog', 'aria-label':'Xem lớn hình đặc quyền'}), img = TM.el('img'), cap = TM.el('p');
+  var show = function(){ var f = figs[i], im = TM.$('img', f); img.src = im.src; img.alt = im.alt; cap.textContent = (i + 1) + ' / ' + figs.length + ' · ' + TM.$('figcaption', f).textContent; };
+  var prev = TM.el('button', {'class':'btn', type:'button', text:'◀ Trước'}), next = TM.el('button', {'class':'btn', type:'button', text:'Tiếp ▶'}), close = TM.el('button', {'class':'btn gold', type:'button', text:'Đóng'});
+  ov.appendChild(img); ov.appendChild(cap); ov.appendChild(TM.el('div', {'class':'ctrl'}, [prev, close, next])); document.body.appendChild(ov); show(); close.focus();
+  var end = function(){ ov.remove(); document.removeEventListener('keydown', key); };
+  var key = function(e){ if(e.key === 'Escape') end(); if(e.key === 'ArrowLeft'){ i = (i + figs.length - 1) % figs.length; show(); } if(e.key === 'ArrowRight'){ i = (i + 1) % figs.length; show(); } };
+  prev.onclick = function(){ i = (i + figs.length - 1) % figs.length; show(); }; next.onclick = function(){ i = (i + 1) % figs.length; show(); }; close.onclick = end;
+  ov.addEventListener('click', function(e){ if(e.target === ov) end(); }); document.addEventListener('keydown', key);
+}
+TM.lightbox = lightbox;
+
+/* 용어 말풍선 */
+function initGlossary(){
+  var GL = {};
+  try{ GL = JSON.parse(document.getElementById('tm-glossary').textContent); }catch(e){ return; }
+  var tip = TM.el('div', {id:'tm-tip', role:'tooltip'}); document.body.appendChild(tip);
+  function show(e){
+    var k = this.getAttribute('data-term'), g = GL[k]; if(!g) return;
+    tip.innerHTML = '<b>' + g[0] + '</b><br>' + g[2];
+    var r = this.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - 320)) + 'px';
+    tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+  TM.$$('dfn.tm-term').forEach(function(d){
+    d.setAttribute('tabindex', '0');
+    d.addEventListener('mouseenter', show); d.addEventListener('focus', show);
+    d.addEventListener('mouseleave', hide); d.addEventListener('blur', hide);
+    d.addEventListener('click', function(e){ e.stopPropagation(); show.call(d, e); });
+  });
+  document.addEventListener('click', hide);
+}
+
+/* 퀴즈 */
+var quizTotal = 0, quizDone = 0;
+function initQuiz(){
+  TM.$$('.tm-q').forEach(function(q){
+    quizTotal++;
+    var ans = q.getAttribute('data-answer');
+    TM.$$('.opts button', q).forEach(function(b){
+      b.addEventListener('click', function(){
+        if(q.classList.contains('done')) return;
+        q.classList.add('done'); quizDone++; updateHud();
+        var ok = b.getAttribute('data-k') === ans, pid = document.body.getAttribute('data-page'), qk = pid + ':' + q.id;
+        b.classList.add(ok ? 'ok' : 'no');
+        var mark = function(s){ if(ok || s.quiz[qk] == null) s.quiz[qk] = ok ? 1 : 0; };
+        if(ok) TM.gain('quiz:' + qk, 20, 'Đáp án câu đố', mark); else { var s0 = TM.xp(); mark(s0); TM.store.set('tm-xp', s0); }
+        q.classList.add('done'); tryRead();
+        if(!ok) TM.$('.opts button[data-k="'+ans+'"]', q).classList.add('ok');
+        var fb = TM.$('.fb', q); if(fb) fb.insertAdjacentHTML('afterbegin', '<b style="color:var(--'+(ok?'ok':'bad')+')">' + (ok ? TM.t('ok','Chính xác!') : TM.t('no','Tiếc quá.')) + '</b> ');
+      });
+    });
+  });
+}
+function updateHud(){
+  var h = TM.$('#hudQuiz'); if(h) h.textContent = quizDone + '/' + quizTotal;
+}
+
+/* 읽기 진행 막대 */
+var readReach = false, readStart = Date.now();
+function tryRead(){
+  /* 읽기 경험치: 끝까지 내려오고, (이 방 퀴즈를 하나 이상 풀었거나 90초 넘게 머물렀을 때) */
+  var pid = document.body.getAttribute('data-page');
+  if(!readReach || !pid || /^(index|journal|epilogue|answers|glossary|teacher)$/.test(pid)) return;
+  if(TM.$$('.tm-q.done').length || Date.now() - readStart > 90000) TM.gain('read:' + pid, 10, 'Khám phá phòng');
+}
+TM.tryRead = tryRead;
+function initRead(){
+  var rb = TM.$('#readbar'), bar = TM.$('#hudBar'), pct = TM.$('#hudPct'), marked = false;
+  var pageId = document.body.getAttribute('data-page');
+  setTimeout(tryRead, 91000);
+  function on(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, h.scrollTop / max) : 1;
+    if(rb) rb.style.width = (p*100) + '%';
+    if(bar) bar.style.width = (p*100) + '%';
+    if(pct) pct.textContent = Math.round(p*100) + '%';
+    if(!marked && p > 0.85 && pageId){ marked = true; TM.markPage(pageId); readReach = true; tryRead(); }
+  }
+  window.addEventListener('scroll', on, {passive:true}); on();
+  /* 장 알약·던전 지도에 다 읽은 표시 */
+  var prog = TM.progress();
+  TM.$$('[data-pid]').forEach(function(a){ if(prog.pages[a.getAttribute('data-pid')]) a.classList.add('done'); });
+}
+
+/* 복사·내려받기 */
+TM.download = function(name, text, mime){
+  var blob = new Blob([text], {type:(mime||'text/plain')+';charset=utf-8'});
+  var a = TM.el('a', {href:URL.createObjectURL(blob), download:name}); document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+TM.toIpynb = function(src){
+  var cells = src.split(/\n(?=# %%)/).map(function(c){ return {cell_type:'code', metadata:{}, execution_count:null, outputs:[], source:c.split('\n').map(function(l,i,arr){ return i<arr.length-1 ? l+'\n' : l; })}; });
+  return JSON.stringify({nbformat:4, nbformat_minor:5, metadata:{kernelspec:{name:'python3', display_name:'Python 3', language:'python'}, language_info:{name:'python'}}, cells:cells}, null, 1);
+};
+function initCopy(){
+  TM.$$('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-copy')).textContent;
+      var extra = b.getAttribute('data-append'); if(extra){ var x = document.getElementById(extra); if(x) src += '\n\n```python\n' + x.textContent + '\n```'; }
+      var done = function(){ var o = b.textContent; b.textContent = TM.t('copied','Đã sao chép ✓'); setTimeout(function(){ b.textContent = o; }, 1200); };
+      if(navigator.clipboard) navigator.clipboard.writeText(src).then(done, done); else done();
+    });
+  });
+  TM.$$('[data-dl]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var src = document.getElementById(b.getAttribute('data-dl')).textContent, name = b.getAttribute('data-name');
+      if(/\.ipynb$/.test(name)) TM.download(name, TM.toIpynb(src), 'application/json'); else TM.download(name, src);
+    });
+  });
+}
+
+/* 스킬 카드 */
+function initSkill(){
+  TM.$$('.skill').forEach(function(s){
+    var btn = TM.$('button', s);
+    var go = function(){ s.classList.add('flip'); TM.markChapter(s.getAttribute('data-skill')); TM.gain('skill:' + s.getAttribute('data-skill'), 50, 'Nhận thẻ kỹ năng'); if(btn) btn.textContent = TM.t('got','Đã nhận! Đã đánh dấu trên bản đồ thế giới'); };
+    if(btn) btn.addEventListener('click', go);
+    if(TM.progress().chapters[s.getAttribute('data-skill')]) s.classList.add('flip');
+  });
+}
+
+/* 대결 장치 (보스전): 초파리(의심) vs 주판봇(확신), 심판 박사 */
+TM.duel = function(root, cfg){
+  var btn = TM.$('.run', root), fv = TM.$('.side.f .v', root), rv = TM.$('.side.r .v', root);
+  var verdict = TM.$('.verdict', root), ann = TM.$('.announce', root);
+  var pff = TM.$('.side.f .pf', root), pfr = TM.$('.side.r .pf', root), pfd = TM.$('.judge .pf', root);
+  btn.addEventListener('click', function(){
+    var res = cfg.run(); var code;
+    var hb = cfg.higherIsBetter !== false, m = cfg.drawMargin || 0.01;
+    if(res.foul) code = 'X';
+    else if(res.cond) code = 'C';
+    else if(Math.abs(res.f - res.r) <= m) code = 'D';
+    else code = ((res.f > res.r) === hb) ? 'F' : 'R';
+    fv.textContent = cfg.fmt ? cfg.fmt(res.f) : TM.fmt(res.f);
+    rv.textContent = cfg.fmt ? cfg.fmt(res.r) : TM.fmt(res.r);
+    var E = {F:['E01','E18','E10'], R:['E02','E16','E10'], D:['E09','E09','E09'], X:['E24','E20','E10'], C:['E09','E09','E09']}[code];
+    TM.face(pff, 'fruitfly', E[0]); TM.face(pfr, 'jupanbot', E[1]); TM.face(pfd, 'doctor', E[2]);
+    verdict.textContent = cfg.verdicts[code] || code;
+    if(ann) ann.innerHTML = cfg.announce ? cfg.announce(res, code) : '';
+    root.classList.add('shown');
+    if(cfg.onResult) cfg.onResult(code, res);
+    var pid = document.body.getAttribute('data-page'), RANKC = {F:3, C:2, D:2, R:1, X:0};
+    var keep = function(s){ var o = s.boss[pid]; if(o == null || RANKC[code] > RANKC[o]) s.boss[pid] = code; };
+    if(code === 'F') overlay(function(done){ TM.finisher(function(){ TM.gain('boss:' + pid, 100, 'Hạ gục trùm!', keep); var s2 = TM.xp(); keep(s2); TM.store.set('tm-xp', s2); TM.unlockBonus(); done(); }); });
+    else if(code === 'D' || code === 'C') TM.gain('bossd:' + pid, 40, 'Phán quyết trận đấu trùm', keep);
+    else { var s1 = TM.xp(); keep(s1); TM.store.set('tm-xp', s1); if(code === 'X') toast('Bị loại — không có EXP', 'bad'); }
+  });
+};
+
+/* 2차원 평면 (산점도 + 바탕 칠하기) */
+TM.plane = function(canvas, opt){
+  var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, pad = 28;
+  var api = {
+    X: function(x){ return pad + x*(W-pad-8); }, Y: function(y){ return H - pad - y*(H-pad-8); },
+    ix: function(px){ return (px-pad)/(W-pad-8); }, iy: function(py){ return (H-pad-py)/(H-pad-8); },
+    clear: function(){ ctx.fillStyle = '#fbfaf5'; ctx.fillRect(0,0,W,H); ctx.strokeStyle = 'rgba(31,42,82,.06)'; ctx.lineWidth = 1; for(var g = pad; g < W; g += 24){ ctx.beginPath(); ctx.moveTo(g, 8); ctx.lineTo(g, H-pad); ctx.stroke(); } for(var h = H-pad; h > 8; h -= 24){ ctx.beginPath(); ctx.moveTo(pad, h); ctx.lineTo(W-8, h); ctx.stroke(); } },
+    shade: function(fn, step){
+      step = step || 8;
+      for(var px = pad; px < W-8; px += step) for(var py = 8; py < H-pad; py += step){
+        var c = fn(api.ix(px+step/2), api.iy(py+step/2)); if(!c) continue;
+        ctx.fillStyle = c; ctx.fillRect(px, py, step, step);
+      }
+    },
+    axes: function(xl, yl){
+      ctx.strokeStyle = '#1f2a52'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad, 8); ctx.lineTo(pad, H-pad); ctx.lineTo(W-8, H-pad); ctx.stroke();
+      ctx.fillStyle = '#46507a'; ctx.font = '12px Galmuri11, monospace';
+      ctx.fillText(xl||'', W-8-ctx.measureText(xl||'').width, H-8);
+      ctx.save(); ctx.translate(12, 8+ctx.measureText(yl||'').width); ctx.rotate(-Math.PI/2); ctx.fillText(yl||'', 0, 0); ctx.restore();
+    },
+    point: function(x, y, kind, o){
+      o = o || {}; var X = api.X(x), Y = api.Y(y), s = o.size || 5;
+      ctx.lineWidth = 2; ctx.strokeStyle = o.stroke || '#1b2340';
+      ctx.fillStyle = o.fill || (kind === 'apple' ? '#e5484d' : kind === 'pear' ? '#8fbf2f' : kind === 'new' ? '#ffcc33' : '#b5bacb');
+      ctx.beginPath();
+      if(kind === 'pear'){ ctx.moveTo(X, Y-s-1); ctx.lineTo(X+s+1, Y+s); ctx.lineTo(X-s-1, Y+s); ctx.closePath(); }
+      else if(kind === 'new'){ ctx.moveTo(X, Y-s-3); ctx.lineTo(X+s+3, Y); ctx.lineTo(X, Y+s+3); ctx.lineTo(X-s-3, Y); ctx.closePath(); }
+      else ctx.arc(X, Y, s, 0, Math.PI*2);
+      ctx.fill(); ctx.stroke();
+      if(o.ring){ ctx.strokeStyle = o.ring; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, s+5, 0, Math.PI*2); ctx.stroke(); }
+      if(o.cross){ ctx.strokeStyle = '#cf3a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X-7,Y-7); ctx.lineTo(X+7,Y+7); ctx.moveTo(X+7,Y-7); ctx.lineTo(X-7,Y+7); ctx.stroke(); }
+    },
+    line: function(x1, y1, x2, y2, col, w, dash){ ctx.strokeStyle = col; ctx.lineWidth = w||2; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(api.X(x1), api.Y(y1)); ctx.lineTo(api.X(x2), api.Y(y2)); ctx.stroke(); ctx.setLineDash([]); },
+    text: function(x, y, s, col){ ctx.fillStyle = col||'#1b2340'; ctx.font = '12px Galmuri11, monospace'; ctx.fillText(s, api.X(x), api.Y(y)); },
+    ctx: ctx, W: W, H: H
+  };
+  return api;
+};
+/* 캔버스 좌표 ← 이벤트 */
+TM.canvasXY = function(canvas, e){
+  var r = canvas.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+  return [(t.clientX - r.left) * canvas.width / r.width, (t.clientY - r.top) * canvas.height / r.height];
+};
+
+/* 가까운 이웃 투표 */
+TM.knn = function(data, x, y, k){
+  var d = data.map(function(p){ return [ (p[0]-x)*(p[0]-x) + (p[1]-y)*(p[1]-y), p ]; });
+  d.sort(function(a, b){ return a[0]-b[0]; });
+  var nb = d.slice(0, k), votes = {};
+  nb.forEach(function(q){ votes[q[1][2]] = (votes[q[1][2]]||0) + 1; });
+  var best = null, bv = -1; for(var c in votes) if(votes[c] > bv){ bv = votes[c]; best = c; }
+  return {label:best, votes:votes, nb:nb.map(function(q){ return q[1]; }), dist:Math.sqrt(nb[0] ? nb[nb.length-1][0] : 0)};
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  initLv(); initFold(); initBonus(); initGlossary(); initQuiz(); initRead(); initCopy(); initSkill(); initLabs(); updateHud();
+  (window.TM_INIT || []).forEach(function(f){ try{ f(); }catch(e){ console.error(e); } });
+  initKbCanvas();
+});
+})();
+
+/* 표지 대체 그림: GPT 그림(art/gen/cover_chNN.webp)이 오기 전까지 픽셀 풍경을 그린다 */
+(function(){
+'use strict';
+function paint(cv){
+  var n = +cv.getAttribute('data-cover'), W = cv.width, H = cv.height, x = cv.getContext('2d'), r = TM.rng(1000 + n);
+  var part = n === 0 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : 3;
+  var sky = [['#f4b37a', '#f7d7a0', '#a8d4f0'], ['#f4b37a', '#f7d7a0', '#a8d4f0'], ['#0b1630', '#152a4d', '#1f3d5c'], ['#2a1f4a', '#3d2f6b', '#6a5aa0']][part];
+  for(var i = 0; i < 3; i++){ x.fillStyle = sky[i]; x.fillRect(0, i * H / 6, W, H / 6 + 1); }
+  x.fillStyle = sky[2]; x.fillRect(0, H / 2, W, H / 2);
+  /* 해 둘 (이세계) */
+  if(part !== 2){ x.fillStyle = '#fff3c4'; x.fillRect(W * .72, H * .12, 14, 14); x.fillStyle = '#ffd6a0'; x.fillRect(W * .8, H * .2, 8, 8); }
+  else { for(var s = 0; s < 40; s++){ x.fillStyle = '#ffffff' + (r() > .5 ? 'cc' : '66'); x.fillRect(Math.floor(r() * W), Math.floor(r() * H * .4), 1, 1); } x.fillStyle = '#e8f0ff'; x.fillRect(W * .15, H * .1, 10, 10); }
+  /* 먼 산 */
+  var hill = function(base, amp, col, step){ x.fillStyle = col; var y = base; for(var px = 0; px < W; px += step){ y += (r() - .5) * amp; y = Math.max(H * .25, Math.min(H * .8, y)); x.fillRect(px, Math.floor(y), step, H - Math.floor(y)); } };
+  if(part === 1 || part === 0){ hill(H * .45, 10, '#7a6b8f', 4); hill(H * .58, 8, '#5b7a52', 3); }
+  if(part === 2){ hill(H * .5, 6, '#14301f', 3); for(var t = 0; t < 26; t++){ var tx = Math.floor(r() * W), th = 20 + r() * 40; x.fillStyle = '#0d2417'; x.fillRect(tx, H - th - 10, 6, th); x.fillStyle = '#1c4a2c'; x.fillRect(tx - 8, H - th - 22, 22, 18); } for(var v = 0; v < 30; v++){ x.fillStyle = r() > .5 ? '#7fd1a8' : '#c8ffe4'; x.fillRect(Math.floor(r() * W), Math.floor(H * .45 + r() * H * .5), 2, 2); } }
+  if(part === 3){ hill(H * .62, 4, '#2c2546', 3); for(var b = 0; b < 14; b++){ var bx = Math.floor(b * W / 14 + r() * 6), bh = 30 + r() * (H * .45), bw = 12 + r() * 10; x.fillStyle = '#1b1636'; x.fillRect(bx, H - bh, bw, bh); x.fillStyle = '#c9a227'; for(var wy = H - bh + 6; wy < H - 8; wy += 9) if(r() > .45) x.fillRect(bx + 3, wy, 3, 4); } }
+  /* 강 + 물레방아 (1장 계열) */
+  if(part === 1 || part === 0){ x.fillStyle = '#4f8fc0'; x.fillRect(0, H * .78, W, H * .1); x.fillStyle = '#8fd0ff'; for(var w = 0; w < 30; w++) x.fillRect(Math.floor(r() * W), Math.floor(H * .8 + r() * H * .06), 4, 1);
+    var cx = W * .3, cy = H * .7, R = H * .14; x.fillStyle = '#6b4a2b'; x.fillRect(cx - 2, cy - R, 4, R * 2); x.fillRect(cx - R, cy - 2, R * 2, 4);
+    x.strokeStyle = '#8b5a2b'; x.lineWidth = 3; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke(); x.fillStyle = '#9b6b3a'; x.fillRect(cx + R * .3, cy - R * 1.2, R * 1.4, R * .9); x.fillStyle = '#c0392b'; x.fillRect(cx + R * .2, cy - R * 1.45, R * 1.6, R * .3); }
+  /* 바닥 */
+  x.fillStyle = part === 3 ? '#3a3352' : part === 2 ? '#0a1a10' : '#6f8f4a'; x.fillRect(0, H * .9, W, H * .1);
+  /* 장 번호 깃발 */
+  if(n > 0){ x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(8, 8, 74, 18); x.fillStyle = '#f1c84a'; x.font = '12px Galmuri11, monospace'; x.fillText('CHAPTER ' + n, 13, 21); }
+}
+window.TM_INIT = (window.TM_INIT || []).concat([function(){ TM.$$('canvas[data-cover]').forEach(paint); }]);
+})();
+
+/* 7장 실습 모듈 — 꾸중의 메아리 */
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('ch-data').textContent), R = D.R;
+var CH = window.CH07 = {};
+var C = {ink:'#1b2340', frame:'#1f2a52', mute:'#8a90a8', ok:'#2a8a5f', bad:'#cf3a3a', gold:'#c9a227', pink:'#d94f8a', blue:'#3b5bc4', amber:'#e09a2a', bg:'#fbfaf5', cave:'#16201c'};
+function $(s, r){ return TM.$(s, r); }
+function $$(s, r){ return TM.$$(s, r); }
+function setOut(out, cls, html){ out.className = 'out insight ' + cls; out.innerHTML = html; }
+function report(root, t){ var p = $('.report', root); if(p) p.textContent = t; }
+function cvs(root, i){ var c = $$('canvas', root)[i || 0]; return {c:c, x:c.getContext('2d'), W:c.width, H:c.height}; }
+function clear(g, col){ g.x.fillStyle = col || C.bg; g.x.fillRect(0, 0, g.W, g.H); }
+function txt(g, s, x, y, col, size, align){ g.x.fillStyle = col || C.ink; g.x.font = (size || 12) + 'px Galmuri11, monospace'; g.x.textAlign = align || 'left'; g.x.fillText(s, x, y); g.x.textAlign = 'left'; }
+function press(btns, on){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b === on); }); }
+function f2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+function sci(v){ if(v === 0) return '0'; var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e); return (Math.round(m * 10) / 10) + '×10^' + e; }
+function niceRatio(v){ if(v === 0) return '0 (hoàn toàn không tới)'; if(v >= .1) return f2(v) + 'Lê'; var k = Math.round(1 / v); return 'khoảng ' + k.toLocaleString() + ' lần nhỏ hơn'; }
+var X4 = [[0, 0], [1, 1], [0, 1], [1, 0]], Y4 = [0, 0, 1, 1];
+function orbsPlot(g, fn){ clear(g, C.cave); var pad = 40, M = function(v){ return pad + v * (g.W - 2 * pad); }, MY = function(v){ return g.H - pad - v * (g.H - 2 * pad); };
+  if(fn) for(var px = 0; px < g.W; px += 6) for(var py = 0; py < g.H; py += 6){ var x = (px + 3 - pad) / (g.W - 2 * pad), y = (g.H - pad - py - 3) / (g.H - 2 * pad); g.x.fillStyle = fn(x, y) ? 'rgba(255,224,138,.16)' : 'rgba(60,80,120,.22)'; g.x.fillRect(px, py, 6, 6); }
+  var hit = 0; X4.forEach(function(p, i){ var on = fn ? fn(p[0], p[1]) : null, ok = on === null ? null : (on ? 1 : 0) === Y4[i]; if(ok) hit++;
+    g.x.fillStyle = Y4[i] ? '#ffe08a' : '#3a4a6a'; g.x.strokeStyle = ok === false ? C.bad : '#c8ffe4'; g.x.lineWidth = ok === false ? 4 : 2; g.x.beginPath(); g.x.arc(M(p[0]), MY(p[1]), 16, 0, 7); g.x.fill(); g.x.stroke(); });
+  return {hit:hit, M:M, MY:MY}; }
+function netDraw(g, layers, opt){ /* layers: [2,2,1] */ opt = opt || {}; clear(g, C.cave); var pos = [];
+  layers.forEach(function(n, l){ pos.push([]); for(var i = 0; i < n; i++) pos[l].push([50 + l * (g.W - 100) / (layers.length - 1), g.H / 2 + (i - (n - 1) / 2) * 70]); });
+  for(var l = 0; l < layers.length - 1; l++) pos[l].forEach(function(a, i){ pos[l + 1].forEach(function(b, j){ var w = opt.w ? Math.abs(opt.w[l][i][j]) : 1; g.x.strokeStyle = opt.edge ? opt.edge(l, i, j) : 'rgba(127,209,168,.6)'; g.x.lineWidth = Math.min(8, 1 + w * 1.5); g.x.beginPath(); g.x.moveTo(a[0], a[1]); g.x.lineTo(b[0], b[1]); g.x.stroke(); }); });
+  pos.forEach(function(col, l){ col.forEach(function(p, i){ g.x.fillStyle = opt.fill ? opt.fill(l, i) : '#1f3a2a'; g.x.strokeStyle = '#7fd1a8'; g.x.lineWidth = 3; g.x.beginPath(); g.x.arc(p[0], p[1], 18, 0, 7); g.x.fill(); g.x.stroke(); if(opt.label) txt(g, opt.label(l, i), p[0], p[1] + 36, '#c8ffe4', 11, 'center'); }); });
+  return pos; }
+
+/* ── 7-1 ① 선 두 개 ── */
+CH.two = function(){
+  var root = $('#lab-two'); if(!root) return;
+  var g = cvs(root, 0), g2 = cvs(root, 1), out = $('.out', root), btns = $$('[data-r]', root);
+  var NM = {and:'Cả hai bật', or:'Ít nhất một bật', xor:'Chỉ cái đầu bật'};
+  function show(rule){ var fn = function(x, y){ var h1 = x + y >= .5, h2 = x + y >= 1.5; return rule === 'and' ? (h1 && h2) : rule === 'or' ? (h1 || h2) : (h1 && !h2); };
+    netDraw(g, [2, 2, 1], {label:function(l, i){ return l === 0 ? ['x', 'y'][i] : l === 1 ? ['Đường 0.5', 'Đường 1.5'][i] : NM[rule]; }});
+    var r = orbsPlot(g2, fn); [.5, 1.5].forEach(function(c){ g2.x.strokeStyle = '#7fd1a8'; g2.x.lineWidth = 3; g2.x.beginPath(); g2.x.moveTo(r.M(c + .5), r.MY(-.5)); g2.x.lineTo(r.M(c - 1.5), r.MY(1.5)); g2.x.stroke(); });
+    report(root, 'Thế chéo: đúng ' + r.hit + '/4. Báo cáo xong.');
+    setOut(out, r.hit === 4 ? 'g' : 'a', r.hit === 4 ? 'Chỉ những viên bi trong dải giữa hai đường mới sáng! Gộp hai đường là giải được rồi ạ.' : '"' + NM[rule] + '" thì chỉ đúng ' + r.hit + '/4 điểm. Hãy thử chọn quy tắc gộp khác.');
+    if(r.hit === 4){ var bi = TM.$('.boss .bimg'); } }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ press(btns, b); show(b.getAttribute('data-r')); }); }); show('xor');
+};
+/* ── 7-1 ② 비교 ── */
+CH.cmp = function(){
+  var root = $('#lab-cmp'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), btns = $$('[data-m]', root);
+  function show(k){ var G = R.grid71[k], pad = 20, X = function(v){ return pad + (v + .3) / 1.6 * (g.W - 2 * pad); }, Y = function(v){ return pad + (1.3 - v) / 1.6 * (g.H - 2 * pad); }; clear(g);
+    var cw = (g.W - 2 * pad) / 30, ch = (g.H - 2 * pad) / 30; for(var j = 0; j < 30; j++) for(var i = 0; i < 30; i++){ g.x.fillStyle = G[j * 30 + i] === '1' ? 'rgba(201,162,39,.22)' : 'rgba(59,91,196,.16)'; g.x.fillRect(pad + i * cw, pad + j * ch, cw + .5, ch + .5); }
+    D.X.forEach(function(p, i){ var va = i >= 150; g.x.fillStyle = va ? '#fff' : (D.y[i] ? C.gold : C.blue); g.x.strokeStyle = D.y[i] ? '#8a6a10' : '#1f3a8a'; g.x.lineWidth = va ? 2.5 : 1; g.x.beginPath(); g.x.arc(X(p[0]), Y(p[1]), va ? 4.5 : 3, 0, 7); g.x.fill(); g.x.stroke(); });
+    report(root, (k ? 'Tầng ẩn (4 nút)' : 'Một nơ-ron') + '. Thi thử ' + f2(R.k71[k]) + '. (Bên kia ' + f2(R.k71[1 - k]) + ') Báo cáo xong.');
+    setOut(out, k ? 'g' : 'a', k ? 'Mạng có tầng ẩn bắt được thế chéo bằng ranh giới cong ạ. Thi thử ' + f2(R.k71[1]) + '.' : 'Một nơ-ron chỉ là một đường thẳng nên bỏ lỡ một nửa thế chéo ạ. Thi thử ' + f2(R.k71[0]) + '.'); }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ press(btns, b); show(+b.getAttribute('data-m')); }); }); show(0);
+};
+/* ── 7-2 ① 묻기 ── */
+CH.ask = function(){
+  var root = $('#lab-ask'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), asked = -1, pos;
+  function draw(){ pos = netDraw(g, [2, 2, 1], {label:function(l, i){ var k = l * 10 + i; return l === 2 ? 'Sai 0.71' : (k === asked ? '"Không biết"' : ''); }, fill:function(l, i){ return l * 10 + i === asked ? '#5a3a22' : '#1f3a2a'; }}); txt(g, 'Hãy nhấn vào nút và hỏi "Có phải lỗi của bạn không?"', 10, 18, '#c8ffe4', 11); }
+  g.c.addEventListener('click', function(e){ var p = TM.canvasXY(g.c, e); pos.forEach(function(col, l){ col.forEach(function(q, i){ if(Math.hypot(q[0] - p[0], q[1] - p[1]) < 22){ asked = l * 10 + i; draw();
+    setOut(out, 'a', l === 2 ? 'Nút lối ra: "Tôi chỉ biết máy đo sai là 0.71. Ai làm sai thì tôi không biết."' : 'Nút này: "Tôi làm đúng như được bảo. Không biết." Không nút nào ghi độ lớn lỗi của mình cả.'); } }); }); });
+  draw(); setOut(out, 'a', 'Có một phán định sai. Ở lối ra chỉ thấy đúng một giá trị của máy đo sai.');
+};
+/* ── 7-2 ② 하나씩 흔들기 ── */
+CH.wiggle = function(){
+  var root = $('#lab-wiggle'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), btns = $$('[data-n]', root), n = 9, timer, k = 0;
+  function draw(){ clear(g); for(var i = 0; i < 9; i++){ var x = 20 + i * 54; g.x.fillStyle = i < k ? C.gold : '#d9dde8'; g.x.fillRect(x, 40, 40, 70); g.x.strokeStyle = C.ink; g.x.strokeRect(x, 40, 40, 70); txt(g, 'Số núm vặn ' + (i + 1), x + 20, 128, C.mute, 10, 'center'); if(i < k) txt(g, '±', x + 20, 82, C.ink, 18, 'center'); }
+    txt(g, 'Số lần tính máy đo sai: ' + 2 * k + 'lần', 20, 24, C.ink, 13);
+    var big = 2 * n, w = Math.min(g.W - 40, 20 + Math.log10(big) * 70); g.x.fillStyle = C.bad; g.x.fillRect(20, 150, w, 16); txt(g, 'Lắc từng cái: ' + big.toLocaleString() + 'lần', 24 + w, 163, C.bad, 11); g.x.fillStyle = C.ok; g.x.fillRect(20, 172, 20 + Math.log10(2) * 70, 16); txt(g, 'Tiếng vang: 2 lần', 44 + Math.log10(2) * 70, 185, C.ok, 11); }
+  $('.go', root).addEventListener('click', function(){ clearInterval(timer); k = 0; timer = setInterval(function(){ k++; draw(); if(k >= 9){ clearInterval(timer);
+    report(root, '9 núm vặn, tính máy đo sai 18 lần. Với ' + n.toLocaleString() + ' núm vặn thì ' + (2 * n).toLocaleString() + '. Báo cáo xong.');
+    setOut(out, 'a', 'Lắc từng cái thì biết đúng hướng, nhưng nhiều núm vặn quá thì làm mãi không xong.'); } }, 120); });
+  btns.forEach(function(b){ b.addEventListener('click', function(){ n = +b.getAttribute('data-n'); press(btns, b); draw(); report(root, 'Số núm vặn ' + n.toLocaleString() + ' núm vặn → lắc từng cái ' + (2 * n).toLocaleString() + ' lần, tiếng vang 2 lần. Báo cáo xong.'); }); });
+  draw();
+};
+/* ── 작은 망 (2-2-1, 공방 부록과 같은 계산) ── */
+function sig(z){ return 1 / (1 + Math.exp(-z)); }
+function tinyClone(){ return JSON.parse(JSON.stringify(R.tinyW)); }
+function tinyForward(W, X){ var H = [], Z = [], O = [];
+  X.forEach(function(x){ var z = [0, 1].map(function(j){ return x[0] * W[0][0][0][j] + x[1] * W[0][0][1][j] + W[0][1][j]; }), h = z.map(sig), o = sig(h[0] * W[1][0][0][0] + h[1] * W[1][0][1][0] + W[1][1][0]); Z.push(z); H.push(h); O.push(o); });
+  return {Z:Z, H:H, O:O}; }
+function tinyLoss(O, y){ var s = 0; O.forEach(function(p, i){ p = Math.min(1 - 1e-12, Math.max(1e-12, p)); s += -(y[i] * Math.log(p) + (1 - y[i]) * Math.log(1 - p)); }); return s / O.length; }
+function tinyBackward(W, X, y, F){ var n = X.length, g0 = [[0, 0], [0, 0]], gb0 = [0, 0], g1 = [0, 0], gb1 = 0, dh_all = [];
+  X.forEach(function(x, i){ var d = (F.O[i] - y[i]) / n; g1[0] += F.H[i][0] * d; g1[1] += F.H[i][1] * d; gb1 += d;
+    var dh = [d * W[1][0][0][0], d * W[1][0][1][0]], dz = [0, 1].map(function(j){ var s = sig(F.Z[i][j]); return dh[j] * s * (1 - s); }); dh_all.push(dh);
+    for(var a = 0; a < 2; a++) for(var j = 0; j < 2; j++) g0[a][j] += x[a] * dz[j]; gb0[0] += dz[0]; gb0[1] += dz[1]; });
+  return {g0:g0, gb0:gb0, g1:g1, gb1:gb1}; }
+function tinyStep(W, G, lr){ for(var a = 0; a < 2; a++) for(var j = 0; j < 2; j++) W[0][0][a][j] -= lr * G.g0[a][j]; W[0][1][0] -= lr * G.gb0[0]; W[0][1][1] -= lr * G.gb0[1];
+  W[1][0][0][0] -= lr * G.g1[0]; W[1][0][1][0] -= lr * G.g1[1]; W[1][1][0] -= lr * G.gb1; }
+var XC = X4.map(function(p){ return [p[0] - .5, p[1] - .5]; });
+CH.echo = function(){
+  var root = $('#lab-echo'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), W = tinyClone(), F = tinyForward(W, XC), G = tinyBackward(W, XC, Y4, F), stage = 0;
+  var share = [[0, 0], [Math.abs(G.g0[0][0]) + Math.abs(G.g0[1][0]) + Math.abs(G.gb0[0]), Math.abs(G.g0[0][1]) + Math.abs(G.g0[1][1]) + Math.abs(G.gb0[1])], [Math.abs(G.g1[0]) + Math.abs(G.g1[1]) + Math.abs(G.gb1)]];
+  function draw(){ var W2 = [W[0][0], [[W[1][0][0][0]], [W[1][0][1][0]]]];
+    netDraw(g, [2, 2, 1], {w:W2, edge:function(){ return stage === 1 ? 'rgba(127,209,168,.9)' : stage === 2 ? 'rgba(224,154,42,.9)' : 'rgba(127,209,168,.35)'; },
+      label:function(l, i){ if(stage < 2 || l === 0) return l === 2 && stage ? 'Sai ' + tinyLoss(F.O, Y4).toFixed(3) : ''; return 'Phần ' + share[l][i].toFixed(3); }});
+    txt(g, stage === 1 ? '→ Tín hiệu đi tới' : stage === 2 ? '← Tiếng vang của lời mắng đi ngược' : '', 10, 20, stage === 2 ? C.amber : '#7fd1a8', 13); }
+  $('.fwd', root).addEventListener('click', function(){ stage = 1; draw(); report(root, 'Tiến 1 lần. Máy đo sai ' + tinyLoss(F.O, Y4).toFixed(4) + '. Báo cáo hết.'); setOut(out, 'a', 'Tín hiệu đã đi từ lối vào đến lối ra. Giờ hãy gửi tiếng vang đi.'); });
+  $('.back', root).addEventListener('click', function(){ stage = 2; draw(); report(root, 'Tiến 1 lần, lùi 1 lần. Đã tính phần của cả 9 núm vặn. Báo cáo xong.'); setOut(out, 'g', 'Không cần lắc từng cái, chỉ cần quay ngược một lần là ra phần của tất cả. Đường càng đậm thì phần càng lớn ạ.'); });
+  draw();
+};
+CH.fix = function(){
+  var root = $('#lab-fix'); if(!root) return;
+  var g = cvs(root, 0), g2 = cvs(root, 1), out = $('.out', root), W, s, curve;
+  function reset(){ W = tinyClone(); s = 0; curve = [tinyLoss(tinyForward(W, XC).O, Y4)]; }
+  function step(n){ for(var k = 0; k < n && s < 2000; k++){ var F = tinyForward(W, XC); tinyStep(W, tinyBackward(W, XC, Y4, F), 1.0); s++; if(s % 10 === 0) curve.push(tinyLoss(tinyForward(W, XC).O, Y4)); } }
+  function draw(){ clear(g); var pad = 34, X = function(i){ return pad + i / 200 * (g.W - pad - 10); }, Y = function(v){ return g.H - pad - v / .8 * (g.H - pad - 12); };
+    g.x.strokeStyle = C.frame; g.x.lineWidth = 2; g.x.beginPath(); g.x.moveTo(pad, 8); g.x.lineTo(pad, g.H - pad); g.x.lineTo(g.W - 8, g.H - pad); g.x.stroke();
+    g.x.strokeStyle = C.pink; g.x.lineWidth = 2.5; g.x.beginPath(); curve.forEach(function(v, i){ if(i) g.x.lineTo(X(i), Y(v)); else g.x.moveTo(X(i), Y(v)); }); g.x.stroke();
+    txt(g, 'Bước 0 → 2000', g.W - 10, g.H - 8, C.mute, 10, 'right'); txt(g, 'Máy đo sai', 4, 14, C.mute, 10);
+    var F = tinyForward(W, XC), L = tinyLoss(F.O, Y4), r = orbsPlot(g2, function(x, y){ return tinyForward(W, [[x - .5, y - .5]]).O[0] >= .5; });
+    report(root, s + ' bước. Máy đo sai ' + L.toFixed(4) + '. Thế chéo ' + r.hit + ' / 4. Báo cáo xong.');
+    setOut(out, r.hit === 4 && s >= 500 ? 'g' : 'a', r.hit === 4 && s >= 500 ? 'Vặn mọi núm theo đúng phần tiếng vang chỉ ra, thế là giải được thế chéo ạ.' : 'Lúc đầu giảm chậm, đến một lúc thì giảm nhanh ạ.'); }
+  $('.one', root).addEventListener('click', function(){ step(1); draw(); });
+  $$('[data-k]', root).forEach(function(b){ b.addEventListener('click', function(){ step(+b.getAttribute('data-k')); draw(); }); });
+  $('.all', root).addEventListener('click', function(){ step(2000); draw(); });
+  $('.reset', root).addEventListener('click', function(){ reset(); draw(); }); reset(); draw();
+};
+/* ── 메아리 막대 ── */
+function echoBars(g, arr, title){ clear(g); var n = arr.length, base = g.H - 28, top = 22, lo = -14, bw = Math.min(40, (g.W - 60) / n);
+  var Y = function(v){ if(v <= 0) return base; var t = (Math.log10(v) - lo) / (1.5 - lo); return base - Math.max(0, Math.min(1, t)) * (base - top); };
+  [0, -3, -6, -9, -12].forEach(function(e){ var y = Y(Math.pow(10, e)); g.x.strokeStyle = 'rgba(31,42,82,.1)'; g.x.beginPath(); g.x.moveTo(44, y); g.x.lineTo(g.W - 6, y); g.x.stroke(); txt(g, e === 0 ? '1' : '10^' + e, 40, y + 4, C.mute, 9, 'right'); });
+  arr.forEach(function(v, i){ var x = 50 + i * ((g.W - 60) / n), h = base - Y(v); g.x.fillStyle = v === 0 ? C.bad : (v < 1e-3 ? 'rgba(224,154,42,.5)' : C.amber); g.x.fillRect(x, base - h, Math.max(2, bw - 3), Math.max(h, v === 0 ? 2 : 0)); });
+  txt(g, '← Tầng đầu', 50, base + 16, C.mute, 10); txt(g, 'Phía lối ra →', g.W - 6, base + 16, C.mute, 10, 'right'); if(title) txt(g, title, 50, 14, C.ink, 11); }
+CH.depth = function(){
+  var root = $('#lab-depth'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), btns = $$('[data-l]', root);
+  function show(L){ var e = R.echo['sigmoid' + L]; echoBars(g, e, 'Đồi mềm ' + L + ' tầng: tiếng vang từng tầng (phía lối ra = 1)');
+    report(root, L + ' tầng. Tiếng vang phía lối ra 1, tầng đầu ' + niceRatio(e[0]) + '. Báo cáo hết.');
+    setOut(out, L >= 10 ? 'r' : 'a', L >= 10 ? 'Các tầng phía trước hầu như không nghe được lời mắng. Vì vậy hầu như không thay đổi.' : 'Càng nhiều tầng, tiếng vang tới tầng đầu càng giảm nhanh.');
+    var bi = TM.$('.boss .bimg'); }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ press(btns, b); show(+b.getAttribute('data-l')); }); }); show(10);
+};
+CH.deep = function(){
+  var root = $('#lab-deep'); if(!root) return;
+  var g = cvs(root, 0), g2 = cvs(root, 1), out = $('.out', root);
+  $('.go', root).addEventListener('click', function(){ echoBars(g, R.sig10_change.map(function(v){ return v / R.sig10_change[R.sig10_change.length - 1]; }), 'Thay đổi núm vặn theo tầng (lối ra = 1)');
+    clear(g2); var v = R.sig10_val, pad = 30, X = function(i){ return pad + i / (v.length - 1) * (g2.W - pad - 10); }, Y = function(a){ return g2.H - pad - (a - .3) / .7 * (g2.H - pad - 12); };
+    g2.x.strokeStyle = C.frame; g2.x.lineWidth = 2; g2.x.beginPath(); g2.x.moveTo(pad, 8); g2.x.lineTo(pad, g2.H - pad); g2.x.lineTo(g2.W - 8, g2.H - pad); g2.x.stroke();
+    [.5, 1].forEach(function(a){ txt(g2, a.toFixed(1), pad - 4, Y(a) + 4, C.mute, 10, 'right'); });
+    g2.x.strokeStyle = C.blue; g2.x.setLineDash([5, 3]); g2.x.lineWidth = 2.5; g2.x.beginPath(); v.forEach(function(a, i){ if(i) g2.x.lineTo(X(i), Y(a)); else g2.x.moveTo(X(i), Y(a)); }); g2.x.stroke(); g2.x.setLineDash([]); txt(g2, 'Thi thử (mỗi 10 vòng)', pad + 4, 18, C.mute, 10);
+    report(root, '300 vòng. Thi thử ' + f2(v[v.length - 1]) + '. Thay đổi núm vặn tầng phía trước ' + sci(R.sig10_change[0]) + '. Báo cáo hết.');
+    setOut(out, 'r', 'Chỉ như tung đồng xu (0.50) ạ. Các tầng phía trước hầu như không đổi.'); });
+  clear(g); clear(g2);
+};
+/* ── 7-5 ── */
+CH.act = function(){
+  var root = $('#lab-act'); if(!root) return;
+  var g = cvs(root, 0), g2 = cvs(root, 1), out = $('.out', root), btns = $$('[data-a]', root);
+  function show(a){ clear(g); var pad = 20, X = function(z){ return pad + (z + 4) / 8 * (g.W - 2 * pad); }, Y = function(v){ return g.H / 2 + 60 - v * 30; };
+    var fn = {step:function(z){ return z >= 0 ? 1 : 0; }, sigmoid:sig, relu:function(z){ return Math.max(0, z) / 2; }}[a], dfn = {step:function(){ return 0; }, sigmoid:function(z){ var s = sig(z); return s * (1 - s); }, relu:function(z){ return z > 0 ? 1 : 0; }}[a];
+    [[fn, C.pink, 'Hình ngưỡng'], [dfn, C.amber, 'Độ dốc của nó (tỉ lệ tiếng vang đi qua)']].forEach(function(q, k){ g.x.strokeStyle = q[1]; g.x.lineWidth = 3; g.x.beginPath(); for(var z = -4; z <= 4.001; z += .05){ var y = Y(q[0](z)) - k * 0; if(z === -4) g.x.moveTo(X(z), y); else g.x.lineTo(X(z), y); } g.x.stroke(); txt(g, q[2], 8, 16 + k * 14, q[1], 10); });
+    var e = a === 'step' ? new Array(10).fill(0) : R.echo[a + '10'];
+    echoBars(g2, e, '10 tầng: tiếng vang từng tầng');
+    report(root, 'Bậc thang: tiếng vang 0. Đồi: ' + niceRatio(R.echo.sigmoid10[0]) + '. Ngưỡng gãy: ' + niceRatio(R.echo.relu10[0]) + '. Báo cáo hết.');
+    setOut(out, a === 'relu' ? 'g' : 'r', a === 'step' ? 'Bậc thang có độ dốc 0 nên tiếng vang hoàn toàn không qua được.' : a === 'sigmoid' ? 'Đồi bào mòn tiếng vang mỗi lần đi qua (nhiều nhất còn 1/4).' : 'Ngưỡng gãy cho tiếng vang đi qua nguyên vẹn trên đường đang bật. Mạng 10 tầng này học được đến mức thi thử ' + f2(R.relu10_val) + '.');
+    if(a === 'relu'){ var bi = TM.$('.boss .bimg'); if(bi) bi.classList.add('weak'); } }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ press(btns, b); show(b.getAttribute('data-a')); }); }); show('relu');
+};
+CH.dead = function(){
+  var root = $('#lab-dead'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), btns = $$('[data-lr]', root);
+  function show(lr){ var d = R.dead[lr], M = d[2]; clear(g); var cw = (g.W - 40) / M.length;
+    M.forEach(function(col, l){ col.forEach(function(dead, i){ var x = 24 + l * cw + cw / 2, y = 24 + i * 22; g.x.fillStyle = dead ? '#b5bacb' : C.ok; g.x.beginPath(); g.x.arc(x, y, 8, 0, 7); g.x.fill(); }); txt(g, (l + 1), 24 + l * cw + cw / 2, g.H - 8, C.mute, 10, 'center'); });
+    report(root, 'Bước ' + lr + '. Nút tắt và đứng yên ' + Math.round(d[0] * 100) + '%. Thi thử ' + f2(d[1]) + '. Báo cáo hết.');
+    setOut(out, +lr > .5 ? 'r' : 'a', +lr > .5 ? 'Chỉ một bước lớn là nhiều nút rơi sang phía âm và không tỉnh lại được nữa.' : 'Ngay cả với bước vừa phải, một phần (' + Math.round(d[0] * 100) + '%) vẫn tắt và đứng yên. Dù vậy phần còn lại vẫn học tốt.'); }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ press(btns, b); show(b.getAttribute('data-lr')); }); }); show('0.1');
+};
+/* ── 7-6 ── */
+CH.res = function(){
+  var root = $('#lab-res'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), tog = $('.tog', root), btns = $$('[data-l]', root), on = false, L = 30;
+  function show(){ var e = R.echo['relu' + L + (on ? 'r' : '')]; echoBars(g, e, 'Ngưỡng gãy ' + L + ' tầng · lối tắt ' + (on ? 'có' : 'Không có'));
+    tog.textContent = on ? 'Đóng lối tắt' : 'Mở lối tắt'; tog.setAttribute('aria-pressed', on);
+    report(root, L + ' tầng, lối tắt ' + (on ? 'mở' : 'đóng') + '. Tiếng vang tầng đầu ' + niceRatio(e[0]) + '. Báo cáo hết.');
+    setOut(out, on ? 'g' : (e[0] === 0 ? 'r' : 'a'), on ? 'Nhờ lối tắt, tiếng vang không phải đi qua các tầng sâu mà tới thẳng phía trước.' : e[0] === 0 ? 'Mọi nút đều bắt đầu ở trạng thái tắt nên tiếng vang hoàn toàn không tới.' : 'Chỉ với ngưỡng gãy thì cũng tới được phần nào, nhưng càng sâu càng yếu.'); }
+  tog.addEventListener('click', function(){ on = !on; show(); });
+  btns.forEach(function(b){ b.addEventListener('click', function(){ L = +b.getAttribute('data-l'); press(btns, b); show(); }); }); show();
+};
+CH.depthacc = function(){
+  var root = $('#lab-depthacc'); if(!root) return;
+  var g = cvs(root), out = $('.out', root);
+  $('.go', root).addEventListener('click', function(){ clear(g); var Ls = [5, 10, 20, 30], pad = 40, X = function(i){ return pad + i / 3 * (g.W - pad - 30); }, Y = function(v){ return g.H - pad - (v - .4) / .6 * (g.H - pad - 16); };
+    g.x.strokeStyle = C.frame; g.x.lineWidth = 2; g.x.beginPath(); g.x.moveTo(pad, 8); g.x.lineTo(pad, g.H - pad); g.x.lineTo(g.W - 8, g.H - pad); g.x.stroke();
+    [.5, .75, 1].forEach(function(v){ txt(g, v.toFixed(2), pad - 4, Y(v) + 4, C.mute, 10, 'right'); }); Ls.forEach(function(l, i){ txt(g, l + 'tầng', X(i), g.H - pad + 16, C.mute, 10, 'center'); });
+    [[0, C.bad, 'Không lối tắt'], [1, C.ok, 'Có lối tắt']].forEach(function(q){ g.x.strokeStyle = q[1]; g.x.lineWidth = 3; g.x.beginPath(); Ls.forEach(function(l, i){ var v = R.depth[l][q[0]]; if(i) g.x.lineTo(X(i), Y(v) + q[0] * -3); else g.x.moveTo(X(i), Y(v) + q[0] * -3); }); g.x.stroke();
+      Ls.forEach(function(l, i){ g.x.fillStyle = q[1]; g.x.beginPath(); g.x.arc(X(i), Y(R.depth[l][q[0]]) + q[0] * -3, 5, 0, 7); g.x.fill(); }); txt(g, q[2], X(3) - 4, Y(R.depth[30][q[0]]) - 10, q[1], 11, 'right'); });
+    report(root, 'Không lối tắt, 30 tầng ' + f2(R.depth[30][0]) + ', có lối tắt, 30 tầng ' + f2(R.depth[30][1]) + '. Báo cáo hết.');
+    setOut(out, 'g', 'Có lối tắt thì xếp thêm tầng cũng không tệ đi. Nhưng cũng không có nghĩa 30 tầng tốt hơn 5 tầng.'); });
+  clear(g); txt(g, 'Hãy nhấn [So sánh học theo độ sâu].', 12, 24, C.mute);
+};
+/* ── 7-7 ── */
+CH.perm = function(){
+  var root = $('#lab-perm'); if(!root) return;
+  var g = cvs(root), out = $('.out', root), P = R.perm, shown = {}, NM = {redness:'Độ đỏ', elongation:'Độ thuôn dài', stem:'Độ dài cuống', weekday:'Ngày thu hoạch'};
+  function draw(){ clear(g); var keys = ['redness', 'elongation', 'stem', 'weekday'], base = g.H - 30, sc = (base - 20) / .45;
+    keys.forEach(function(k, i){ var x = 40 + i * 120; txt(g, NM[k], x + 40, base + 16, C.ink, 11, 'center');
+      if(shown[k]){ var v = P.drop[k], h = Math.max(2, v * sc); g.x.fillStyle = v > .1 ? C.bad : '#b5bacb'; g.x.fillRect(x + 10, base - h, 60, h); txt(g, '−' + v.toFixed(3), x + 40, base - h - 6, C.ink, 12, 'center'); }
+      else { g.x.strokeStyle = C.mute; g.x.setLineDash([4, 3]); g.x.strokeRect(x + 10, base - 40, 60, 40); g.x.setLineDash([]); txt(g, '?', x + 40, base - 16, C.mute, 14, 'center'); } });
+    txt(g, 'Thi thử ' + P.base.toFixed(2) + ': mức sụt giảm', 12, 16, C.mute, 11); }
+  $$('[data-f]', root).forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-f'); shown[k] = 1; b.setAttribute('aria-pressed', true); draw();
+    report(root, Object.keys(shown).map(function(q){ return NM[q] + ' bị che −' + P.drop[q].toFixed(3); }).join(', ') + '. Báo cáo hết.');
+    setOut(out, Object.keys(shown).length === 4 ? 'g' : 'a', Object.keys(shown).length === 4 ? 'Độ thuôn dài và độ đỏ là quan trọng. Mạng còn dựa một chút xíu vào ngày thu hoạch, thứ chẳng liên quan đến đáp án. Đó là dấu hiệu mạng đã học thuộc một chút sự ngẫu nhiên.' : NM[k] + ' bị che nên giảm ' + P.drop[k].toFixed(3) + '.'); }); });
+  draw();
+};
+CH.explain = function(){
+  var root = $('#lab-explain'); if(!root) return;
+  var CARDS = [['Dải ruy băng của cuộn quy tắc chương 1', 'y', '<a href="../ch01/1-1_rule_scroll.html#lab2">1-1 Lần theo lý do phán định</a>'], ['Thanh che thử', 'p', ''], ['Danh sách núm vặn của mạng (hàng trăm con số)', 'n', '']], NM = {y:'Có', p:'Một phần', n:'Không'};
+  var box = $('.cards', root), out = $('.out', root), done = {};
+  CARDS.forEach(function(cd, i){ var row = TM.el('div', {'class':'ctrl'}, [TM.el('b', {html:cd[0] + (cd[2] ? ' (' + cd[2] + ')' : '')})]);
+    ['y', 'p', 'n'].forEach(function(k){ var b = TM.el('button', {'class':'btn', type:'button', text:NM[k]}); row.appendChild(b);
+      b.addEventListener('click', function(){ var ok = k === cd[1]; b.style.borderColor = ok ? C.ok : C.bad; b.textContent = NM[k] + (ok ? ' ✓' : ' ✕'); if(ok) done[i] = 1;
+        setOut(out, ok ? (Object.keys(done).length === 3 ? 'g' : 'a') : 'r', ok ? (Object.keys(done).length === 3 ? 'Ruy băng cho thấy lý do trong một dòng, che thử cho thấy một phần, còn danh sách núm vặn chẳng nói gì cả.' : 'Đúng rồi.') : 'Hãy suy nghĩ lại.'); }); });
+    box.appendChild(row); });
+};
+CH.boss = function(){
+  var root = $('#duel'); if(!root) return;
+  var leak = $('.leak', root), foul = false;
+  leak.addEventListener('click', function(){ foul = !foul; leak.setAttribute('aria-pressed', foul); });
+  TM.duel(root, {
+    higherIsBetter: true, drawMargin: 0.01,
+    run: function(){ return {f:R.duel[0], r:foul ? R.duel[2] : R.duel[1], foul:foul}; },
+    fmt: function(v){ return f2(v); },
+    verdicts: {
+      F: 'Tiến sĩ: “Ha ha ha! Con đường để tiếng vang tới được quan trọng hơn độ sâu. Ruồi giấm thắng!”', R: 'Tiến sĩ: “AbaBot thắng.”',
+      D: 'Tiến sĩ: “Cả hai đều không để tiếng vang tới được. Hòa!”', X: 'Tiến sĩ: “Cho bài thi thử vào phần luyện tập là bị loại!”'
+    },
+    announce: function(res){ return 'AbaBot: “Ruồi giấm ' + f2(res.f) + ', AbaBot ' + f2(res.r) + '. Chênh lệch ' + f2(Math.abs(res.f - res.r)) + '. Dữ liệu nói vậy mà… Báo cáo hết.”'; },
+    onResult: function(code){ var bs = TM.$('.boss .bimg'); if(bs && code === 'F') bs.classList.add('down'); var after = TM.$('#after-boss'); if(after && code === 'F') after.style.display = 'block'; }
+  });
+};
+
+window.TM_INIT = (window.TM_INIT || []).concat([CH.two, CH.cmp, CH.ask, CH.wiggle, CH.echo, CH.fix, CH.depth, CH.deep, CH.act, CH.dead, CH.res, CH.depthacc, CH.perm, CH.explain, CH.boss]);
+})();
+</script></body></html>
